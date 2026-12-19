@@ -6,7 +6,7 @@ Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [thr
 
 ## Read a space and a map
 
-A **grade** $p$ is an element of the poset specified by the [grading domain](../spec/README.md#grading-domains). In these examples it is a point in real coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+A **grade** $p$ is an element of the poset specified by the [grading domain](../spec/README.md#grading-domains). In these examples it is a point with real or integer coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
 Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
 
@@ -17,6 +17,18 @@ Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces
 | [zero.fringe](basic/zero.fringe) | The empty lists `columns` and `rows` give a $0\times 0$ matrix. The file finishes with `matrix sparse 0` because there are no entries to list. |
 | [persistent.fringe](basic/persistent.fringe) | Each space is $\mathbb Q$. The map from $0$ to $1$ sends 1 to 1. |
 | [replacement.fringe](basic/replacement.fringe) | The $2\times 2$ identity matrix has two nonzero entries, so part 4 begins with `matrix sparse 2`. Each space has dimension one. The [map from 0 to 1](../guide/maps.md) sends every vector to zero. |
+
+## Integer lattices
+
+The header `fringe lattice` selects the [integer lattice](../spec/domains/lattice.md) and the [Flange language](../spec/languages/flange.md). Read the arguments in parameter order. Each integer in `flat` is a lower bound, each integer in `injective` an upper bound. A star leaves a coordinate free. [Follow a vector through two projections](../guide/flange.md) or [check the active regions and maps](../conformance/README.md#checking-a-flange).
+
+| File | What to check |
+| --- | --- |
+| [interval.fringe](lattice/interval.fringe) | Restrict the [real interval](basic/interval.fringe) to integer grades. The last integer below 2 is 1, so `injective(1)` includes both 0 and 1. |
+| [strip.fringe](lattice/strip.fringe) | The space has dimension one for $0\le x\le2$ at every integer $y$. The step from $(2,1)$ to $(3,1)$ drops the only row. |
+| [two-projections.fringe](lattice/two-projections.fringe) | Both columns use `U`. From $(0,0)$ their difference maps to 2 at $(1,0)$ and to 0 at $(0,1)$ over $\mathbb F_5$. |
+| [replacement.fringe](lattice/replacement.fringe) and [replacement-dense.fringe](lattice/replacement-dense.fringe) | The same presentation in sparse and dense form. At $(-1,1,3)$ and $(-1,2,3)$ the spaces have dimension one. The map between them has rank zero. |
+| [constant.fringe](lattice/constant.fringe) | Both definitions give the whole lattice. The region named `flat` serves as both column and row. The region named `spare` goes unused. |
 
 ## Finite posets
 

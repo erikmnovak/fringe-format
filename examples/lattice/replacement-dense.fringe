@@ -1,0 +1,17 @@
+# The same presentation as replacement.fringe.
+fringe lattice
+field Q
+parameters x y z
+
+region U = flat(-02, *,
+                +3)
+region V = flat(*, 2, *)
+region D = injective(*, 1, 3)
+region E = injective(0, *, *)
+
+columns U V
+rows D E
+
+matrix dense
+  -2/3 0
+     0 1

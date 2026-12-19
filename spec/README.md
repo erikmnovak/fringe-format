@@ -15,6 +15,7 @@ Read the **entire first record**. It determines which preamble records follow th
 | Header | Grading domain | Grades and order | Grammar |
 | --- | --- | --- | --- |
 | `fringe` | [Real](domains/real.md) | Real tuples in the declared coordinate order, compared coordinatewise | [domains/real.ebnf](domains/real.ebnf) |
+| `fringe lattice` | [Integer lattice](domains/lattice.md) | Integer tuples in the declared coordinate order, compared coordinatewise | [domains/lattice.ebnf](domains/lattice.ebnf) |
 | `fringe finite` | [Finite](domains/finite.md) | Vertices with names or indices, compared by equality and directed paths | [domains/finite.ebnf](domains/finite.ebnf) |
 
 ## Selecting a language
@@ -25,6 +26,7 @@ Each domain has a default region language. The selection applies to all definiti
 | --- | --- | --- | --- |
 | Real | [PolynomialQQ](languages/polynomial-qq.md) | Omit `requires`. | [languages/polynomial-qq.ebnf](languages/polynomial-qq.ebnf) |
 | Real | [RestrictedAnalytic](languages/restricted-analytic.md) | Write `requires fringe.restricted-analytic` immediately after `parameters`. | [languages/restricted-analytic.ebnf](languages/restricted-analytic.ebnf) |
+| Integer lattice | [Flange](languages/flange.md) | The header `fringe lattice` selects it. A `requires` record is invalid. | [languages/flange.ebnf](languages/flange.ebnf) |
 | Finite | [Finite](languages/finite.md) | The header `fringe finite` selects it. A `requires` record is invalid. | [languages/finite.ebnf](languages/finite.ebnf) |
 
 RestrictedAnalytic accepts every PolynomialQQ formula and adds three restricted functions and real quantification. Its grammar specifies the rules to replace in the PolynomialQQ grammar.
@@ -43,6 +45,16 @@ region early = 4*y < 1
 
 The region contains exactly the points $(x,y)$ with $y<1/4$. Decreasing either coordinate preserves that inequality, as [a row requires](fringe.md#4-validity-conditions). Using `early` for a column would be invalid because $(0,0)$ belongs to the region and the greater point $(0,1/4)$ does not.
 
+### Integer parameters
+
+In [strip.fringe](../examples/lattice/strip.fringe), `parameters x y` again names the two coordinates. The header `fringe lattice` makes them integers. The [lattice grammar](domains/lattice.ebnf) uses `definition flange_set EOL`, and the [Flange grammar](languages/flange.ebnf) supplies `flange_set`.
+
+```text
+region E = injective(2, *)
+```
+
+The first position gives the upper bound $x\le2$. The second leaves $y$ free. Both $(2,-1)$ and $(2,1)$ belong to the region. Decreasing either coordinate keeps a grade in the region, so `E` can label a row.
+
 ### Finite posets
 
 In [diamond.fringe](../examples/finite/diamond.fringe), the finite domain declares `vertices s left right t` and gives the pairs that generate the order. The [finite domain grammar](domains/finite.ebnf) uses `definition named_set EOL` because the vertices have names. With a count such as `vertices 5` it uses `definition indexed_set EOL` instead. The [finite language grammar](languages/finite.ebnf) supplies both expressions.
@@ -51,7 +63,7 @@ In [diamond.fringe](../examples/finite/diamond.fringe), the finite domain declar
 region early = down(left, right)
 ```
 
-The region contains the two incomparable vertices `left` and `right` and the vertex `s` below them. It excludes `t`, which lies above both. In both examples `early` can label a row. In the real example decreasing a coordinate keeps a point in the region. Here following an arrow backward keeps a vertex in the region. Both are instances of downward closure.
+The region contains the two incomparable vertices `left` and `right` and the vertex `s` below them. It excludes `t`, which lies above both. Here following an arrow backward keeps a vertex in the region. This gives the same downward closure that we checked by decreasing coordinates in the other two examples.
 
 ### One region in two languages
 

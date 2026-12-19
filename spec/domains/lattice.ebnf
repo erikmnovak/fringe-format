@@ -1,0 +1,7 @@
+/* Integer lattice grading domain. See lattice.md. Import field,
+   definition, name, H and EOL from ../fringe.ebnf. The Flange
+   grammar in ../languages/flange.ebnf supplies flange_set. */
+
+grades_and_regions ::= 'fringe' H 'lattice' EOL field parameters region*
+parameters         ::= 'parameters' (H name)+ EOL
+region             ::= definition flange_set EOL

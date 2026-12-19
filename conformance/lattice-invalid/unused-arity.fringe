@@ -1,0 +1,14 @@
+fringe lattice
+field Q
+parameters x y
+
+region F = flat(0, *)
+region E = injective(2, *)
+
+region spare = injective(2, *, 1)
+
+columns F
+rows E
+
+matrix dense
+  1

@@ -1,0 +1,16 @@
+# 1. Preamble
+fringe lattice
+field Q
+parameters x y
+
+# 2. Region definitions
+region F = flat(0, *)
+region E = injective(2, *)
+
+# 3. Column and row assignments
+columns F
+rows E
+
+# 4. Matrix entries
+matrix dense
+  1

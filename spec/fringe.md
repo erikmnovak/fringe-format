@@ -41,7 +41,7 @@ Words and symbols in monospace appear literally. Italics mark what you supply. A
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
 | 4. Matrix entries | `matrix dense` or `matrix sparse` *K* | List all entries by row, or supply the count *K* followed by exactly *K* nonzero entries. See [Matrices](#matrices). |
 
-The [real preamble](domains/real.md#1-records) starts with `fringe` and uses `parameters` after the field. The [finite preamble](domains/finite.md#1-records) starts with `fringe finite` and uses `vertices` and `relations`. In both cases the domain grammar connects the preamble to the appropriate region expressions. Write `fringe finite` on a single line. A separate line containing `finite` cannot select the finite domain.
+The [real preamble](domains/real.md#1-records) starts with `fringe` and the [integer lattice preamble](domains/lattice.md#1-records) with `fringe lattice`. Both use `parameters` after the field. The [finite preamble](domains/finite.md#1-records) starts with `fringe finite` and uses `vertices` and `relations`. Write the entire header on one line. A separate line containing `lattice` or `finite` cannot select a domain.
 
 The [zero example](../examples/basic/zero.fringe) has no region definitions. The records `columns` and `rows` are still required. Both lists are empty, so the matrix has zero rows and zero columns. Its final record is `matrix sparse 0`.
 
@@ -65,7 +65,7 @@ Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCI
 
 ### Region expressions
 
-The core supplies `region`, the name and `=`. The language supplies the expression to the right of `=` and determines membership at every grade of the declared poset. For example, `region alive = t < 2` uses a [real formula](domains/real.md#3-region-language), and `region alive = down(inside)` uses a [finite downset](languages/finite.md#3-mathematical-meaning). The assignment `rows alive` has the same effect in both files. It makes row 1 active precisely on the region named `alive`.
+The core supplies `region`, the name and `=`. The language supplies the expression to the right of `=` and determines membership at every grade of the declared poset. In the [three interval examples](../README.md#grading-domains-and-region-languages), the expression for `alive` is `t < 2` on the [real line](domains/real.md#3-region-language), `injective(1)` on the [integer line](languages/flange.md#3-mathematical-meaning) and `down(inside)` on the [finite chain](languages/finite.md#3-mathematical-meaning). In each file `rows alive` makes row 1 active precisely on the region named `alive`.
 
 ### Matrices
 
@@ -185,7 +185,7 @@ These conditions apply to the regions used by the matrix. An unused definition m
 
 The formula `t^2 >= 1` is legal, but [using it for a column](../conformance/invalid/not-up.fringe) violates the first condition. Its region contains $-1$ and omits $0$.
 
-For `fringe finite`, a [path between generators](languages/finite.md#4-validity-and-overlap) can witness an overlap. For `fringe`, the third condition ranges over the reals. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the regions named `right` and `left` [meet at a single grade](languages/polynomial-qq.md#an-overlap-at-a-single-irrational-grade), $\sqrt{2}$. Every rational sample misses the overlap, yet the presentation is valid.
+For `fringe finite`, a [path between generators](languages/finite.md#4-validity-and-overlap) can witness an overlap. For `fringe lattice`, [compare the bounds](languages/flange.md#4-validity-and-overlap) in every coordinate constrained by both regions. For `fringe`, the third condition ranges over the reals. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the regions named `right` and `left` [meet at a single grade](languages/polynomial-qq.md#an-overlap-at-a-single-irrational-grade), $\sqrt{2}$. Every rational sample misses the overlap, yet the presentation is valid.
 
 ## 5. Examples
 
@@ -239,15 +239,15 @@ The omitted entry $A_{21}$ is zero. Over $\mathbb F_5$ the second row is $(0,4,4
 
 A header selects a grading domain. The domain specifies the remaining preamble records, its default region language and whether `requires` may select a different language. A language determines the meaning of region expressions on that domain. Changing the language leaves the order on grades unchanged.
 
-The [real domain](domains/real.md#3-region-language) permits one optional `requires` record. The [finite domain](domains/finite.md#1-records) uses the [finite region language](languages/finite.md) with no `requires` record. Version numbers belong to the specifications and do not appear in the header or identifier.
+The [real domain](domains/real.md#3-region-language) permits one optional `requires` record. The [integer lattice](domains/lattice.md#1-records) uses [Flange](languages/flange.md) and the [finite domain](domains/finite.md#1-records) uses the [finite region language](languages/finite.md). Neither of these two domains admits a `requires` record. Version numbers belong to the specifications and do not appear in the header or identifier.
 
 An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. The [specification overview](README.md#selecting-a-language) lists the available languages and explains how to select them.
 
 ### Invalid declarations and unknown extensions
 
-After `parameters`, an unfamiliar identifier alone gives no reason to reject a file as invalid. For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` satisfies the [real preamble rules](domains/real.md#1-records). A program unfamiliar with this language cannot determine the meaning of its formulas by assuming PolynomialQQ.
+With the header `fringe`, an unfamiliar identifier alone gives no reason to reject a file as invalid. For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` after `parameters` satisfies the [real preamble rules](domains/real.md#1-records). A program unfamiliar with this language cannot determine the meaning of its formulas by assuming PolynomialQQ.
 
-The preamble rules apply even when the language is unknown. With `fringe finite`, even one [language declaration](../conformance/finite-invalid/requirement.fringe) is invalid. With `fringe`, a second `requires` record makes the file invalid whether the identifiers [match](../conformance/invalid/repeated-unknown.fringe) or [differ](../conformance/invalid/two-languages.fringe).
+The preamble rules apply even when the language is unknown. With [`fringe lattice`](../conformance/lattice-invalid/requirement.fringe) or [`fringe finite`](../conformance/finite-invalid/requirement.fringe), even one language declaration is invalid. With `fringe`, a second `requires` record makes the file invalid whether the identifiers [match](../conformance/invalid/repeated-unknown.fringe) or [differ](../conformance/invalid/two-languages.fringe).
 
 ### Changes to the core and extensions
 
@@ -261,7 +261,7 @@ Corrections to examples and clarifications that preserve validity and meaning ke
 
 Two files specify the same **presentation** if and only if they agree on the following data.
 
-1. The field, header, grading domain data and selected region language. The domain data include the [ordered parameter names](domains/real.md#4-interchange) for real grades or the [vertex labels and order relation](domains/finite.md#3-interchange) for finite grades.
+1. The field, header, grading domain data and selected region language. The domain data include the parameter names in order for [real](domains/real.md#4-interchange) and [integer](domains/lattice.md#4-interchange) grades or the [vertex labels and order relation](domains/finite.md#3-interchange) for finite grades.
 2. Every region name and the set it denotes, including unused definitions.
 3. The column and row lists, including their order and repetitions.
 4. Every matrix entry as an element of the field.

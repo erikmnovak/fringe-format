@@ -1,0 +1,16 @@
+# The first column disappears from the image as the second enters it.
+fringe lattice
+field Q
+parameters x y z
+
+region U = flat(-2, *, 3)
+region V = flat(*, 2, *)
+region D = injective(*, 1, 3)
+region E = injective(0, *, *)
+
+columns U V
+rows D E
+
+matrix sparse 2
+  1 1 -2/3
+  2 2 1

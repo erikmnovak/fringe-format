@@ -4,12 +4,13 @@ The `.fringe` files in [examples/](../examples/README.md) are valid inputs for y
 
 The `.fringe` files under `conformance/` contain deliberate errors or name an unknown extension. [rejections.json](rejections.json) explains each case.
 
-Select the checks for the [grading domain and region language](../spec/README.md#selecting-a-language) of the file. Both domains use the [same matrix rules](../spec/fringe.md#matrices) and [coordinate projections](#checking-a-structure-map).
+Select the checks for the [grading domain and region language](../spec/README.md#selecting-a-language) of the file. All domains use the [same matrix rules](../spec/fringe.md#matrices) and [coordinate projections](#checking-a-structure-map).
 
 | Grading domain | Region language | Expected results |
 | --- | --- | --- |
 | [Real](../spec/domains/real.md) | [PolynomialQQ](../spec/languages/polynomial-qq.md) | [Dimensions and map ranks](answer-keys/queries.json) |
 | [Real](../spec/domains/real.md) | [RestrictedAnalytic](../spec/languages/restricted-analytic.md) | [Dimensions and map ranks](answer-keys/restricted-analytic.json) |
+| [Integer lattice](../spec/domains/lattice.md) | [Flange](../spec/languages/flange.md) | [Membership, dimensions, ranks and projections](answer-keys/lattice.json) |
 | [Finite](../spec/domains/finite.md) | [Finite](../spec/languages/finite.md) | [Regions, dimensions, ranks and projections](answer-keys/finite.json) |
 
 ## Try these four files
@@ -25,15 +26,35 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 
 ## Invalid files and unknown extensions
 
-[rejections.json](rejections.json) groups the files in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/), [finite-invalid/](finite-invalid/) and [unsupported/](unsupported/) by what they illustrate. The names below are keys in that file. Paths start in this directory.
+[rejections.json](rejections.json) groups the files in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/), [lattice-invalid/](lattice-invalid/), [finite-invalid/](finite-invalid/) and [unsupported/](unsupported/) by what they illustrate. The names below are keys in that file. Paths start in this directory.
 
 - `parse_invalid` covers errors in the structure of a file. For example, [reference.fringe](invalid/reference.fringe) uses a region called `missing` without defining it. [region-twice.fringe](invalid/region-twice.fringe) defines `born` twice.
 - `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#4-validity-conditions) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
+- `lattice_parse_invalid` covers errors in the preamble or the bounds. In [unused-arity.fringe](lattice-invalid/unused-arity.fringe), `parameters x y` requires two arguments even for the unused region `spare`.
+- `lattice_order_invalid` covers a [column that fails upward closure](lattice-invalid/not-up.fringe), a [row that fails downward closure](lattice-invalid/not-down.fringe) and a [nonzero entry with no overlap](lattice-invalid/empty-overlap.fringe).
 - `finite_parse_invalid` covers malformed records, undeclared names and indices outside the declared range. In [unknown-generator.fringe](finite-invalid/unknown-generator.fringe), `U` is a region name where a vertex name is required. In [generator-too-large.fringe](finite-invalid/generator-too-large.fringe) the unused definition `up(1, 3)` includes 3, but `vertices 2` declares only 1 and 2.
 - `finite_order_invalid` covers [cycles](finite-invalid/cycle.fringe), [loops](finite-invalid/loop.fringe) and failures of [closure or overlap](../spec/languages/finite.md#4-validity-and-overlap).
 - `unsupported` groups the files that require `org.example.restricted`. For example, in [unknown-formula.fringe](unsupported/unknown-formula.fringe) the extension determines what `positive(t)` means. The core alone cannot settle whether this formula is valid.
 
 The [preamble](../spec/fringe.md#invalid-declarations-and-unknown-extensions) for real parameters permits at most one `requires` record. [One unfamiliar identifier](unsupported/required-extension.fringe) satisfies this rule. A second declaration makes the file invalid, whether it [names a different language](invalid/two-languages.fringe), [repeats the unfamiliar identifier](invalid/repeated-unknown.fringe) or [repeats RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
+
+## Checking a flange
+
+Open [lattice.json](answer-keys/lattice.json) at `lattice/two-projections` for [two-projections.fringe](../examples/lattice/two-projections.fringe). Each quoted grade gives one integer per parameter, in order. For instance, `"1,0"` means $x=1$ and $y=0$. The key checks selected grades on the infinite lattice.
+
+| Key | What to compare |
+| --- | --- |
+| `membership` | Each grade is paired with the names of all regions containing it, including unused ones. The order of these names does not matter. |
+| `at` | Each grade is paired with the dimension of its space. |
+| `maps` | Each triple gives the source, target and rank of a structure map. |
+| `incomparable` | Neither direction between the two grades admits a structure map. |
+| `projections` | Compare the images of the active columns in the [row coordinates of the file](#checking-a-structure-map). |
+
+From $(0,0)$ to $(1,0)$ the projection keeps row 2, giving `[[1],[4]]`. From $(0,0)$ to $(0,1)$ it keeps row 1, giving `[[1],[1]]`. Both maps have rank one. Only the second kills the [difference of the columns](../guide/flange.md#which-coordinate-does-each-step-keep). There is no map between $(1,0)$ and $(0,1)$.
+
+In [strip.fringe](../examples/lattice/strip.fringe), check the map from $(0,-1000000)$ to $(2,1000000)$. It keeps the only row. Replacing either star by 0 would remove the column at the source or the row at the target.
+
+In [replacement.fringe](../examples/lattice/replacement.fringe), the first column and first row meet at $z=3$. Changing the upper bound to 2 [makes the file invalid](lattice-invalid/empty-overlap.fringe) because the entry $-2/3$ has no overlap. Delete the triple `1 1 -2/3` and change the count to `matrix sparse 1`. The file is now valid because the entry is zero.
 
 ## Checking a finite poset
 
@@ -52,9 +73,9 @@ At `c` both columns are active. The projection to `d` keeps the first coordinate
 
 In [diamond.fringe](../examples/finite/diamond.fringe), compare the direct map from `s` to `t` with the two composites through `left` and `right`. Each composite must send the first column to zero. In [isolated.fringe](../examples/finite/isolated.fringe) the vertex `r` occurs in no pair. Its identity keeps the values $4$ and $2$ of columns 2 and 3 over $\mathbb F_5$.
 
-### Checking the same matrix on two domains
+### Checking the same matrix on three domains
 
-Compare [basic/interval.fringe](../examples/basic/interval.fringe) with [finite/interval.fringe](../examples/finite/interval.fringe). Use the [assignment to three vertices](../guide/finite.md#an-interval-and-three-vertices). The grades 0 and 1 both correspond to `inside`, so the map between them must keep the column `[1]`. The grade 2 corresponds to `after`. The map from 1 to 2 must drop the only row, giving `[[]]` in `projected_columns`. The first projection tests the identity at `inside`. The second tests a strict comparison.
+Compare [basic/interval.fringe](../examples/basic/interval.fringe) and [lattice/interval.fringe](../examples/lattice/interval.fringe) with [finite/interval.fringe](../examples/finite/interval.fringe). Use the [assignment to three vertices](../guide/finite.md#an-interval-and-three-vertices). On both lines the grades 0 and 1 correspond to `inside`, so the map between them must keep the column `[1]`. The grade 2 corresponds to `after`. The map from 1 to 2 must drop the only row, giving `[[]]` in `projected_columns`. The first projection tests the identity at `inside`. The second tests a strict comparison.
 
 ### Checking vertex indices
 
@@ -136,7 +157,7 @@ In [merge.fringe](../examples/interop/merge.fringe) the columns at $(1,1)$ are $
 | `projection` | Positions in `source_rows` that give `target_rows` in order |
 | `projected_columns` | One vector per entry of `columns`, written in `target_rows` order. With no target rows, each vector is `[]`. |
 
-In [finite.json](answer-keys/finite.json) the examples have the same projection fields except that the enclosing key supplies `file`. Number rows, columns and list positions from 1. For the next map, from $(2,1)$ to $(5/2,1)$, both row lists are `[2]`. The projection is `[1]` because row 2 is first in the source list.
+In [lattice.json](answer-keys/lattice.json) and [finite.json](answer-keys/finite.json) the enclosing key supplies `file`. Number rows, columns and list positions from 1. For the next map in `merge.fringe`, from $(2,1)$ to $(5/2,1)$, both row lists are `[2]`. The projection is `[1]` because row 2 is first in the source list.
 
 In [no-columns.fringe](../examples/algebra/no-columns.fringe) the column list is empty, so `projected_columns` is `[]`. In [no-rows.fringe](../examples/algebra/no-rows.fringe) the one active column at $t=0$ has no coordinates, giving `[[]]`. In [zero-matrix.fringe](../examples/algebra/zero-matrix.fringe) that column has one coordinate at $t=0$, and its value is zero, giving `[[0]]`.
 
@@ -158,6 +179,8 @@ At the first grade the column is absent. At the second it is active and gives a 
 ## Checking a file after writing it
 
 Read a file, write it in the other matrix storage form when [the dimensions permit it](../spec/fringe.md#matrices), then read the result. Compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance) with the original, including unused definitions and the order and repetitions in both lists. Check each matrix entry in its field. A writer can change `-1` to `4` over $\mathbb F_5$ because both represent the same element.
+
+For lattice files, compare the parameter names in order and the bounds and free positions in each region. In [replacement-dense.fringe](../examples/lattice/replacement-dense.fringe), `-02` and `+3` give the same bounds as `-2` and `3` in [replacement.fringe](../examples/lattice/replacement.fringe). The star between them leaves the second coordinate free. In [constant.fringe](../examples/lattice/constant.fringe), preserve both names for the whole lattice even though the matrix uses only one.
 
 For finite files, compare all vertex labels, the order after closing the listed pairs under paths, and the sets of vertices denoted by the regions. Replacing an index with a name such as `v1` changes the label. [branches.fringe](../examples/finite/branches.fringe) and [branches-sparse.fringe](../examples/finite/branches-sparse.fringe) should agree despite the differences in the order of declarations, pair counts, generator lists and storage. Both `vertices` alone and `vertices 0` give the same empty poset. In [empty.fringe](../examples/finite/empty.fringe), preserve the two region names and the $1\times1$ matrix even though there are no grades.
 

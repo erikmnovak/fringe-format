@@ -1,0 +1,13 @@
+# On the integer line, t < 2 means t <= 1.
+fringe lattice
+field Q
+parameters t
+
+region born = flat(0)
+region alive = injective(1)
+
+columns born
+rows alive
+
+matrix dense
+  1

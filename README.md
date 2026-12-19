@@ -10,6 +10,7 @@ This construction works over any partially ordered set (poset). The **[Fringe co
 | Header | Grading domain | Default region language | Complete example |
 | --- | --- | --- | --- |
 | `fringe` | [Real tuples](spec/domains/real.md) ordered coordinatewise | [PolynomialQQ](spec/languages/polynomial-qq.md) | [An interval on the real line](#the-four-parts-of-a-fringe-file) |
+| `fringe lattice` | [Integer tuples](spec/domains/lattice.md) ordered coordinatewise | [Flange](spec/languages/flange.md) | [A free coordinate](#a-free-coordinate-on-the-integer-lattice) |
 | `fringe finite` | [Vertices](spec/domains/finite.md) ordered by directed paths and equality | [Finite](spec/languages/finite.md) | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
 
 The real domain also admits [RestrictedAnalytic](#grading-domains-and-region-languages). The [specification overview](spec/README.md) pairs each specification with its grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
@@ -20,7 +21,7 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 
 | Part | What you write |
 | --- | --- |
-| 1. Preamble | Choose the header and the coefficient field. For `fringe`, name the real parameters in order. For `fringe finite`, give the vertex names or a count, then list the relations. |
+| 1. Preamble | Choose the header and the coefficient field. For `fringe` or `fringe lattice`, name the parameters in order. For `fringe finite`, give the vertex names or a count, then list the relations. |
 | 2. Region definitions | Give each region a name and an expression in the [selected language](spec/README.md#selecting-a-language). |
 | 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
@@ -52,7 +53,7 @@ To rename `born` to `U`, change its definition in part 2 to `region U = t >= 0` 
 
 ## How a matrix specifies the spaces
 
-The grading domain tells us how to compare grades. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$. On a finite poset, the [paths between vertices](#two-ways-out-of-a-vertex) determine the order.
+The grading domain tells us how to compare grades. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. The coordinates are real for `fringe` and integers for `fringe lattice`. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$. On a finite poset, the [paths between vertices](#two-ways-out-of-a-vertex) determine the order.
 
 A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as we move up in the order. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
 
@@ -81,6 +82,35 @@ The interval illustrates the [three conditions on the regions](spec/fringe.md#4-
 3. For each **nonzero entry**, its row and column must be active together at some grade. The entry $1$ occurs in the active matrix throughout $[0,2)$.
 
 What if we replace `region alive = t < 2` with `region alive = t < 0`? Both regions still satisfy their order conditions, but no grade satisfies both $t\ge0$ and $t<0$. The [resulting file](conformance/invalid/empty-overlap.fringe) is invalid because its entry $1$ never occurs in an active matrix. Replacing the entry by $0$ gives a valid presentation of the zero module.
+
+## A free coordinate on the integer lattice
+
+How can we give the space dimension one at $x=0,1,2$ for **every** integer $y$ and dimension zero everywhere else? In [strip.fringe](examples/lattice/strip.fringe), we give the column a lower bound on $x$ and the row an upper bound on $x$. A star in the second position leaves $y$ free.
+
+```text
+# 1. Preamble
+fringe lattice
+field Q
+parameters x y
+
+# 2. Region definitions
+region F = flat(0, *)
+region E = injective(2, *)
+
+# 3. Column and row assignments
+columns F
+rows E
+
+# 4. Matrix entries
+matrix dense
+  1
+```
+
+We chose the names `F` and `E`. The [Flange language](spec/languages/flange.md) supplies `flat` and `injective`. Here `flat(0, *)` means $x\ge0$ and `injective(2, *)` means $x\le2$. A **flange presentation** uses a flat for each column and an injective for each row.
+
+![Filled dots show the column region, the row region and their intersection. At every integer height the shared positions are 0, 1 and 2.](diagrams/strip.svg)
+
+At $(0,-1)$ and $(2,1)$ the active matrix is $[1]$, and the map between them keeps the coordinate. One more step to $(3,1)$ removes the row and sends 1 to zero. Why use a star instead of a very small lower bound? For any integer bound on $y$ there is a lower grade in the strip that the column would miss.
 
 ## Two ways out of a vertex
 
@@ -228,21 +258,23 @@ The file finishes after the required entries. Here the dense form needs two rows
 
 What changes when we write the column `born` in another way? The assignment `columns born` always puts that region on the first column. To decide when the column is active, read the preamble and the expression that defines `born`.
 
-![From the shared assignment columns born, the real domain leads to PolynomialQQ or RestrictedAnalytic expressions in t. The finite domain leads to an upset generated by a vertex.](diagrams/domains.svg)
+![The same assignment columns born uses a real formula in PolynomialQQ or RestrictedAnalytic, a flat on the integer lattice or an upset generated by a vertex on the finite poset.](diagrams/domains.svg)
 
-The two real expressions assume `parameters t`. The column becomes active at $0$ in the PolynomialQQ example and at $e^{-1}$ in the RestrictedAnalytic example. In the finite example it becomes active at the vertex `inside`.
+The two real expressions assume `parameters t`. The column becomes active at $0$ in the PolynomialQQ example and at $e^{-1}$ in the RestrictedAnalytic example. On the integer line `flat(0)` contains the integers starting at 0. In the finite example the column becomes active at the vertex `inside`.
 
-Compare [the real interval](examples/basic/interval.fringe) with [a chain of three vertices](examples/finite/interval.fringe). Both files use `field Q`, `columns born`, `rows alive` and the matrix $[1]$.
+Compare [the real interval](examples/basic/interval.fringe), [its restriction to the integers](examples/lattice/interval.fringe) and [a chain of three vertices](examples/finite/interval.fringe). All three files use `field Q`, `columns born`, `rows alive` and the matrix $[1]$.
 
-| What does the file specify? | Real domain | Finite domain |
-| --- | --- | --- |
-| Grades | `parameters t` | `vertices before inside after` |
-| Order | Usual order of real numbers | The pairs `before inside` and `inside after` |
-| Column | `region born = t >= 0` | `region born = up(inside)` |
-| Row | `region alive = t < 2` | `region alive = down(inside)` |
-| Where is the space nonzero? | $0\le t<2$ | Only at `inside` |
+| What does the file specify? | Real line | Integer line | Finite chain |
+| --- | --- | --- | --- |
+| Grades | `parameters t` | `parameters t` | `vertices before inside after` |
+| Order | Usual order on $\mathbb R$ | Usual order on $\mathbb Z$ | The pairs `before inside` and `inside after` |
+| Expression for `born` | `t >= 0` | `flat(0)` | `up(inside)` |
+| Expression for `alive` | `t < 2` | `injective(1)` | `down(inside)` |
+| Where is the space nonzero? | $0\le t<2$ | $t=0$ or $t=1$ | Only at `inside` |
 
-Send $t<0$ to `before`, $0\le t<2$ to `inside` and $t\ge2$ to `after`. This assignment preserves order. It carries the question “Is the column active at $t$?” to the same question at the corresponding vertex, and likewise for the row. Thus the finite file and this assignment recover [all the spaces and maps on the real line](guide/finite.md#an-interval-and-three-vertices).
+Why [declare the lattice](guide/flange.md#why-declare-the-lattice) if we can already write `t >= 0` and `t < 2`? Both real languages give a space at $3/2$. On the integer line $3/2$ is not a grade, and 1 is the last grade below 2.
+
+Send $t<0$ to `before`, $0\le t<2$ to `inside` and $t\ge2$ to `after`. This assignment preserves order on either line and matches the active columns and rows. The finite file gives the spaces and maps at the three vertices. To [recover them at the original grades](guide/finite.md#an-interval-and-three-vertices), we also need the assignment and its domain.
 
 ### Changing the language on a fixed domain
 
@@ -266,6 +298,7 @@ A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the a
 | Question | Guide |
 | --- | --- |
 | How do a real interval and a chain of three vertices correspond? | [An interval and three vertices](guide/finite.md#an-interval-and-three-vertices) |
+| How do I write a flange and follow a vector on the integer lattice? | [Free coordinates and projections](guide/flange.md) |
 | How do I write a presentation on a finite poset? | [Vertices, regions and paths](guide/finite.md) |
 | How do I write an upset or a downset in the plane? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |

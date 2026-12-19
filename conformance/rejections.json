@@ -78,5 +78,25 @@
     "finite-invalid/not-down.fringe": "the row contains b but omits the smaller vertex a",
     "finite-invalid/empty-overlap.fringe": "a is below c, so up(c) and down(a) have no common vertex for entry 1",
     "finite-invalid/empty-domain.fringe": "there is no vertex to witness the nonzero entry"
+  },
+  "lattice_parse_invalid": {
+    "lattice-invalid/parameters.fringe": "the lattice header requires parameters after the field",
+    "lattice-invalid/empty-parameters.fringe": "the lattice needs at least one parameter",
+    "lattice-invalid/duplicate-parameter.fringe": "the parameter x is declared twice",
+    "lattice-invalid/requirement.fringe": "the lattice header does not admit a language declaration",
+    "lattice-invalid/real-header.fringe": "the real header selects PolynomialQQ, which has no flat or injective operation",
+    "lattice-invalid/formula.fringe": "a real inequality is not a Flange expression",
+    "lattice-invalid/arity.fringe": "two parameters require two arguments",
+    "lattice-invalid/unused-arity.fringe": "the unused definition of spare has three arguments for two parameters",
+    "lattice-invalid/comma.fringe": "missing comma between the two arguments",
+    "lattice-invalid/fraction.fringe": "a bound must be an integer or a star",
+    "lattice-invalid/sign.fringe": "a sign and its digits must form a single token",
+    "lattice-invalid/variable.fringe": "a parameter name cannot stand for a bound",
+    "lattice-invalid/union.fringe": "a region definition takes a single Flange expression"
+  },
+  "lattice_order_invalid": {
+    "lattice-invalid/not-up.fringe": "the column contains (2,0) but omits (3,0)",
+    "lattice-invalid/not-down.fringe": "the row contains (0,0) but omits (-1,0)",
+    "lattice-invalid/empty-overlap.fringe": "entry (1,1) is nonzero but the column requires z >= 3 and the row requires z <= 2"
   }
 }

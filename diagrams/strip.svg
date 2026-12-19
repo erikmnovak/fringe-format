@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="395" viewBox="0 0 1000 395" role="img" aria-labelledby="title desc">
+<title id="title">A free coordinate on the integer lattice</title>
+<desc id="desc">Every horizontal row repeats the same pattern. The column contains all grades with x at least 0, the row all grades with x at most 2. At every integer y their intersection has x equal to 0, 1 or 2.</desc>
+<rect width="1000" height="395" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<path d="M333 20 L333 344" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<path d="M667 20 L667 344" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="167" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#086b64">Column F</text>
+<text x="167" y="65" text-anchor="middle" font-size="20" font-weight="400" fill="#142947">flat(0, *)</text>
+<path d="M60 206 L291.5 206" fill="none" stroke="#788fa1" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M296 206 l-9 -4.5 l-0 9 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M126 308 L126 95.5" fill="none" stroke="#788fa1" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M126 91 l-4.5 9 l9 0 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="308" y="212" text-anchor="middle" font-size="18" font-weight="400" fill="#465d72">x</text>
+<text x="143" y="97" text-anchor="middle" font-size="18" font-weight="400" fill="#465d72">y</text>
+<text x="79" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="126" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">0</text>
+<text x="173" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">1</text>
+<text x="220" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">2</text>
+<text x="267" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">3</text>
+<text x="52" y="298" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−2</text>
+<circle cx="79" cy="292" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="126" cy="292" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="173" cy="292" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="220" cy="292" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="267" cy="292" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<text x="52" y="255" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<circle cx="79" cy="249" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="126" cy="249" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="173" cy="249" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="220" cy="249" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="267" cy="249" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<text x="52" y="212" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">0</text>
+<circle cx="79" cy="206" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="126" cy="206" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="173" cy="206" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="220" cy="206" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="267" cy="206" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<text x="52" y="169" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">1</text>
+<circle cx="79" cy="163" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="126" cy="163" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="173" cy="163" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="220" cy="163" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="267" cy="163" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<text x="52" y="126" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">2</text>
+<circle cx="79" cy="120" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="126" cy="120" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="173" cy="120" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="220" cy="120" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="267" cy="120" r="9" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<text x="500" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#3644a5">Row E</text>
+<text x="500" y="65" text-anchor="middle" font-size="20" font-weight="400" fill="#142947">injective(2, *)</text>
+<path d="M393 206 L624.5 206" fill="none" stroke="#788fa1" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M629 206 l-9 -4.5 l-0 9 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M459 308 L459 95.5" fill="none" stroke="#788fa1" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M459 91 l-4.5 9 l9 0 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="641" y="212" text-anchor="middle" font-size="18" font-weight="400" fill="#465d72">x</text>
+<text x="476" y="97" text-anchor="middle" font-size="18" font-weight="400" fill="#465d72">y</text>
+<text x="412" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="459" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">0</text>
+<text x="506" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">1</text>
+<text x="553" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">2</text>
+<text x="600" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">3</text>
+<text x="385" y="298" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−2</text>
+<circle cx="412" cy="292" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="459" cy="292" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="506" cy="292" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="553" cy="292" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="600" cy="292" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="385" y="255" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<circle cx="412" cy="249" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="459" cy="249" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="506" cy="249" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="553" cy="249" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="600" cy="249" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="385" y="212" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">0</text>
+<circle cx="412" cy="206" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="459" cy="206" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="506" cy="206" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="553" cy="206" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="600" cy="206" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="385" y="169" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">1</text>
+<circle cx="412" cy="163" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="459" cy="163" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="506" cy="163" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="553" cy="163" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="600" cy="163" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="385" y="126" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">2</text>
+<circle cx="412" cy="120" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="459" cy="120" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="506" cy="120" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="553" cy="120" r="9" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="600" cy="120" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="833" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#a34410">Both active</text>
+<text x="833" y="65" text-anchor="middle" font-size="20" font-weight="400" fill="#142947">0 ≤ x ≤ 2</text>
+<path d="M726 206 L957.5 206" fill="none" stroke="#788fa1" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M962 206 l-9 -4.5 l-0 9 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M792 308 L792 95.5" fill="none" stroke="#788fa1" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M792 91 l-4.5 9 l9 0 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="974" y="212" text-anchor="middle" font-size="18" font-weight="400" fill="#465d72">x</text>
+<text x="809" y="97" text-anchor="middle" font-size="18" font-weight="400" fill="#465d72">y</text>
+<text x="745" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="792" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">0</text>
+<text x="839" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">1</text>
+<text x="886" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">2</text>
+<text x="933" y="336" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">3</text>
+<text x="718" y="298" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−2</text>
+<circle cx="745" cy="292" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="792" cy="292" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="839" cy="292" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="886" cy="292" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="933" cy="292" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="718" y="255" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<circle cx="745" cy="249" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="792" cy="249" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="839" cy="249" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="886" cy="249" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="933" cy="249" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="718" y="212" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">0</text>
+<circle cx="745" cy="206" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="792" cy="206" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="839" cy="206" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="886" cy="206" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="933" cy="206" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="718" y="169" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">1</text>
+<circle cx="745" cy="163" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="792" cy="163" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="839" cy="163" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="886" cy="163" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="933" cy="163" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="718" y="126" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">2</text>
+<circle cx="745" cy="120" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<circle cx="792" cy="120" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="839" cy="120" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="886" cy="120" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="933" cy="120" r="7" fill="#fbfcfe" stroke="#788fa1" stroke-width="2"/>
+<text x="500" y="377" text-anchor="middle" font-size="18" font-weight="400" fill="#142947">Filled dots belong to the set. The same pattern repeats at every integer y.</text>
+</g>
+</svg>

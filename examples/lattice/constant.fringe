@@ -1,0 +1,13 @@
+# The whole lattice can label both a row and a column.
+fringe lattice
+field Q
+parameters x y
+
+region flat = flat(*, *)
+region spare = injective(*, *)
+
+columns flat
+rows flat
+
+matrix dense
+  1

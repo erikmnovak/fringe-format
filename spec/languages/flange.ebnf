@@ -1,0 +1,8 @@
+/* Flange region language. See flange.md. Supply flange_set to
+   ../domains/lattice.ebnf. Import natural from ../fringe.ebnf.
+   Give one bound per parameter. Horizontal space is optional between
+   tokens. An integer, including its optional sign, is a single token. */
+
+flange_set ::= ('flat' | 'injective') '(' bound (',' bound)* ')'
+bound      ::= integer | '*'
+integer    ::= ('+' | '-')? natural

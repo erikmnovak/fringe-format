@@ -1,0 +1,15 @@
+# At (0,0) both rows are active. Each step to (1,0) or (0,1) drops one.
+fringe lattice
+field Fp 5
+parameters x y
+
+region U = flat(-1, -1)
+region left = injective(0, *)
+region below = injective(*, 0)
+
+columns U U
+rows left below
+
+matrix dense
+  1  1
+  1 -1
