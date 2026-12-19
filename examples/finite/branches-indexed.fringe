@@ -1,0 +1,21 @@
+# In branches.fringe, a, b, c, d, e correspond to 5, 4, 3, 2, 1 here.
+fringe finite
+field Q
+vertices 5
+relations 4
+  5 3
+  4 3
+  3 2
+  3 1
+
+region U = up(5)
+region V = up(4)
+region D = down(2)
+region E = down(1)
+
+columns U V
+rows D E
+
+matrix dense
+  1 1
+  1 0

@@ -1,0 +1,12 @@
+# The same presentation as empty.fringe.
+fringe finite
+field Q
+vertices 0
+relations 0
+
+region all = true
+region none = false
+
+columns all
+rows none
+matrix sparse 0

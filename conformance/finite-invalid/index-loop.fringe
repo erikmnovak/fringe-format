@@ -1,0 +1,11 @@
+fringe finite
+field Q
+vertices 2
+relations 1
+  1 01
+
+region all = true
+
+columns all
+rows all
+matrix sparse 0

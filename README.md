@@ -5,7 +5,7 @@ A `.fringe` file describes a persistence module over real parameters or a finite
 | What are the grades? | Header | Complete example |
 | --- | --- | --- |
 | Points in $\mathbb R^n$, ordered coordinatewise | `fringe` | [An interval on the real line](#the-four-parts-of-a-fringe-file) |
-| Named vertices, ordered by the relations in the file | `fringe finite` | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
+| Vertices with names or indices, ordered by the relations in the file | `fringe finite` | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
 
 The **[core specification](spec/fringe.md)** defines valid files and the linear maps between spaces. The **[finite poset specification](spec/finite.md)** gives the rules for vertices and relations. The **[example collection](examples/README.md)** gives complete files and explains what to check in each one.
 
@@ -15,7 +15,7 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 
 | Part | What you write |
 | --- | --- |
-| 1. Preamble | Choose the header and the coefficient field. For `fringe`, name the real parameters in order. For `fringe finite`, name the vertices and give the relations between them. |
+| 1. Preamble | Choose the header and the coefficient field. For `fringe`, name the real parameters in order. For `fringe finite`, give the vertex names or a count, then list the relations. |
 | 2. Region definitions | Name each region and give a [formula in real parameters](#language-specifications) or a [set of vertices](spec/finite.md#3-regions). |
 | 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
@@ -116,7 +116,31 @@ The column region `up(b)` contains `b` and everything above it. The row region `
 
 At `b` only the second column is active. Its vector $(1,0)$ reaches `c` unchanged. The map to `d` keeps row 1 and sends it to 1. The map to `e` keeps row 2 and sends it to 0. **Which column accounts for the dimension at `e`?** The first column, $(1,1)$ at `c`, still gives 1 there.
 
-The [finite poset guide](guide/finite.md) computes the maps and shows how to write a region with several minimal vertices. The [finite specification](spec/finite.md) gives the rules for listing vertices and relations.
+### How do we declare 20,000 vertices?
+
+Write **`vertices 20000`** to declare all the vertices from 1 through 20,000. Here is the complete file [indexed-20000.fringe](examples/finite/indexed-20000.fringe).
+
+```text
+fringe finite
+field Q
+vertices 20000
+relations 2
+  20000 7
+  7 1
+
+region U = up(20000, 27)
+region D = down(1, 27)
+
+columns U
+rows D
+
+matrix dense
+  1
+```
+
+The pairs put vertex `20000` below `7` and `7` below `1`. Only the paths determine which distinct vertices are comparable. Vertex `27` occurs in neither pair, so it is isolated. Yet both regions include it as a generator. The matrix entry 1 therefore contributes at all four vertices, and the remaining 19,996 carry the zero space.
+
+The [finite poset guide](guide/finite.md#which-vertices-do-the-numbers-identify) follows the vector from `b` again after numbering the five vertices. The [finite specification](spec/finite.md#vertex-names-and-indices) gives the rules for choosing names or indices.
 
 ## How two vectors become equal
 

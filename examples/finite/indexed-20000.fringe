@@ -1,0 +1,15 @@
+fringe finite
+field Q
+vertices 20000
+relations 2
+  20000 7
+  7 1
+
+region U = up(20000, 27)
+region D = down(1, 27)
+
+columns U
+rows D
+
+matrix dense
+  1

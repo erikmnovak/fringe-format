@@ -1,0 +1,12 @@
+fringe finite
+field Q
+vertices 2
+relations 0
+
+region U = up(1)
+region D = down(2)
+
+columns U
+rows D
+matrix dense
+  1

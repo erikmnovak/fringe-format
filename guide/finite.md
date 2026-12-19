@@ -61,6 +61,32 @@ Both maps out of `c` have rank one. The map to `d` takes $(x,y)$ to $x$ and the 
 
 We can also go directly from `b` to each destination. Keep the column active at the start and the row active at the end. The two entries are $A_{12}=1$ for `d` and $A_{22}=0$ for `e`. This gives the same maps as going through `c`. The [rank formula](../spec/fringe.md#the-structure-map-between-grades) works for any comparable pair, including a pair omitted from `relations`.
 
+## Which vertices do the numbers identify?
+
+In [branches-indexed.fringe](../examples/finite/branches-indexed.fringe) we number the five vertices in reverse order.
+
+| Name in the diagram | `a` | `b` | `c` | `d` | `e` |
+| --- | --- | --- | --- | --- | --- |
+| Index in the file | 5 | 4 | 3 | 2 | 1 |
+
+```text
+vertices 5
+relations 4
+  5 3
+  4 3
+  3 2
+  3 1
+
+region U = up(5)
+region V = up(4)
+region D = down(2)
+region E = down(1)
+```
+
+Follow the second column again. It starts at vertex 4, reaches 3 and survives at 2. It maps to zero at 1. The assignment `columns U V` still puts region `V` in the second position. The 4 in `up(4)` identifies the vertex that generates the region. The matrix still has just two columns.
+
+What happens if we increase `vertices 5` to `vertices 20000` and leave everything else alone? Each of the 19,995 additional vertices is isolated. None belongs to any of these four regions, so each carries the zero space. An isolated vertex can also carry a nonzero space. In [indexed-20000.fringe](../examples/finite/indexed-20000.fringe), both `up(20000, 27)` and `down(1, 27)` contain 27 because each lists it as a generator. The sole matrix entry is 1, so the space at 27 has dimension one.
+
 ## Two paths with the same endpoints
 
 In [diamond.fringe](../examples/finite/diamond.fringe), the vertex `s` lies below both `left` and `right`, which in turn lie below `t`. Neither middle vertex lies below the other. How do we specify a column that first appears at both of them?
@@ -95,7 +121,7 @@ Let $M$ be a persistence module on a finite poset $P$ over a field $k$ allowed b
 - For each vertex $y$, use one row for each basis vector of $M_y$. Assign all these rows to the region `down(y)`.
 - In the block of rows for $y$ and columns for $x$, write the matrix of $M(x\le y)$ if $x\le y$. Otherwise write zero.
 
-Here `x` and `y` stand for the vertex names in the file. A nonzero block has an overlap because $x$ itself lies in both regions. At a vertex $p$, the active columns come from $x\le p$ and the active rows from $y\ge p$. Each active block factors through $M_p$. Thus the active matrix represents the composite
+Here `x` and `y` stand for the vertex names or indices in the file. A nonzero block has an overlap because $x$ itself lies in both regions. At a vertex $p$, the active columns come from $x\le p$ and the active rows from $y\ge p$. Each active block factors through $M_p$. Thus the active matrix represents the composite
 
 ```math
 \bigoplus_{x\le p}M_x

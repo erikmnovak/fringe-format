@@ -38,12 +38,12 @@ In the Record column, words and symbols in monospace, such as `region` and `=`, 
 | | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
 | | `parameters` *name …* | For `fringe`, choose one or more distinct real parameter names in coordinate order. |
 | | `requires` *identifier* | Optional after `parameters`. Choose a [region language](README.md#selecting-a-language). Omit for PolynomialQQ. See [§6](#6-versioning-and-extensions). |
-| | `vertices` *name …* | For `fringe finite`, name every vertex of the poset once. |
-| | `relations` *N* | After `vertices`, give exactly *N* [strict pairs](finite.md#2-the-order-on-the-vertices), smaller vertex first, one pair per record. |
+| | `vertices` *name …* or `vertices` *N* | For `fringe finite`, list each vertex once by name or give the [count of vertices](finite.md#vertex-names-and-indices) numbered from 1 through $N$. |
+| | `relations` *M* | After `vertices`, give exactly *M* [strict pairs](finite.md#2-the-order-on-the-vertices), lower vertex first, one pair per record. |
 | 2. Region definitions | `region` *name* `=` *expression* | Use a [formula in real parameters](#exact-formulas) or a [set of vertices](finite.md#3-regions), according to the header. Give one record per definition. This part can be empty. |
 | 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
-| 4. Matrix entries | `matrix dense` or `matrix sparse` *N* | List all entries by row, or supply the count *N* followed by exactly *N* nonzero entries. See [Matrices](#matrices). |
+| 4. Matrix entries | `matrix dense` or `matrix sparse` *K* | List all entries by row, or supply the count *K* followed by exactly *K* nonzero entries. See [Matrices](#matrices). |
 
 After the field, `fringe` takes `parameters` and optionally `requires`. The header `fringe finite` takes `vertices` and `relations` instead. See the [complete finite file](finite.md#1-records) for the count and pair records.
 
@@ -57,7 +57,7 @@ Some words are **keywords** only in particular positions. After `matrix` the onl
 
 The five **reserved words** (`true`, `false`, `and`, `or`, `not`) cannot name a parameter, a vertex, a region or a bound variable. Names and keywords are case sensitive. A name starts with an ASCII letter or underscore and continues with zero or more ASCII letters, digits or underscores.
 
-Region names have a separate scope from parameter or vertex names. In a real formula the only free variables are declared parameters. A language may bind auxiliary variables within a formula. Region definitions cannot refer to other regions, so their order does not matter.
+Region names have a separate scope from parameter or vertex names. A [vertex index](finite.md#vertex-names-and-indices) can occur in relation pairs and in `up` or `down`. The `columns` and `rows` records always take region names. In a real formula the only free variables are declared parameters. A language may bind auxiliary variables within a formula. Region definitions cannot refer to other regions, so their order does not matter.
 
 The file may contain zero or more region definitions. Define each region name exactly once. A name may occur any number of times in either list or go unused. Each occurrence specifies a separate column or row, even when the entries agree.
 
@@ -86,7 +86,7 @@ The last formula defines the column region in [a complete subanalytic presentati
 Part 3 fixes the matrix dimensions. With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. The keyword after `matrix` in part 4 specifies how the entries are written.
 
 - After `matrix dense`, write exactly $m$ rows of $r$ scalars each, including zeros. List the rows and the entries within each row in the order given in part 3.
-- After `matrix sparse`, write the number $N$ of nonzero entries on the same line. Use an unsigned decimal integer with $0\le N\le mr$. Follow it with exactly $N$ records, in any order. Each record gives the row number, column number and value of one nonzero entry.
+- After `matrix sparse`, write the number $K$ of nonzero entries on the same line. Use an unsigned decimal integer with $0\le K\le mr$. Follow it with exactly $K$ records, in any order. Each record gives the row number, column number and value of one nonzero entry.
 
 The file finishes after the required matrix records. Comments and blank lines do not count as records. Missing records, extra records and dense rows of the wrong length make the file invalid. Only whitespace and comments may follow the last record.
 
@@ -269,13 +269,15 @@ The preamble rules apply even when the language is unknown. With `fringe finite`
 
 A [new region language](README.md#defining-another-language) can change how membership is expressed. An incompatible change to a language requires a new identifier. Adding a record type, changing the structure of the file or changing the meaning of a core record requires a new core header. The core also determines how to interpret field elements, compare grades and recover spaces and maps from the matrix.
 
+The two forms of `vertices` share the same header. Both declare the vertices in a single record, and the forms are unambiguous because a name cannot begin with a digit.
+
 Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers. Interpreting a core document requires no external resources or code supplied by the file author.
 
 ## 7. Interchange and conformance
 
 Two files specify the same **presentation** if and only if they agree on the following data.
 
-1. The field and header. For `fringe`, also the ordered parameter names and selected region language. For `fringe finite`, also the [vertex names and order relation](finite.md#5-interchange), including all comparisons implied by paths.
+1. The field and header. For `fringe`, also the ordered parameter names and selected region language. For `fringe finite`, also the [vertex labels and order relation](finite.md#5-interchange), including all comparisons implied by paths.
 2. Every region name and the set it denotes, including unused definitions.
 3. The column and row lists, including their order and repetitions.
 4. Every matrix entry as an element of the field.

@@ -6,7 +6,7 @@ Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [thr
 
 ## Read a space and a map
 
-A **grade** $p$ is a point in real coordinates or a named vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+A **grade** $p$ is a point in real coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
 Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
 
@@ -20,16 +20,18 @@ Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces
 
 ## Finite posets
 
-Each of these files begins with `fringe finite`. Read each relation from the smaller vertex to the larger one. Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
+Each of these files begins with `fringe finite`. The [vertex declaration](../spec/finite.md#vertex-names-and-indices) gives a list of names or a count. Read each pair from the lower vertex to the upper one, even when the indices decrease. Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
 
 | File | What to check |
 | --- | --- |
 | [branches.fringe](finite/branches.fringe) | Both maps out of `c` have rank one. From `b`, the map to `d` has rank one and the map to `e` has rank zero. |
 | [branches-sparse.fringe](finite/branches-sparse.fringe) | The same presentation. Six pair records give the same order as the four in the dense file. The extra arguments of `up(b,c,b)` leave the set unchanged. |
+| [branches-indexed.fringe](finite/branches-indexed.fringe) | [Number the five vertices in reverse order](../guide/finite.md#which-vertices-do-the-numbers-identify). The map from 4 to 2 has rank one and the map from 4 to 1 has rank zero. |
+| [indexed-20000.fringe](finite/indexed-20000.fringe) | `vertices 20000` declares all 20,000 vertices. Only 20000, 7, 1 and 27 carry a nonzero space. Vertex 27 is isolated. |
 | [diamond.fringe](finite/diamond.fringe) | `up(left, right)` assigns both minimal vertices to one column. Each arrow has rank one. The map from `s` to `t` has rank zero along both paths. |
 | [isolated.fringe](finite/isolated.fringe) | The vertex `r` occurs in no pair. Its two active columns have values $4$ and $2$ in $\mathbb F_5$, so their span has dimension one. |
 | [antichain.fringe](finite/antichain.fringe) | The two vertices are incomparable. The entry $-3/5$ occurs at both. The empty regions leave column 2 and row 2 inactive everywhere. |
-| [empty.fringe](finite/empty.fringe) | There are no vertices. The two named regions coincide, and the sole matrix entry is zero. |
+| [empty.fringe](finite/empty.fringe) and [empty-indexed.fringe](finite/empty-indexed.fringe) | There are no vertices. The two named regions coincide, and the sole matrix entry is zero. |
 
 ## Build regions
 
