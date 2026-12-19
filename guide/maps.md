@@ -10,7 +10,7 @@ In the first file the single column and row use the entire real line, and the ma
 
 The second file uses the identity matrix of size two. We chose the region names `always` for the whole line, `early` for $t<1$ and `late` for $t\ge1$. The lines `columns always late` and `rows early always` assign those regions in matrix order.
 
-A row or column is **active** when the grade belongs to its region. For $t<1$ only the first column is active and both rows are active. The space is the span of $(1,0)$ in $\mathbb Q^2$. For $t\ge1$ both columns are active and only the second row is active, so the matrix is $[0,1]$. Its columns span $\mathbb Q$.
+A row or column is **active** when the grade belongs to its region. For $t<1$ only the first column is active and both rows are active. The space is the span of $(1,0)$ in $\mathbb Q^2$. For $t\ge1$ both columns are active and only the second row is active, so the matrix is $[0,1]$. Column 1 stays active because its region is `always`. Its vector becomes zero because its only nonzero entry was in the deleted row.
 
 The map from 0 to 1 keeps the second coordinate. It sends $(1,0)$ to 0. The second column accounts for the dimension at 1, but no vector at 0 maps to its value 1. Thus the map has rank zero even though both spaces have dimension one.
 
@@ -30,13 +30,15 @@ A_p=\begin{pmatrix}
 A_q=\begin{pmatrix}1&1\end{pmatrix}.
 ```
 
-Over $\mathbb Q$ the columns of $A_p$ form a basis because its determinant is $-2$. The structure map has two useful descriptions. In the coordinates given by the rows it takes $(a,b)$ to $a$. In the basis given by the columns, a pair of coefficients $(u,v)$ represents
+Compare $A_q=[1,1]$ with $[0,1]$ in the replacement example. Both matrices have two active columns and rank one. Here both columns are nonzero, but the second lies in the span of the first. In each case the [dimension increases](../README.md#which-columns-contribute-to-the-dimension) only once as we read the columns from left to right.
+
+Over $\mathbb Q$ the columns of $A_p$ form a basis of $M_p$ because the determinant is $-2$. At $q$ the single vector $(1)$ is a basis of $M_q$. In row coordinates the structure map takes $(a,b)$ to $a$. In the column basis at $p$, a pair of coefficients $(u,v)$ represents
 
 ```math
 u(1,1)+v(1,-1)=(u+v,u-v).
 ```
 
-The map therefore sends $(u,v)$ to $u+v$ in this basis. For instance, $(1,-1)$ in column coefficients represents $(0,2)$ in row coordinates, which maps to zero. Over $\mathbb F_2$ both columns equal $(1,1)$, so they no longer form a basis.
+The coordinate of its image in the basis at $q$ is therefore $u+v$. For instance, $(1,-1)$ in column coefficients represents $(0,2)$ in row coordinates, which maps to zero. Over $\mathbb F_2$ both columns of $A_p$ equal $(1,1)$, so they no longer form a basis.
 
 For arbitrary bases, put the basis vectors of $M_p$ and $M_q$ into the columns of $B_p$ and $B_q$ in their respective row coordinates. To find the matrix $T$ of the structure map, solve
 

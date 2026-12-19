@@ -2,7 +2,7 @@
 
 Each `.fringe` file here is a complete presentation. The numbered comments in [interval.fringe](basic/interval.fringe) mark the [four parts of a file](../README.md#the-four-parts-of-a-fringe-file). The preamble names the parameter `t`, and the region definitions name the sets $t\ge0$ and $t<2$. Assigning the first set to one column and the second to one row leaves just one matrix entry to fill in.
 
-Compare [two-columns.fringe](semialgebraic/two-columns.fringe) with [sparse.fringe](algebra/sparse.fringe). Only part 4 changes, and both files give the same entries. In [two-columns-f2.fringe](algebra/two-columns-f2.fringe) we change only the preamble of the original. Changing `field Q` to `field Fp 2` makes the two columns equal because $-1=1$ in the new field.
+Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [three-births.fringe](algebra/three-births.fringe). Only part 4 changes. The [sparse form](../README.md#how-to-read-a-sparse-matrix) lists five entries of the same $2\times3$ matrix. The omitted entry in row 2, column 1 is zero.
 
 ## Read a space and a map
 
@@ -20,7 +20,7 @@ Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces
 
 ## Build regions
 
-In these examples the matrix has a single nonzero entry. The [support](../guide/regions.md), the set of grades with nonzero space, is the intersection of the column and row regions.
+In these examples the matrix has a single nonzero entry. The [support](../spec/fringe.md#support-of-the-module), the set of grades with nonzero space, is the intersection of the column and row regions. The [regions guide](../guide/regions.md) draws three such intersections.
 
 | File | What to check |
 | --- | --- |

@@ -11,7 +11,7 @@
 
 /* The four lines group the preamble, region definitions, column and row
    assignments, and matrix entries. Consume the entire document. */
-document     ::= 'fringe' EOL field parameters requirement*
+document     ::= 'fringe' EOL field parameters requirement?
                  region*
                  columns rows
                  (dense | sparse)
@@ -32,7 +32,8 @@ sparse       ::= 'matrix' H 'sparse' H natural EOL
                  (positive H positive H scalar EOL)*
 scalar       ::= ('+' | '-')? natural ('/' positive)?
 
-/* The formula production is supplied by the selected language.
+/* The optional requirement selects one region language for the file.
+   Only the formula production and its subsidiary rules come from it.
    Default: languages/polynomial-qq.ebnf.
    The record 'requires fringe.restricted-analytic' selects the extension
    in languages/restricted-analytic.ebnf. See README.md for examples. */

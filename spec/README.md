@@ -31,7 +31,7 @@ The core determines how the file can use the resulting set. In `rows everywhere 
 
 ## Selecting a language
 
-The [preamble](fringe.md#records) selects one language for every region definition, including unused definitions. Without a language declaration, the file uses PolynomialQQ. To select RestrictedAnalytic, write `requires fringe.restricted-analytic` after `parameters`. The word `requires` is a core keyword and `fringe.restricted-analytic` is the registered identifier.
+The [preamble](fringe.md#records) selects one language for every region definition, including unused definitions. It allows at most one `requires` record. Without it the file uses PolynomialQQ. To select RestrictedAnalytic, write `requires fringe.restricted-analytic` immediately after `parameters`. The word `requires` is a core keyword and `fringe.restricted-analytic` is the registered identifier.
 
 RestrictedAnalytic extends the polynomial grammar with three restricted functions and quantification over real variables. It accepts every PolynomialQQ formula. A file that declares RestrictedAnalytic uses that language even if every formula is polynomial.
 
@@ -61,16 +61,16 @@ The row and matrix entries stay the same. The two files describe the same module
 
 ## Extension identifiers
 
-The [rules for extension declarations](fringe.md#invalid-declarations-and-unknown-extensions) apply to the entire preamble. For example, repeating an identifier is invalid even if the identifier is unfamiliar.
+Each identifier selects a region language. A second `requires` record [violates the core grammar](fringe.md#invalid-declarations-and-unknown-extensions), even if it names a different language.
 
 The `fringe.` prefix is reserved for specifications registered here. Independent publishers should use an identifier under a domain they control. Identifiers name specifications. They are never instructions to fetch a file or run code.
 
 ## Defining another language
 
-1. Choose a distinct [extension identifier](fringe.md#6-versioning-and-extensions). State which core and which other extensions the language works with.
+1. Choose a distinct [extension identifier](fringe.md#6-versioning-and-extensions). State which core the language uses.
 2. Supply a grammar for `formula`, including tokenization, precedence, name binding and interactions with the core record rules.
 3. Define exact values and truth conditions at **every** real grade, including domain boundaries, undefined arguments, constants and quantified variables. Either exclude undefined terms by a decidable syntax rule or assign them an unambiguous total meaning.
 4. State which mathematical family is described, which assumptions justify that statement and any restrictions on representation. Preserve order closure and overlap as separate [validity conditions](fringe.md#4-validity-conditions).
 5. Give [examples](../examples/README.md) with the expected values at boundaries and the maps between grades. Include a malformed formula and a legal formula whose use violates a geometric condition. For any translations, state whether they preserve the [presentation](fringe.md#7-interchange-and-conformance) or only the module.
 
-A new language may define its own formula grammar independently of PolynomialQQ. A change to the interpretation of existing formulas requires a new language identifier. A change to the meaning of the matrix field, the ambient order, the image construction or any existing core record requires a new core header.
+A language can define its formula grammar independently of PolynomialQQ. The `formula` rule is the only place where a language extends the core. Changing the interpretation of existing formulas requires a new language identifier. Introducing a new record type or changing the structure or meaning of the core requires a [new core header](fringe.md#changes-to-the-core-and-extensions).

@@ -11,6 +11,7 @@
     "invalid/axis-twice.fringe": "duplicate parameter",
     "invalid/region-twice.fringe": "duplicate definition",
     "invalid/repeated-unknown.fringe": "duplicate requirement in the preamble, even though its identifier is unknown",
+    "invalid/two-languages.fringe": "two different language declarations in a preamble that permits at most one",
     "invalid/reference.fringe": "undefined region",
     "invalid/division.fringe": "division by a variable",
     "invalid/decimal.fringe": "decimal literal",

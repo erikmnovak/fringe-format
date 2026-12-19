@@ -30,7 +30,7 @@ In the Record column, words and symbols in monospace, such as `region` and `=`, 
 | 1. Preamble | `fringe` | Identifies the format. |
 | | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
 | | `parameters` *name …* | Choose one or more distinct parameter names in coordinate order. Their number is the dimension of the parameter space. |
-| | `requires` *identifier* | Give one record per required extension. Use its [published identifier](README.md#selecting-a-language). Omit this record if no extension is required. See [§6](#6-versioning-and-extensions). |
+| | `requires` *identifier* | Optional. Select one region language by its [identifier](README.md#selecting-a-language). Omit this record for PolynomialQQ. See [§6](#6-versioning-and-extensions). |
 | 2. Region definitions | `region` *name* `=` *formula* | Name the set of grades satisfying the formula. Give one record per definition. This part can be empty. |
 | 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
@@ -60,7 +60,7 @@ Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCI
 
 A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
-In the [core grammar](fringe.ebnf), the `region` rule takes a name followed by `=` and a `formula`. The [selected language](README.md#where-the-grammars-meet) supplies the `formula` rule for the entire document. The default is [PolynomialQQ](languages/polynomial-qq.md). To select [RestrictedAnalytic](languages/restricted-analytic.md), add `requires fringe.restricted-analytic` after the parameters. See [§6](#invalid-declarations-and-unknown-extensions) for unknown or conflicting requirements.
+In the [core grammar](fringe.ebnf), the `region` rule takes a name followed by `=` and a `formula`. The [selected language](README.md#where-the-grammars-meet) supplies the `formula` rule for the entire document. The default is [PolynomialQQ](languages/polynomial-qq.md). To select [RestrictedAnalytic](languages/restricted-analytic.md), add `requires fringe.restricted-analytic` after the parameters. See [§6](#invalid-declarations-and-unknown-extensions) for unknown languages and repeated declarations.
 
 | Formula | Where it is legal | Set described |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Part 3 fixes the matrix dimensions. With $m$ names after `rows` and $r$ after `c
 
 The file finishes after the required matrix records. Comments and blank lines do not count as records. Missing records, extra records and dense rows of the wrong length make the file invalid. Only whitespace and comments may follow the last record.
 
-In a sparse triple $(j,i,a)$, the row index $j$ must satisfy $1\le j\le m$ and the column index $i$ must satisfy $1\le i\le r$. The value $a$ goes in $A_{ji}$. In the [sparse example](#the-same-matrix-in-sparse-form), `1 2 1` puts 1 in row 1, column 2.
+In a sparse triple $(j,i,a)$, the row index $j$ must satisfy $1\le j\le m$ and the column index $i$ must satisfy $1\le i\le r$. The value $a$ goes in $A_{ji}$. In the [rectangular example](#a-rectangular-matrix-in-sparse-form), `1 3 3` puts 3 in row 1, column 3.
 
 In sparse form each listed position must be in range, occur only once and have a nonzero value in the field. Unlisted positions are zero.
 
@@ -131,7 +131,17 @@ Equivalently, $M_p$ is the span of the columns of $A_p$ in the ambient space $k^
 \dim M_p=\mathrm{rank}_k(A[J_p,I_p]).
 ```
 
-If either list is empty, $M_p$ is the zero space.
+If either list is empty, $M_p$ is the zero space. An active column gives the zero vector exactly when all its entries in $J_p$ vanish. Reading $A_p$ in file order, each column increases the rank by one exactly when its vector lies outside the span of the preceding columns. See the [two examples of rank one](../README.md#which-columns-contribute-to-the-dimension).
+
+### Support of the module
+
+The **support** of $M$ is the set of grades $p$ where $M_p$ is nonzero. For every region language,
+
+```math
+\mathrm{supp}(M)=\bigcup_{A_{ji}\ne 0}(U_i\cap D_j).
+```
+
+Indeed, the column span of $A_p$ is nonzero exactly when $A_p$ has a nonzero entry. Entry $A_{ji}$ occurs in $A_p$ exactly when $p$ belongs to both its column region $U_i$ and its row region $D_j$. Take the union of these intersections over the entries that are nonzero in the declared field. If all entries vanish, the union is empty.
 
 ### The structure map between grades
 
@@ -213,44 +223,46 @@ At $p=(-1/4,1/16)$ both columns and both rows are active because their regions c
 
 Changing `field Q` to `field Fp 2` makes the columns equal at $p$ because $-1=1$ in $\mathbb F_2$. The dimension there drops to one. The inequalities still use real arithmetic. Changing only `4*y < 1` to `4*y <= 1` in the original file keeps both rows at $q$, so the map becomes the identity on $\mathbb Q^2$.
 
-### The same matrix in sparse form
+### A rectangular matrix in sparse form
 
-The four entries in this matrix are all nonzero. We can replace part 4 with the following records and leave the first three parts unchanged.
+In [three-births.fringe](../examples/algebra/three-births.fringe), `columns A B C` and `rows L R` give the $2\times3$ matrix in the [orientation example](#matrix-orientation). Its five nonzero entries appear in part 4.
 
 ```text
-matrix sparse 4
-  # row   column   coefficient
-    1       1         1
-    1       2         1
-    2       1         1
-    2       2        -1
+matrix sparse 5
+  1 1 1
+  1 2 2
+  1 3 3
+  2 2 -1
+  2 3 4
 ```
+
+The omitted entry $A_{21}$ is zero. Over $\mathbb F_5$ the second row is $(0,4,4)$, as in the [dense file](../examples/algebra/three-births-dense.fringe). Reordering the five triples leaves the matrix unchanged.
 
 ## 6. Versioning and extensions
 
-The header `fringe` identifies the core defined here. Each `requires` record names one extension by its identifier. For example, `requires fringe.restricted-analytic` selects the [RestrictedAnalytic language](languages/restricted-analytic.md). Version numbers belong to the specifications and do not appear in either record.
+The header `fringe` identifies the core defined here. **Only the region language can be extended.** A language specifies the syntax and meaning of the formula after `=` in each `region` record. The core fixes all record types, their order and their boundaries.
+
+The preamble permits **at most one** `requires` record, immediately after `parameters`. Omitting it selects [PolynomialQQ](languages/polynomial-qq.md). For example, `requires fringe.restricted-analytic` selects [RestrictedAnalytic](languages/restricted-analytic.md) for the entire file. Version numbers belong to the specifications and do not appear in either the header or the identifier.
 
 An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. The [specification overview](README.md) lists the available languages and their [identifiers](README.md#extension-identifiers).
 
 ### Invalid declarations and unknown extensions
 
-The `requires` records form a single list after `parameters`. Their order has no effect. Each identifier may occur only once. The list may select at most one region language. Additional extensions may coexist only when their specifications define the combination. A record outside the core and the declared extensions is invalid.
+An unfamiliar identifier alone gives no reason to reject a file as invalid. For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` satisfies the core declaration rule. A program unfamiliar with this language cannot determine the meaning of its formulas by assuming PolynomialQQ.
 
-**An error in the preamble takes precedence over an unknown requirement.** The core rules for the entire preamble apply even when an identifier is unfamiliar. Understanding the body requires the meaning of every declared extension. Omitting an unknown requirement or assuming the default language can change the presentation.
-
-For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` satisfies the core rules for declarations. A program unfamiliar with that extension cannot determine what the formulas mean. With [two occurrences](../conformance/invalid/repeated-unknown.fringe), the duplicate alone makes the file invalid.
+The preamble rules apply even when the language is unknown. A second `requires` record makes the file invalid whether the identifiers [match](../conformance/invalid/repeated-unknown.fringe) or [differ](../conformance/invalid/two-languages.fringe).
 
 ### Changes to the core and extensions
 
-An incompatible change to the core requires a new header. An incompatible change to an extension requires a new identifier. This lets a reader determine which rules apply from the preamble alone. Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers.
+A [new region language](README.md#defining-another-language) can change how membership is expressed. An incompatible change to a language requires a new identifier. Adding a record type, changing the structure of the file or changing the meaning of a core record requires a new core header. The core also determines how to interpret field elements, compare grades and recover spaces and maps from the matrix.
 
-An extension specification defines its grammar, mathematical domain, validity conditions and interactions with other extensions. A [new region language](README.md#defining-another-language) can change how membership is expressed. It cannot redefine a column, a row, a field element or a structure map. Interpreting a core document requires no external resources or code supplied by the file author.
+Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers. Interpreting a core document requires no external resources or code supplied by the file author.
 
 ## 7. Interchange and conformance
 
 Two files specify the same **presentation** if and only if they agree on the following data.
 
-1. The field, ordered parameter names, selected region language and set of required extensions.
+1. The field, ordered parameter names and selected region language.
 2. Every region name and the set it denotes, including unused definitions.
 3. The column and row lists, including their order and repetitions.
 4. Every matrix entry as an element of the field.

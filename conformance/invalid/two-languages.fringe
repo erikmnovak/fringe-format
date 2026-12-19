@@ -1,0 +1,14 @@
+fringe
+field Q
+parameters t
+requires fringe.restricted-analytic
+requires org.example.restricted
+
+region born = t >= 0
+region alive = t < 2
+
+columns born
+rows alive
+
+matrix dense
+  1

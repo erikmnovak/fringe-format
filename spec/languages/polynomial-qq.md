@@ -64,6 +64,6 @@ matrix dense
   1
 ```
 
-The region named `right` is $[\sqrt{2},\infty)$. The region named `left` contains all nonpositive numbers and all positive numbers whose square is at most 2, so it is $(-\infty,\sqrt{2}]$. The entry 1 occurs in the active matrix only at $\sqrt{2}$. The dimension there is one and everywhere else it is zero.
+The region named `right` is $[\sqrt{2},\infty)$. The region named `left` contains all nonpositive numbers and all positive numbers whose square is at most 2, so it is $(-\infty,\sqrt{2}]$. The entry 1 occurs in the active matrix only at $\sqrt{2}$. The dimension there is one and everywhere else it is zero. The [conformance check](../../conformance/README.md#a-dimension-that-rational-grades-miss) uses that exact grade.
 
 The [same column region in RestrictedAnalytic](../README.md#one-region-in-two-languages) uses an existential quantifier. The [example collection](../../examples/README.md#build-regions) also includes a diagonal strip and a disconnected overlap.

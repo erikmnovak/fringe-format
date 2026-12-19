@@ -50,17 +50,11 @@ The regions agree on the **whole plane**, including beyond the cap. Both documen
 
 The arrow from $p=(1/2,2/3)$ to $q=(1,1)$ in the diagram represents the identity on $\mathbb Q$ because the only row stays active. At $r=(4/3,1)$ the row is inactive. The map from $q$ to $r$ deletes the only coordinate, so its rank is zero.
 
-The [conformance guide](../conformance/README.md#checking-dimensions-and-map-ranks) explains how to compare the [expected dimensions and map ranks](../conformance/answer-keys/restricted-analytic.json) for both descriptions of the band.
+Compare the [expected dimensions and map ranks](../conformance/answer-keys/restricted-analytic.json) for both descriptions of the band. At $x=2$ the space is zero for every $y$, so [check the column itself](../conformance/README.md#checking-a-column-when-its-row-is-inactive) to tell whether the two definitions still agree there.
 
 ## Why polynomial regions cannot describe the band
 
-Let $A$ be the matrix of any finite presentation with column regions $U_i$ and row regions $D_j$. A submatrix has nonzero column span exactly when it contains a nonzero entry. Entry $A_{ji}$ occurs at the grades in $U_i\cap D_j$. The support is therefore
-
-```math
-\bigcup_{A_{ji}\ne0}(U_i\cap D_j).
-```
-
-For polynomial formulas this finite union is **semialgebraic**, meaning it can be described by a finite Boolean combination of polynomial equalities and inequalities. Suppose such a combination described $S$.
+By the [support formula](../spec/fringe.md#support-of-the-module), the support of any finite fringe presentation is a finite union of intersections of column and row regions. For polynomial regions this makes the support **semialgebraic**, meaning it can be described by a finite Boolean combination of polynomial equalities and inequalities. Suppose such a combination described $S$.
 
 For any finite Boolean combination of polynomial comparisons, a boundary point must lie on a zero set of some nonzero comparison polynomial. Otherwise the signs are constant in a neighborhood. Discard identically zero polynomials first. Multiplying all the remaining polynomials would thus give a nonzero polynomial $P$ with $P(x,e^{-x})=0$ on $0<x<1$.
 

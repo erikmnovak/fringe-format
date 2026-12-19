@@ -10,10 +10,10 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 
 | Part | What you write |
 | --- | --- |
-| 1. Preamble | Begin with `fringe`. Choose the field for the matrix entries and name the real parameters in order. List any required extensions after `parameters`. |
+| 1. Preamble | Begin with `fringe`. Choose the field for the matrix entries and name the real parameters in order. To select a [region language](#language-specifications) other than the default, add one `requires` line after `parameters`. |
 | 2. Region definitions | Give each region a name and a formula in the parameters. |
 | 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
-| 4. Matrix entries | Use `matrix dense` to list every entry by row. For sparse form, write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
+| 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
 
 In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe.md#names-and-keywords).
 
@@ -99,20 +99,6 @@ matrix dense
 
 How large is $A$? Part 2 defines three regions. In part 3, `columns U U` gives **two columns** because each occurrence of `U` counts separately. The two names in `rows everywhere early` give two rows. Thus $A$ is a $2\times 2$ matrix whose columns differ in the second row.
 
-The [sparse file](examples/algebra/sparse.fringe) keeps the first three parts and replaces part 4 with these lines.
-
-```text
-matrix sparse 4         # Four nonzero entries follow.
-  2 2 -2/2
-  1 1 1
-  2 1 1
-  1 2 1
-```
-
-The `4` counts nonzero entries. Each line gives the row, column and value of one entry. **Row and column indices start at 1.** For example, `2 1 1` puts 1 in row 2, column 1, and `2 2 -2/2` puts $-1$ in row 2, column 2. Both files describe the same matrix and the same module.
-
-The file finishes after the last expected entry. The dense example needs two rows of two entries each. The sparse example needs four triples. A missing or extra line of data makes either file invalid.
-
 At $p=(-1/4,1/16)$ we have $x\ge-1$, $y=x^2\ge0$ and $4y<1$, so both columns and both rows are active. The two columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$ because the determinant is $-2$. At $q=(0,1/4)$ both columns are still active, but $4y=1$ excludes the second row. Each column now consists of the single entry 1, so $M_q=\mathbb Q$.
 
 ![The left panel gives the dimension at each point. The matrices on the right show how deleting the second coordinate sends both columns at p to 1 at q.](diagrams/two-columns.svg)
@@ -121,13 +107,53 @@ The [order conditions](guide/regions.md) explain how to follow a vector from $p$
 
 Here $p\le q$ and the map is $(a,b)\mapsto a$. It sends both $(1,1)$ and $(1,-1)$ to 1 and their difference $(0,2)$ to zero. Over [the field with two elements](examples/algebra/two-columns-f2.fringe), $-1=1$, so the columns already agree at $p$. The same regions then give dimension one at both grades.
 
+### Which columns contribute to the dimension?
+
+At a fixed grade, read the columns in file order. For each column ask three questions.
+
+| Question | Test |
+| --- | --- |
+| Is it active? | Its region contains the grade. |
+| Does the active column give a nonzero vector? | At least one entry in the active rows is nonzero in the field. |
+| Does it increase the dimension of the span so far? | Its vector lies outside the span of the preceding active columns. |
+
+At $q$ the active matrix is $[1,1]$. Both columns are nonzero, but the second repeats the first. Compare [replacement.fringe](examples/basic/replacement.fringe) at $t=1$, where the active matrix is $[0,1]$. Both columns are active there too. The first [gives the zero vector](guide/maps.md#does-a-vector-persist-from-0-to-1), so only the second increases the dimension.
+
+## How to read a sparse matrix
+
+The first three parts of [three-births-dense.fringe](examples/algebra/three-births-dense.fringe) and [three-births.fringe](examples/algebra/three-births.fringe) are identical. We named the column regions `A`, `B` and `C` and the row regions `L` and `R`. The dense file ends with the assignments and all six entries.
+
+```text
+columns A B C
+rows L R
+
+matrix dense
+  1 2 3
+  0 4 4
+```
+
+In the sparse file only part 4 changes. The `5` counts the nonzero entries. Each line that follows gives the **row, column and value**, with both indices starting at 1.
+
+```text
+matrix sparse 5
+  1 1 1
+  1 2 2
+  1 3 3
+  2 2 -1
+  2 3 4
+```
+
+The line `1 3 3` puts 3 in row 1, column 3. Reversing the indices would ask for row 3 in a matrix with only two rows. No line lists row 2, column 1, so its entry is zero. Both files declare `field Fp 5`, so the $-1$ in row 2, column 2 equals $4$ in the dense file.
+
+The file finishes after the required entries. Here the dense form needs two rows of three entries each and the sparse form needs five triples. Missing or extra data make the file invalid.
+
 ## Language specifications
 
 Every file uses the [Fringe core](spec/fringe.md) and one **region language**. The **[specification overview](spec/README.md)** pairs each specification with its grammar and shows how the two grammars work together in a `region` record.
 
 The core defines how to assign regions to the rows and columns of a matrix. The region language determines which formulas can follow `=` and which grades satisfy them. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions.
 
-A [language extension](spec/fringe.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line at the end of the preamble selects this language for every region definition. The excerpt below shows where the first part ends and the second begins.
+The core allows [extensions](spec/fringe.md#6-versioning-and-extensions) only to the language of region formulas. The four parts of the file stay the same. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. A single `requires` line at the end of the preamble selects this language for every region definition.
 
 ```text
 parameters x y

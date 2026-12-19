@@ -50,7 +50,13 @@ The parameters range over the reals even when the matrix uses `field Fp 2`. In [
 
 In [split-overlap.fringe](../examples/pl/split-overlap.fringe) the column region is the union of the two quadrants above $(0,2)$ and $(2,0)$. Intersecting it with $x+y\le3$ leaves two disjoint triangles. At a grade in either triangle the map from the column coefficient to the row coordinate is $u\mapsto 7u$ over $\mathbb Q$. A fringe entry has one value on its entire overlap, even across disconnected pieces.
 
-With several columns and rows, the dimension is the rank of the active matrix. In [spaces and maps](maps.md) we follow two independent columns that project to the same vector.
+## Support with several rows and columns
+
+For each nonzero entry, intersect its column region with its row region. The [support of the module](../spec/fringe.md#support-of-the-module) is the union of these intersections.
+
+In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) both columns use `U`. The first row is active everywhere, so each entry in that row contributes all of `U` to the support. The second row contributes only the part of `U` where $y<1/4$. The union is still `U`.
+
+What does the second row change? Over $\mathbb Q$ the dimension is two in that part of `U` and one in the rest. In [spaces and maps](maps.md#compute-with-the-active-submatrix) we follow the two independent columns as they project to the same vector.
 
 ## Beyond polynomials
 

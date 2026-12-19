@@ -23,13 +23,15 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 - `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#4-validity-conditions) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
 - `unsupported` groups the files that require `org.example.restricted`. For example, in [unknown-formula.fringe](unsupported/unknown-formula.fringe) the extension determines what `positive(t)` means. The core alone cannot settle whether this formula is valid.
 
-Compare [one declaration](unsupported/required-extension.fringe) with [two declarations](invalid/repeated-unknown.fringe) of the same unfamiliar identifier. The second file violates the [preamble rules](../spec/fringe.md#invalid-declarations-and-unknown-extensions) because it repeats an identifier. The same rule applies to [two declarations of RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
+The [preamble](../spec/fringe.md#invalid-declarations-and-unknown-extensions) permits at most one `requires` record. [One unfamiliar identifier](unsupported/required-extension.fringe) satisfies this rule. A second declaration makes the file invalid, whether it [names a different language](invalid/two-languages.fringe), [repeats the unfamiliar identifier](invalid/repeated-unknown.fringe) or [repeats RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
 
 ## Checking the sparse entry count
 
-In [replacement.fringe](../examples/basic/replacement.fringe), `matrix sparse 2` declares two nonzero entries. The two lines that follow put a 1 at each diagonal position. Omitting the second entry would change the dimension at $t=1$ from 1 to 0.
+In [replacement.fringe](../examples/basic/replacement.fringe), `matrix sparse 2` declares two nonzero entries. The two lines that follow put a 1 at each diagonal position. Deleting just the line `2 2 1` leaves [too few entries](invalid/sparse-missing-entry.fringe), so the file is invalid.
 
-The count is [required](invalid/sparse-missing-count.fringe) and must match the number of entries. Files with [too few entries](invalid/sparse-missing-entry.fringe) or [too many entries](invalid/sparse-extra-entry.fringe) are invalid. A count of zero is valid. In [zero.fringe](../examples/basic/zero.fringe) the final record is `matrix sparse 0`. Comments and blank lines do not count as entries.
+If you also change the header to `matrix sparse 1`, the file becomes valid again. At $t=1$ only row 2 is active. It now contains two zeros, so the dimension drops from 1 to 0.
+
+The count is [required](invalid/sparse-missing-count.fringe). Changing only the count to 1 while keeping both triples gives [too many entries](invalid/sparse-extra-entry.fringe). A count of zero is valid. In [zero.fringe](../examples/basic/zero.fringe) the final record is `matrix sparse 0`. Comments and blank lines do not count as entries.
 
 Row and column indices start at 1. For a matrix with one row and one column, the only position is $(1,1)$. Both [`0 1 1`](invalid/zero-row-index.fringe) and [`1 0 1`](invalid/zero-column-index.fringe) use an index outside the matrix.
 
@@ -48,6 +50,12 @@ Each quoted string gives a **grade**, one value per parameter in the order liste
 To check how your reader handles [names and keywords](../spec/fringe.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still specifies how the entries are written.
 
 For examples that declare `requires fringe.restricted-analytic`, use [restricted-analytic.json](answer-keys/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
+
+### A dimension that rational grades miss
+
+In [irrational.fringe](../examples/semialgebraic/irrational.fringe), the answer key gives dimension zero at both $7/5$ and $3/2$. Every rational grade gives that answer. To distinguish this example from the zero module, check $x=\sqrt{2}$ exactly.
+
+Since $x>0$ and $x^2=2$, both `x >= 0 and x^2 >= 2` and `x <= 0 or x^2 <= 2` hold. The active matrix is $[1]$, so the dimension is **one** and the map from $\sqrt{2}$ to itself has rank one. This is the [only grade in the overlap](../spec/languages/polynomial-qq.md#an-overlap-at-a-single-irrational-grade). The check uses the exact root because rounding in either direction misses it.
 
 ### Isolating the third column
 
@@ -79,6 +87,19 @@ Number rows, columns and list positions from 1. For the next map, from $(2,1)$ t
 In [no-columns.fringe](../examples/algebra/no-columns.fringe) the column list is empty, so `projected_columns` is `[]`. In [no-rows.fringe](../examples/algebra/no-rows.fringe) the one active column at $t=0$ has no coordinates, giving `[[]]`. In [zero-matrix.fringe](../examples/algebra/zero-matrix.fringe) that column has one coordinate at $t=0$, and its value is zero, giving `[[0]]`.
 
 If your program uses other bases, convert its results to the specified row coordinates. Use the same change of basis at a grade for every incoming and outgoing map.
+
+### Checking a column when its row is inactive
+
+In [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) and [exponential-band.fringe](../examples/subanalytic/exponential-band.fringe), the only row requires $x\le1$. At $x=2$ the space is therefore zero for every $y$. The column still has its own [membership condition](../guide/subanalytic.md#describe-the-birth-in-two-ways), $y\ge e^{-1}$.
+
+Since $1/3<e^{-1}<1/2$, the two grades below distinguish the correct threshold from the value `rexp(-2)`, which is zero. For each grade, [projections.json](answer-keys/projections.json) checks the map from that grade to itself.
+
+| Grade | `columns` | `source_rows` and `target_rows` | `projected_columns` |
+| --- | --- | --- | --- |
+| $(2,1/3)$ | `[]` | `[]` | `[]` |
+| $(2,1/2)$ | `[1]` | `[]` | `[[]]` |
+
+At the first grade the column is absent. At the second it is active and gives a vector with no coordinates. Comparing dimensions or ranks alone would miss the difference.
 
 ## Checking a file after writing it
 
