@@ -78,8 +78,8 @@ The last three files and [zero.fringe](basic/zero.fringe) give dimension zero at
 
 | Files | What to check |
 | --- | --- |
-| [parabola.fringe](semialgebraic/parabola.fringe) and [chords.fringe](comparison/chords.fringe) | Replacing the parabolic arc by two chords changes the module by exactly $1/24$ in [diagonal interleaving distance](../guide/approximation.md). |
-| [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | The two modules agree at all 25 grid points and differ at $(-1/2,1/4)$, where the dimensions are 1 and 0. |
+| [parabola.fringe](semialgebraic/parabola.fringe) and [chords.fringe](comparison/chords.fringe) | At $(-1/4,1/16)$, the first file gives dimension 1 because $y=x^2$. The second gives dimension 0 because $x+2y=-1/8$ violates `x + 2*y >= 0`. |
+| [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | At $x=-1/2$, the column becomes active at $y=1/4$ in the first file and at $y=1/2$ in the second. Both files keep the row active through $y=2$. |
 | [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | Along $y=1$, the generators become equal at $x=2$ and both map to zero at $x=3$. |
 | [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | At $x=0$ the Fringe image has dimension one and the SCC2020 quotient has dimension zero. |
 

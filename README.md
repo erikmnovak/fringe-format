@@ -151,7 +151,6 @@ The [region language registry](spec/languages/README.md) lists the grammars and 
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |
 | When can I translate a presentation from SCC2020? | [A merge as a quotient and as an image](guide/scc2020.md) |
-| How much does a piecewise linear approximation change the module? | [Two chords and a sharp bound](guide/approximation.md) |
 
 ## Conformance
 
