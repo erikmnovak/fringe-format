@@ -7,8 +7,8 @@ region B = x >= 1 and y >= 0
 region separate = not (x >= 2 and y >= 1)
 region alive = not (x >= 3 and y >= 1)
 
-columns A B
-rows separate alive
+columns A B           # A and B name the two column regions.
+rows separate alive   # separate and alive name the row regions.
 matrix dense
   1 0
   1 1

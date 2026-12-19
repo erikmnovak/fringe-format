@@ -2,9 +2,11 @@
 
 PolynomialQQ is the default [region language](README.md) for Fringe. Build formulas from `true`, `false` and polynomial comparisons with rational coefficients, using `not`, `and` and `or` to combine them. Each formula describes the set of **grades** (tuples of real parameter values) at which it is true. Such sets are semialgebraic over $\mathbb Q$.
 
-Version 1 requires no declaration. Use the [formula grammar](polynomial-qq-1.ebnf) with the [core grammar](../fringe-1.ebnf). Every name in a term must be a declared parameter.
+Omit the `requires` record to use PolynomialQQ. The [formula grammar](polynomial-qq-1.ebnf) supplies the rules for formulas in the [core grammar](../fringe-1.ebnf). Every name in a polynomial term must be a declared parameter.
 
 ## Terms and formulas
+
+In `region early = 4*y < 1`, you choose the [region name](../fringe-1.md#names-and-keywords) `early`. The variable `y` comes from `parameters x y`. You can use `early` in a `rows` list. You cannot use it to stand for `4*y < 1` in another formula.
 
 For `parameters x y` each of the following expressions defines a subset of the plane.
 

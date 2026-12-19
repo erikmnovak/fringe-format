@@ -3,10 +3,10 @@ field Fp 2
 parameters x y
 
 region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
-region everywhere = true
-region early = 4*y < 1
+region everywhere = true   # We chose everywhere for the whole plane.
+region early = 4*y < 1     # We chose early for the region y < 1/4.
 
-columns U U
+columns U U                # Both columns use the region named U.
 rows everywhere early
 matrix dense
   1  1

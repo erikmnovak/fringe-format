@@ -26,6 +26,8 @@ Open [queries.json](expected/queries.json) and find `basic/interval`. That name 
 
 Each quoted string gives a **grade**, one value per parameter in the order listed in the file. For `parameters x y`, `"-1/4,1/16"` means $x=-1/4$ and $y=1/16$. In `at`, the number after the grade is the dimension of the vector space there. In `maps`, the number after the two grades is the rank of the map from the first to the second, meaning the dimension of its image.
 
+To check how your reader handles [names and keywords](../spec/fringe-1.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers must stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still tells the reader to expect every entry by row.
+
 For examples that declare `requires fringe.restricted-analytic 1`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
 
 ## Checking error reports
@@ -36,7 +38,9 @@ For examples that declare `requires fringe.restricted-analytic 1`, use [restrict
 - `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe-1.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
 - `unsupported` lists the two cases where the reader cannot interpret a required extension or [version](unsupported/future-language.fringe).
 
-For example, [not-up.fringe](invalid/not-up.fringe) uses `t^2 >= 1` for a column. The formula is legal. It holds at $t=-1$ and fails at $t=0$. Once a column is active, it must stay active as $t$ increases. That is why the geometry check fails.
+In [reference.fringe](invalid/reference.fringe) the line `columns missing` refers to a region the file never defines. In [region-twice.fringe](invalid/region-twice.fringe) the file defines `born` twice. A parser must catch both errors.
+
+In [not-up.fringe](invalid/not-up.fringe) the column uses `t^2 >= 1`. The formula is legal. It holds at $t=-1$ and fails at $t=0$. Once a column is active, it must stay active as $t$ increases. That is why the geometry check fails.
 
 Test the [operations your program supports](../spec/capabilities.md). If a check runs out of time, report `unresolved`. Count skipped and unresolved checks separately from passes.
 

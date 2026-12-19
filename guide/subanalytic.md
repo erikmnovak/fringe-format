@@ -1,8 +1,8 @@
 # A birth along an exponential arc
 
-Which grades lie on or above a point of the arc $(t,e^{-t})$ for $0\le t\le1$? A grade is a point $(x,y)$, and the order compares both coordinates. We need a value of $t$ for which $t\le x$ and $e^{-t}\le y$. Such a value is a **witness** to membership in the column region `birth`.
+Which grades lie on or above a point of the arc $(t,e^{-t})$ for $0\le t\le1$? A grade is a point $(x,y)$, and the order compares both coordinates. We need a value of $t$ for which $t\le x$ and $e^{-t}\le y$. Such a value is a **witness** to membership in the column region.
 
-The file [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) has matrix $[1]$ over $\mathbb Q$. Its only row uses the region `cap` defined by $x\le1$ and $y\le1$. At a grade in both regions the column spans $\mathbb Q$. Elsewhere there is no active column or no active row, so the space is zero.
+In [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) we name this region `birth` and the row region `cap`. We define `cap` by $x\le1$ and $y\le1$. The matrix is $[1]$ over $\mathbb Q$. At a grade in both regions the column spans $\mathbb Q$. Elsewhere there is no active column or no active row, so the space is zero.
 
 ![The shaded band includes the arc and the top and right edges. The grades p and q lie inside the band. The grade r is beyond its right edge.](../diagrams/subanalytic.svg)
 
@@ -14,7 +14,7 @@ S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}.
 
 ## Describe the birth in two ways
 
-In the [RestrictedAnalytic language](../spec/languages/restricted-analytic-1.md#restricted-functions), `rexp(-t)` equals $e^{-t}$ throughout $0\le t\le1$. The expression `exists` binds $t$ only within this formula. The two parameters of the file are still $x$ and $y$.
+The [RestrictedAnalytic language](../spec/languages/restricted-analytic-1.md#restricted-functions) supplies `exists` and `rexp`. We choose `t` as the name of the variable bound by `exists`. It refers to the witness only inside this formula. The parameters of the file are `x` and `y`. Throughout $0\le t\le1$, `rexp(-t)` equals $e^{-t}$.
 
 ```text
 region birth = exists(t, (

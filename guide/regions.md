@@ -11,11 +11,13 @@ At $p\in U\cap D$ the matrix $[1]$ maps the coefficient field onto itself. Elsew
 
 ![Three supports. A staircase cut off by a square, a diagonal strip with its upper edge excluded, and a region between a hyperbola and a line.](../diagrams/regions.svg)
 
+We use $U$ and $D$ for the two regions in all three pictures. In a file you can [choose their names](../spec/fringe-1.md#names-and-keywords). The staircase file calls them `stair` and `cap`. The lines `columns stair` and `rows cap` assign them to the column and row.
+
 | File | Column region $U$ | Row region $D$ |
 | --- | --- | --- |
-| [staircase.fringe](../examples/pl/staircase.fringe) | `(x >= 0 and y >= 1) or (x >= 1 and y >= 0)` | `x < 3 and y < 3` |
-| [diagonal.fringe](../examples/pl/diagonal.fringe) | `x + y >= 0` | `x + y < 2` |
-| [hyperbola.fringe](../examples/semialgebraic/hyperbola.fringe) | `x > 0 and y > 0 and x*y >= 1` | `x + y <= 4` |
+| [staircase.fringe](../examples/pl/staircase.fringe) | `region stair = (x >= 0 and y >= 1) or (x >= 1 and y >= 0)` | `region cap = x < 3 and y < 3` |
+| [diagonal.fringe](../examples/pl/diagonal.fringe) | `region start = x + y >= 0` | `region stop = x + y < 2` |
+| [hyperbola.fringe](../examples/semialgebraic/hyperbola.fringe) | `region U = x > 0 and y > 0 and x*y >= 1` | `region D = x + y <= 4` |
 
 In each panel the horizontal coordinate is $x$ and the vertical coordinate is $y$. Solid edges belong to the support and dashed edges are excluded. The diagonal strip continues in both directions beyond the picture. A **minimal grade** of a set has no distinct grade of that set below it in the product order. The staircase has two, $(0,1)$ and $(1,0)$.
 

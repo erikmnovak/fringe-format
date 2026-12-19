@@ -2,7 +2,22 @@
 
 Each `.fringe` file here is a complete presentation. A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
-Start with the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The tables below give specific predictions for each example. The [polynomial data](../conformance/expected/queries.json) and [analytic data](../conformance/expected/restricted-analytic.json) list the dimensions and map ranks at selected grades.
+Start with the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The [polynomial data](../conformance/expected/queries.json) and [analytic data](../conformance/expected/restricted-analytic.json) list the dimensions and map ranks at selected grades.
+
+## Which words can I change?
+
+You choose the [names](../spec/fringe-1.md#names-and-keywords) after `parameters` and `region`. To rename a parameter or region, change its declaration and every reference to it in that file.
+
+| Line from an example | Names you choose or reuse | Words with fixed meanings here |
+| --- | --- | --- |
+| `field Q` | None | `field` selects the matrix field. `Q` means the rational numbers. |
+| `parameters t` | Choose `t` for the parameter. | `parameters` declares the coordinates. |
+| `region born = t >= 0` | Choose `born` and reuse `t`. | `region` starts a definition. |
+| `region everywhere = true` | Choose `everywhere`. | `true` includes every grade. |
+| `columns born` | Refer to `born`. | `columns` assigns regions to columns in order. |
+| `rows everywhere early` | Refer to `everywhere` and `early`. | `rows` assigns regions to rows in order. |
+| `matrix dense` | None | `dense` means to list every entry by row. |
+| `matrix sparse` | None | `sparse` means to give the row, column and value of each nonzero entry. |
 
 ## Read a space and a map
 
@@ -45,8 +60,8 @@ The [worked example](../guide/subanalytic.md) derives the dimensions and map ran
 
 | File | What to check |
 | --- | --- |
-| [two-columns.fringe](semialgebraic/two-columns.fringe) | Both columns use `U`. Their span has dimension two at $(0,0)$ and one at $(0,1/4)$. |
-| [sparse.fringe](algebra/sparse.fringe) | The same presentation with entries out of order and an unreduced fraction. |
+| [two-columns.fringe](semialgebraic/two-columns.fringe) | Both columns use the region named `U`. Their span has dimension two at $(0,0)$ and one at $(0,1/4)$. |
+| [sparse.fringe](algebra/sparse.fringe) | The same matrix in sparse form. The line `2 2 -2/2` puts $-1$ in row 2, column 2. |
 | [two-columns-f2.fringe](algebra/two-columns-f2.fringe) | Over $\mathbb F_2$ the columns agree even at $(0,0)$ because $-1=1$. |
 | [three-births.fringe](algebra/three-births.fringe) | Over $\mathbb F_5$, the map from $(1,1)$ to $(3,2)$ sends the two active columns to $0$ and $4$ in the surviving row. |
 

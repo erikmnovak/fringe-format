@@ -1,6 +1,8 @@
 # Region language registry
 
-A **region language** specifies what can follow `=` in a `region` record and what the formula means. For each grade (a tuple of real parameter values), the formula is either true or false. Its region consists of the grades where it is true. For example, with `parameters x y` the formula `x + y < 2` includes $(0,1)$ and excludes $(1,1)$.
+A **region language** specifies what can follow `=` in a `region` record and what the formula means. For each grade (a tuple of real parameter values), the formula is either true or false. Its region consists of the grades where it is true.
+
+For example, in `region stop = x + y < 2`, the word `region` starts a definition and `stop` is a [name you choose](../fringe-1.md#names-and-keywords). With `parameters x y`, the formula `x + y < 2` includes $(0,1)$ and excludes $(1,1)$. The line `rows stop` assigns that region to the only row.
 
 The selected language supplies the rule for `formula` in the [Fringe grammar](../fringe-1.ebnf). The [core](../fringe-1.md#grades-and-regions) requires a column region to be closed under increases in the parameters and a row region under decreases. The example above is a valid row region. It fails the column condition because $(0,1)\le(1,1)$.
 
@@ -11,7 +13,7 @@ The selected language supplies the rule for `formula` in the [Fringe grammar](..
 | [PolynomialQQ](polynomial-qq-1.md) | 1 | No language requirement | [Rules](polynomial-qq-1.ebnf) | Boolean combinations of rational polynomial comparisons, including piecewise linear regions |
 | [RestrictedAnalytic](restricted-analytic-1.md) | 1 | `requires fringe.restricted-analytic 1` | [Additional rules](restricted-analytic-1.ebnf) | PolynomialQQ plus three restricted analytic functions and real existential quantification |
 
-Use a single language for all region records, including unused definitions. RestrictedAnalytic includes the polynomial syntax, so affine and analytic regions can occur together. A reader must use the declared language even when every formula is polynomial.
+In `requires fringe.restricted-analytic 1`, the identifier `fringe.restricted-analytic` and the version `1` select the language listed above. Use the same language for all region records, including unused definitions. RestrictedAnalytic includes the polynomial syntax, so affine and analytic regions can occur together. A reader must use the declared language even when every formula is polynomial.
 
 Read the required identifiers and versions as a set. Ordering confers no precedence. Repeating an identifier or selecting two known region languages is invalid. An unknown identifier or version is unsupported. Additional extensions may coexist only if their specifications define the combination. No other extensions are assigned here. The [example with `org.example.restricted`](../../conformance/unsupported/required-extension.fringe) uses an unassigned identifier.
 

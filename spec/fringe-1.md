@@ -14,16 +14,18 @@ Sections 1 through 7 and the rules linked in the table are normative. Worked exa
 
 ## A complete file
 
+Here we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as region names. The keyword `true` makes `everywhere` the entire plane. In `matrix dense`, the keyword `dense` tells the reader to expect every matrix entry, one row at a time.
+
 ```text
 fringe
 field Q
 parameters x y
 
 region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
-region everywhere = true
-region early = 4*y < 1
+region everywhere = true   # We chose everywhere for the whole plane.
+region early = 4*y < 1     # We chose early for the region y < 1/4.
 
-columns U U
+columns U U                # Both columns use the region named U.
 rows everywhere early
 matrix dense
   1  1
@@ -89,19 +91,35 @@ At $p$ the map $\Phi$ is represented by $A_p$. For $p\le q$, the source extends 
 
 The first nonblank record after removing comments must be the single word `fringe`. Read the remaining records in the order below. Apply the [grammar](fringe-1.ebnf) to logical records.
 
+In the first column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or a *formula*. An ellipsis indicates that a list can continue.
+
 | Record | Meaning |
 | --- | --- |
 | `fringe` | Begins one geometric fringe presentation |
-| `field Q` or `field Fp p` | Rationals or the prime field of order $p$. Supply the prime as an integer. |
-| `parameters x y ...` | One or more distinct names in coordinate order. The number of names is the dimension of the parameter space. |
-| `requires id version` | Zero or more required extensions. See §6 before reading their payloads. |
-| `region name = formula` | A named subset of the real parameter space. Declare zero or more of these records. |
-| `columns U ...` | Position $i$ names the upset $U_i$ for column $i$. |
-| `rows D ...` | Position $j$ names the downset $D_j$ for row $j$. |
-| `matrix dense` or `matrix sparse` | Matrix entries in one of the forms in §4 |
+| `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
+| `parameters` *name …* | Choose one or more distinct parameter names in coordinate order. Their number is the dimension of the parameter space. |
+| `requires` *identifier version* | Give one record per required extension, using its published identifier and version. Omit this record if none is required. See [§6](#6-versioning-and-extensions). |
+| `region` *name* `=` *formula* | Choose a name for the set of grades satisfying the formula. Give one record per region definition. |
+| `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
+| `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
+| `matrix dense` or `matrix sparse` | List all entries by row or give the position and value of each nonzero entry. See [§4](#4-matrices). |
 | `end` | Required terminator. Only whitespace and comments may follow. |
 
-Names and keywords are case sensitive. Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in the version number of a `requires` record. Parameter and region names consist of ASCII letters, digits and underscores and begin with a letter or underscore. The words `true`, `false`, `and`, `or` and `not` are reserved. Parameter names and region names have separate scopes. Each region is defined once. The only free variables of a region formula are declared parameters. A language may bind auxiliary variables within a formula. The two ordered lists use declared region names. Regions have no evaluation order or references to other regions in version 1. Unused definitions are allowed. A name may occur any number of times in either list. Never merge equal columns or rows.
+### Names and keywords
+
+In `region early = 4*y < 1`, the keyword `region` starts a definition. The author chooses `early` as a name for the set and uses the parameter `y` declared by `parameters x y`. In `rows everywhere early`, the second name refers back to that definition. Renaming `early` in the definition and all its references leaves the module unchanged. A writer preserving the original [presentation](#7-interchange-and-conformance) must retain the names.
+
+Some words are **keywords** only in particular positions. After `matrix` the only choices are `dense` and `sparse`. Where the grammar calls for a name, either word is legal. For example, after `region dense = true`, the line `rows dense` uses the region named `dense` while `matrix dense` still specifies how to read the entries.
+
+The five **reserved words** (`true`, `false`, `and`, `or`, `not`) cannot name a parameter, a region or a bound variable. Names and keywords are case sensitive. A name starts with an ASCII letter or underscore and continues with zero or more ASCII letters, digits or underscores.
+
+Parameter names and region names have separate scopes. The only free variables in a region formula are declared parameters. A language may bind auxiliary variables within a formula. Region definitions cannot refer to other regions, so their order does not matter.
+
+The file may contain zero or more region definitions. Define each region name exactly once. A name may occur any number of times in either list or go unused. Each occurrence specifies a separate column or row, even when the entries agree.
+
+### Numbers, lines and comments
+
+Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in the version number of a `requires` record.
 
 Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region formula continues onto subsequent physical lines while parentheses remain open. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
 
@@ -121,7 +139,10 @@ The last formula defines the column region in [a complete subanalytic presentati
 
 ## 4. Matrices
 
-With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. In dense form give one line per row and one scalar per column. In sparse form give one line per nonzero entry, in any order.
+With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. The keyword after `matrix` specifies how the entries are written.
+
+- `matrix dense` gives one line per row and one scalar per column, including zeros.
+- `matrix sparse` gives one line per nonzero entry, in any order. Each line gives the row number, column number and value.
 
 ```text
 matrix sparse
@@ -133,7 +154,9 @@ matrix sparse
 end
 ```
 
-This replaces the entire matrix block in the opening file. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero. Write just `columns` or `rows` for an empty list. Use sparse form when a nonempty row list has no columns. With zero rows, dense form has no data lines. The zero matrix can always be written as `matrix sparse` followed immediately by `end`.
+This replaces the entire matrix block in the opening file. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
+
+Write just `columns` or `rows` for an empty list. Use sparse form when a nonempty row list has no columns. With zero rows, dense form has no data lines. The zero matrix can always be written as `matrix sparse` followed immediately by `end`.
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers and reduce them modulo $p$. For example `-1` is 1 over $\mathbb F_2$. Check the prohibition of explicit sparse zeros after reduction.
 
@@ -147,7 +170,9 @@ A parser checks the grammar, extension versions, arithmetic, field, names, refer
 2. For each row there is no $p\le q$ with $q\in D_j$ and $p\notin D_j$.
 3. For each nonzero entry some real $p$ belongs to both corresponding regions.
 
-A violation makes the document invalid. Report **unsupported** for a missing operation and **unresolved** for an attempted check that reaches no decision. These [outcomes](capabilities.md) leave validity open. The overlap test ranges over the reals. In the following example the regions meet only at $\sqrt{2}$, so every rational sample misses the overlap.
+A violation makes the document invalid. Report **unsupported** for a missing operation and **unresolved** for an attempted check that reaches no decision. These [outcomes](capabilities.md) leave validity open.
+
+The overlap test ranges over the reals. Here we call the two regions `right` and `left`. They meet only at $\sqrt{2}$, so every rational sample misses the overlap.
 
 ```text
 fringe

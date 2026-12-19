@@ -3,6 +3,8 @@
    H is required horizontal space. Inside a formula optional horizontal
    space is implicit between tokens. Take longest tokens. In a scalar,
    version, identifier or digit sequence no internal space is allowed.
+   Single quotes mark literal text. In 'region' H name, the author
+   chooses the name. In 'matrix' H 'dense', both words are literal.
    Postfix ?, * and + mean optional, zero or more, and one or more.
    See sections 2 to 6 for value, shape, scope and validity constraints. */
 

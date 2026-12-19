@@ -1,13 +1,13 @@
 fringe
-field Q
-parameters t
+field Q                # Q selects the rational numbers.
+parameters t           # Name the parameter t.
 requires org.example.restricted 1
 
-region born = t >= 0
-region alive = t < 2
+region born = t >= 0   # Name this region born.
+region alive = t < 2   # Name this region alive.
 
-columns born
-rows alive
-matrix dense
+columns born           # Use born for the column.
+rows alive             # Use alive for the row.
+matrix dense           # dense is a keyword. List every entry by row.
   1
 end

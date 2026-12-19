@@ -4,7 +4,7 @@ A `.fringe` file describes a multiparameter persistence module. It records a mat
 
 The **[Fringe specification](spec/fringe-1.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes.
 
-A **grade** is a point in parameter space, with one real coordinate for each parameter in the file. With `parameters x y`, for example, a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
+A **grade** is a point in parameter space, with one real coordinate for each parameter in the file. The line `parameters x y` names two parameters `x` and `y`, so a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
 
 A **persistence module** assigns a vector space $M_p$ over that field to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as the parameters increase. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
 
@@ -16,24 +16,26 @@ Read down a column of $A_p$ to obtain a vector. Row $j$ lists coordinate $j$ of 
 
 Fringe defines $M_p$ to consist of all linear combinations of these column vectors. With two columns $v_1,v_2$, we obtain the vectors $u_1v_1+u_2v_2$ as $u_1,u_2$ range over the field. In general these combinations are exactly the outputs $A_pu$ as the tuple of coefficients $u$ varies. Their set is the **image** of $A_p$, also called its **column span**. Two choices of coefficients represent the same vector in $M_p$ whenever they give the same output.
 
-Consider [interval.fringe](examples/basic/interval.fringe), with one real parameter $t$ and matrix entries in the field $\mathbb Q$ of rational numbers.
+In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe-1.md#names-and-keywords). A `#` starts a comment.
 
 ```text
 fringe
-field Q
-parameters t
+field Q                # Q selects the rational numbers.
+parameters t           # Name the parameter t.
 
-region born = t >= 0
-region alive = t < 2
+region born = t >= 0   # Name this region born.
+region alive = t < 2   # Name this region alive.
 
-columns born
-rows alive
-matrix dense
+columns born           # Use born for the column.
+rows alive             # Use alive for the row.
+matrix dense           # dense is a keyword. List every entry by row.
   1
 end
 ```
 
-The matrix is $[1]$. The line `columns born` assigns $t\ge0$ to its only column. The line `rows alive` assigns $t<2$ to its only row.
+To rename `born` to `U`, write `region U = t >= 0` and `columns U`. The column is still active exactly when $t\ge0$. Changing only `columns born` to `columns U` would leave `U` undefined.
+
+The matrix is $[1]$ over the field $\mathbb Q$ of rational numbers. Its row is active when $t<2$. Even at $t=-1$ the row named `alive` is active, but the column is absent, so the space is zero.
 
 | Grade | Column active? | Row active? | Space $M_t$ |
 | --- | --- | --- | --- |
@@ -45,7 +47,7 @@ The structure map from $s$ to $t$ keeps the coordinate when $0\le s\le t<2$, so 
 
 ## How two vectors become equal
 
-In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), both columns use the same region `U`. They have different entries in the second row.
+In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as [region names](examples/README.md#which-words-can-i-change). The keyword `true` makes the region named `everywhere` the entire plane.
 
 ```text
 fringe
@@ -53,16 +55,18 @@ field Q
 parameters x y
 
 region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
-region everywhere = true
-region early = 4*y < 1
+region everywhere = true   # We chose everywhere for the whole plane.
+region early = 4*y < 1     # We chose early for the region y < 1/4.
 
-columns U U
+columns U U                # Both columns use the region named U.
 rows everywhere early
 matrix dense
   1  1
   1 -1
 end
 ```
+
+The two columns have different entries in the second row. We can write the [same matrix in sparse form](examples/algebra/sparse.fringe) by using `matrix sparse` and listing the row, column and value of each nonzero entry.
 
 At $p=(-1/4,1/16)$ we have $x\ge-1$, $y=x^2\ge0$ and $4y<1$, so both columns and both rows are active. The two columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$ because the determinant is $-2$. At $q=(0,1/4)$ both columns are still active, but $4y=1$ excludes the second row. Each column now consists of the single entry 1, so $M_q=\mathbb Q$.
 
@@ -87,7 +91,9 @@ requires fringe.restricted-analytic 1
 region birth = exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)
 ```
 
-The grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc with $0\le t\le1$ satisfies both $t\le x$ and $e^{-t}\le y$. Only $x$ and $y$ are parameters. The formula uses $t$ to choose a point on the arc. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
+We chose `birth` as the name of the region and `t` as the variable local to `exists`. The language supplies `exists` and `rexp`. Only `x` and `y` are parameters.
+
+A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc with $0\le t\le1$ satisfies both $t\le x$ and $e^{-t}\le y$. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
 
 The [region language registry](spec/languages/README.md) lists the grammars and explains how to [define another language](spec/languages/README.md#defining-another-language). The optional [JSON representation](spec/json.md) supports PolynomialQQ only.
 

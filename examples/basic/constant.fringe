@@ -2,7 +2,7 @@ fringe
 field Q
 parameters x y
 
-region all = true
+region all = true   # all is our name. The keyword true includes every point.
 
 columns all
 rows all

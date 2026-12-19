@@ -2,7 +2,7 @@
 
 The JSON companion represents a [Fringe presentation](fringe-1.md#1-mathematical-meaning) with polynomial regions. It records parameter order through the positions of exponents in each monomial. For `parameters x y`, the vector `[2, 0]` denotes $x^2y^0=x^2$. The JSON file retains the two positions and omits the names `x` and `y`.
 
-Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with [two-columns.json](../examples/interop/two-columns.json). The [schema](geometric-fringe.schema.json) checks the JSON structure. A complete reader also enforces the constraints below and the [geometry rules](fringe-1.md#5-validity-and-exact-encoding).
+Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with [two-columns.json](../examples/interop/two-columns.json). The [schema](geometric-fringe.schema.json) fixes the keys `regions`, `ups` and `downs`. Inside `regions`, the keys `U`, `everywhere` and `early` are the names chosen in the Fringe file. The arrays `ups` and `downs` refer to those names. A complete reader also enforces the constraints below and the [geometry rules](fringe-1.md#5-validity-and-exact-encoding).
 
 ## Region language boundary
 

@@ -8,7 +8,9 @@ A grade in one real parameter is a number $t$. At each $t$, both [persistent.fri
 
 In the first file the single column and row use the entire real line, and the matrix is $[1]$. The map from 0 to 1 keeps the only coordinate, so it sends 1 to 1.
 
-The second file uses the identity matrix of size two. A row or column is **active** when the grade belongs to its region. For $t<1$ only the first column is active and both rows are active. The space is the span of $(1,0)$ in $\mathbb Q^2$. For $t\ge1$ both columns are active and only the second row is active, so the matrix is $[0,1]$. Its columns span $\mathbb Q$.
+The second file uses the identity matrix of size two. We chose the region names `always` for the whole line, `early` for $t<1$ and `late` for $t\ge1$. The lines `columns always late` and `rows early always` assign those regions in matrix order.
+
+A row or column is **active** when the grade belongs to its region. For $t<1$ only the first column is active and both rows are active. The space is the span of $(1,0)$ in $\mathbb Q^2$. For $t\ge1$ both columns are active and only the second row is active, so the matrix is $[0,1]$. Its columns span $\mathbb Q$.
 
 The map from 0 to 1 keeps the second coordinate. It sends $(1,0)$ to 0. The second column accounts for the dimension at 1, but no vector at 0 maps to its value 1. Thus the map has rank zero even though both spaces have dimension one.
 
