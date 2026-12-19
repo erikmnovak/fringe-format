@@ -1,10 +1,10 @@
 # Fringe
 
-Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is the first standalone file format for writing them down.
+Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is a standalone file format for writing them down.
 
-A `.fringe` file describes a persistence module with a single matrix. For each column and row, we specify the **region** of parameter values where it is active. The column regions describe births, the row regions describe deaths, and the matrix entries relate the two.
+A `.fringe` file describes a persistence module using a matrix and a **region** of parameter space for each row and each column. To find the vector space at a point, we keep exactly the rows and columns whose regions contain that point. Each remaining column gives a vector with one coordinate per remaining row. The space consists of all linear combinations of these vectors.
 
-In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). In that example, one column accounts for all those births. Its region contains the curve and every point we can reach from it by increasing one or both coordinates.
+In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). In that example, we use the matrix $[1]$ over $\mathbb Q$. Since both the row region and the column region contain the entire curve, the same column supplies the vector $1$ at every point along it.
 
 The matrix and its regions determine [all the vector spaces and linear maps](guide/maps.md) of the module, even when the parameters vary continuously. We can therefore describe the module exactly without sampling it on a grid.
 
@@ -12,7 +12,7 @@ The matrix and its regions determine [all the vector spaces and linear maps](gui
 
 The file [interval.fringe](examples/basic/interval.fringe) describes a single bar $[0,2)$. We want a copy of $\mathbb Q$ at each point of the interval and the zero space elsewhere. Within the interval, every map should send $1$ to $1$.
 
-Our [fringe presentation](spec/fringe.md#1-mathematical-scope) uses one column, active from 0 onward, and one row, active strictly before 2. We named the real parameter `t`, the column region **`born`** and the row region **`alive`**.
+Our [fringe presentation](spec/fringe.md#1-mathematical-scope) uses the same matrix $[1]$ as in the example with the curve. Here we call the real parameter `t`. We assign the region **`born`** ($t\ge0$) to the column and **`alive`** ($t<2$) to the row. We keep the entry $1$ exactly where the two regions overlap, on $[0,2)$.
 
 ```text
 # 1. Preamble
