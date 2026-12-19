@@ -78,6 +78,6 @@ The [worked example](../guide/subanalytic.md) derives the dimensions and map ran
 | [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | The two modules agree at all 25 grid points and differ at $(-1/2,1/4)$, where the dimensions are 1 and 0. |
 | [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | Along $y=1$, the generators become equal at $x=2$ and both map to zero at $x=3$. |
 | [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | At $x=0$ the Fringe image has dimension one and the SCC2020 quotient has dimension zero. |
-| [two-columns.json](interop/two-columns.json) | The first row of `two-columns.fringe` has index 0 in the JSON file. |
+| [two-columns.json](interop/two-columns.json) | Both formats number rows and columns from 1. In the second JSON column, `[2, "-1/1"]` gives the entry $-1$ in row 2. |
 
 See [SCC2020 and Fringe](../guide/scc2020.md) and the [JSON companion](../spec/json.md) for the conversion rules. The [conformance corpus](../conformance/README.md) pairs invalid files and unsupported requirements with their expected outcomes.

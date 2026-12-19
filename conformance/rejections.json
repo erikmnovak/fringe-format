@@ -17,6 +17,7 @@
     "invalid/function.fringe": "function call",
     "invalid/matrix-size.fringe": "missing matrix column",
     "invalid/zero-row-index.fringe": "row zero",
+    "invalid/zero-column-index.fringe": "column zero",
     "invalid/duplicate-entry.fringe": "duplicate sparse index",
     "invalid/sparse-zero.fringe": "zero modulo three",
     "invalid/field-fraction.fringe": "fraction in a prime field",

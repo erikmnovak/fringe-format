@@ -47,7 +47,9 @@ Changing `field Q` to `field Fp 2` makes the columns equal at $p$ because $-1=1$
 
 ### Grades and regions
 
-For $n$ parameters a **grade** $p$ is an element of $\mathbb R^n$ in the declared coordinate order. Write $p\le q$ if $p_\ell\le q_\ell$ for every coordinate $\ell$. A **region** is a subset of this parameter space. All vector spaces and linear maps use the field $k$ declared in the file. Let $A$ be the matrix in the file, with $m$ rows and $r$ columns. The file lists the following regions in matrix order.
+For $n$ parameters a **grade** $p$ is an element of $\mathbb R^n$ in the declared coordinate order. Write $p\le q$ if $p_\ell\le q_\ell$ for every coordinate $\ell$. A **region** is a subset of this parameter space. All vector spaces and linear maps use the field $k$ declared in the file.
+
+Fringe numbers positions in every ordered list from **1**, including parameters, rows and columns. Let $A$ be the matrix in the file, with $m$ rows and $r$ columns. The file lists the following regions in matrix order.
 
 - Column $i$ has an **upset** $U_i$. If $p\in U_i$ and $p\le q$, then $q\in U_i$.
 - Row $j$ has a **downset** $D_j$. If $q\in D_j$ and $p\le q$, then $p\in D_j$.
@@ -164,7 +166,9 @@ matrix sparse 4
     2       2        -1
 ```
 
-Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
+In a sparse triple $(j,i,a)$, the row index $j$ must satisfy $1\le j\le m$ and the column index $i$ must satisfy $1\le i\le r$. The value $a$ goes in $A_{ji}$. For example, `1 2 1` puts 1 in the first row of the column corresponding to the second occurrence of `U` in `columns U U`.
+
+Reject indices outside these ranges, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
 
 Write just `columns` or `rows` for an empty list. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
 

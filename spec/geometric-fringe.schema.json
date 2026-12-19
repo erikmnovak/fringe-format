@@ -239,8 +239,9 @@
               "type": "array",
               "prefixItems": [
                 {
+                  "description": "Row number from 1 through the length of downs.",
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 1
                 },
                 {
                   "oneOf": [

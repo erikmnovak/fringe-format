@@ -12,7 +12,7 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 | --- | --- |
 | 1. Preamble | Begin with `fringe`. Choose the field for the matrix entries and name the real parameters in order. List any required extensions after `parameters`. |
 | 2. Region definitions | Give each region a name and a formula in the parameters. |
-| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. The lengths of these lists determine the size of $A$. |
+| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For sparse form, write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
 
 In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe-1.md#names-and-keywords).
@@ -99,7 +99,7 @@ matrix sparse 4         # Four nonzero entries follow.
   1 2 1
 ```
 
-The `4` counts nonzero entries. Each line gives the row, column and value of one entry. For example, `2 2 -2/2` puts $-1$ in row 2, column 2. Both files describe the same matrix and the same module.
+The `4` counts nonzero entries. Each line gives the row, column and value of one entry. **Row and column indices start at 1.** For example, `2 1 1` puts 1 in row 2, column 1, and `2 2 -2/2` puts $-1$ in row 2, column 2. Both files describe the same matrix and the same module.
 
 The file finishes after the last expected entry. The dense example needs two rows of two entries each. The sparse example needs four triples. A missing or extra line of data makes either file invalid.
 

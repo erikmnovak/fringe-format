@@ -21,6 +21,8 @@ In [replacement.fringe](../examples/basic/replacement.fringe), `matrix sparse 2`
 
 Reject a [missing count](invalid/sparse-missing-count.fringe), [too few entries](invalid/sparse-missing-entry.fringe) and [too many entries](invalid/sparse-extra-entry.fringe). A count of zero is valid. In [zero.fringe](../examples/basic/zero.fringe) the final record is `matrix sparse 0`. Comments and blank lines do not count as entries.
 
+Row and column indices start at 1. For a matrix with one row and one column, the only position is $(1,1)$. Reject both [`0 1 1`](invalid/zero-row-index.fringe) and [`1 0 1`](invalid/zero-column-index.fringe).
+
 ## Checking a valid file
 
 Open [queries.json](expected/queries.json) and find `basic/interval`. That name points to `examples/basic/interval.fringe`. Compare your program’s answers with these entries.

@@ -34,13 +34,13 @@ The polynomial here is $y-x^2$. The key `ge` requires $y-x^2\ge0$. A reader chec
 
 ## Matrix positions
 
-A sparse column lists pairs `[row, value]` in strictly increasing order of row index. With $m$ entries in `downs` the row indices are $0,\ldots,m-1$. Over the rationals use the same fraction strings as for polynomials. Over a prime field use integer residues from 1 to $p-1$. Omit zeros. The member `phi` of [two-columns.json](../examples/interop/two-columns.json) is
+Number rows and columns from **1** in both JSON and Fringe text. The first array in `phi.columns` describes column 1. Each array lists pairs `[row, value]` in strictly increasing order of row index. With $m$ entries in `downs` the allowed row indices are $1,\ldots,m$. Over the rationals use the same fraction strings as for polynomials. Over a prime field use integer residues from 1 to $p-1$. Omit zeros. The member `phi` of [two-columns.json](../examples/interop/two-columns.json) is
 
 ```json
-{"columns": [[[0, "1/1"], [1, "1/1"]], [[0, "1/1"], [1, "-1/1"]]]}
+{"columns": [[[1, "1/1"], [2, "1/1"]], [[1, "1/1"], [2, "-1/1"]]]}
 ```
 
-To write [sparse Fringe text](fringe-1.md#4-matrices), add the lengths of the column arrays to get the number of nonzero entries. Here the two arrays have two pairs each, so part 4 begins with `matrix sparse 4`. Each triple gives the row, column and coefficient. The second JSON column's final pair becomes `2 2 -1` in the text.
+To write [sparse Fringe text](fringe-1.md#4-matrices), add the lengths of the column arrays to get the number of nonzero entries. Here the two arrays have two pairs each, so part 4 begins with `matrix sparse 4`. The pair `[1, "1/1"]` in the second column becomes `1 2 1`. The first number gives the row, the second gives the column and the third gives the coefficient.
 
 ## What survives a conversion
 
