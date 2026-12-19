@@ -13,7 +13,7 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 | [dense-extra-row.fringe](invalid/dense-extra-row.fringe) | Reject the file. There is a second row of data even though the matrix has only one row. |
 | [required-extension.fringe](unsupported/required-extension.fringe) | The preamble asks for a feature called `org.example.restricted`. If your program does not recognize it, report `unsupported` and stop. |
 
-An unknown extension leaves open whether the file describes the same interval. The files in [unsupported/](unsupported/) check that the reader reports what it cannot interpret instead of guessing an answer.
+The first and last files use the same formulas and matrix. A reader that does not recognize `org.example.restricted` cannot tell whether those formulas still describe the same interval.
 
 ## Checking the sparse entry count
 
@@ -37,7 +37,7 @@ Each quoted string gives a **grade**, one value per parameter in the order liste
 
 To check how your reader handles [names and keywords](../spec/fringe-1.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers must stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still tells the reader to expect every entry by row.
 
-For examples that declare `requires fringe.restricted-analytic 1`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
+For examples that declare `requires fringe.restricted-analytic`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
 
 ## Checking error reports
 
@@ -45,7 +45,7 @@ For examples that declare `requires fringe.restricted-analytic 1`, use [restrict
 
 - `parse_invalid` covers mistakes your program can catch while reading the file, such as a repeated index or a dense row with too few entries.
 - `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe-1.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
-- `unsupported` lists the two cases where the reader cannot interpret a required extension or [version](unsupported/future-language.fringe).
+- `unsupported` covers the [unrecognized extension](unsupported/required-extension.fringe). Compare it with [double-requirement.fringe](analytic-invalid/double-requirement.fringe), which is invalid because it declares the same identifier twice.
 
 In [reference.fringe](invalid/reference.fringe) the line `columns missing` refers to a region the file never defines. In [region-twice.fringe](invalid/region-twice.fringe) the file defines `born` twice. A parser must catch both errors.
 

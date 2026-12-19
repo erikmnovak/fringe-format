@@ -1,4 +1,4 @@
-/* PolynomialQQ 1. Import name, natural and positive from fringe-1.ebnf.
+/* PolynomialQQ. Import name, natural and positive from fringe-1.ebnf.
    Maximal tokens, with optional horizontal space between tokens. */
 formula      ::= conjunction ('or' conjunction)*
 conjunction  ::= condition ('and' condition)*

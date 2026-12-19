@@ -6,7 +6,7 @@ Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with 
 
 ## Region language boundary
 
-This schema and its coefficient arrays are specific to [PolynomialQQ 1](languages/polynomial-qq-1.md). Version 1 of the JSON schema cannot express a `requires` record. An exporter must report unsupported for [RestrictedAnalytic 1](languages/restricted-analytic-1.md) or an unknown language. It cannot drop functions or quantifiers, omit a requirement or insert sampled polynomials. A separately justified conversion may first produce a new PolynomialQQ presentation.
+This schema and its coefficient arrays are specific to [PolynomialQQ](languages/polynomial-qq-1.md). Version 1 of the JSON schema cannot express a `requires` record. An exporter must report unsupported for [RestrictedAnalytic](languages/restricted-analytic-1.md) or an unknown language. It cannot drop functions or quantifiers, omit a requirement or insert sampled polynomials. A separately justified conversion may first produce a new PolynomialQQ presentation.
 
 ## Document shape
 

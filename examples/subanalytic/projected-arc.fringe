@@ -2,7 +2,7 @@
 fringe
 field Q
 parameters x y
-requires fringe.restricted-analytic 1
+requires fringe.restricted-analytic
 
 # 2. Region definitions
 region birth = exists(t, (

@@ -1,4 +1,4 @@
-/* RestrictedAnalytic 1. Start with polynomial-qq-1.ebnf. Replace only
+/* RestrictedAnalytic. Start with polynomial-qq-1.ebnf. Replace only
    primary and condition by the two productions below, and add function.
    All references including nested calls use these resulting rules.
    Function names and 'exists' are contextual before '('.

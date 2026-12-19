@@ -13,6 +13,7 @@ You choose the [names](../spec/fringe-1.md#names-and-keywords) after `parameters
 | `fringe` | None | Begins the presentation. |
 | `field Q` | None | `field` selects the matrix field. `Q` means the rational numbers. |
 | `parameters t` | Choose `t` for the parameter. | `parameters` declares the coordinates. |
+| `requires fringe.restricted-analytic` | None | `requires` introduces the identifier for [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md). |
 | `region born = t >= 0` | Choose `born` and reuse `t`. | `region` starts a definition. |
 | `region everywhere = true` | Choose `everywhere`. | `true` includes every grade. |
 | `columns born` | Refer to `born`. | `columns` assigns regions to columns in order. |

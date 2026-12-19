@@ -1,7 +1,7 @@
 fringe
 field Q
 parameters x y
-requires fringe.restricted-analytic 1
+requires fringe.restricted-analytic
 region birth = y >= -rsin(x)
 region all = true
 columns birth

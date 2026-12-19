@@ -1,7 +1,7 @@
 fringe
 field Fp 2
 parameters x y
-requires fringe.restricted-analytic 1
+requires fringe.restricted-analytic
 
 region birth = x >= 0 and (x > 1 or y >= rcos(x))
 region all = true

@@ -121,7 +121,7 @@ A [language extension](spec/fringe-1.md#6-versioning-and-extensions) can introdu
 
 ```text
 parameters x y
-requires fringe.restricted-analytic 1
+requires fringe.restricted-analytic
 
 region birth = exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)
 ```

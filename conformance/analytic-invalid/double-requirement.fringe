@@ -1,8 +1,8 @@
 fringe
 field Q
 parameters x y
-requires fringe.restricted-analytic 1
-requires fringe.restricted-analytic 1
+requires fringe.restricted-analytic
+requires fringe.restricted-analytic
 region birth = true
 region all = true
 columns birth

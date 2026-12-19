@@ -36,8 +36,7 @@
     "invalid/parabola.fringe": "the column contains (0,0) but omits (0,1)"
   },
   "unsupported": {
-    "unsupported/required-extension.fringe": "unknown required semantics",
-    "unsupported/future-language.fringe": "unrecognized version of a known region language"
+    "unsupported/required-extension.fringe": "unknown extension identifier"
   },
   "analytic_geometry_invalid": {
     "analytic-invalid/not-up.fringe": "(1,-1/2) belongs but (2,-1/2) does not, since rsin(2) is zero"

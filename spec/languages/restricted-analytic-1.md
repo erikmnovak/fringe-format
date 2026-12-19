@@ -1,8 +1,8 @@
 # RestrictedAnalytic
 
-RestrictedAnalytic extends [PolynomialQQ](polynomial-qq-1.md) with restricted exponential, sine and cosine functions and with quantification over real variables. A **grade** gives one real value for each parameter in the file. A formula defines the region of grades that satisfy it, even when deciding membership involves other, bound variables. Version 1 describes a family of [globally subanalytic sets](#mathematical-scope).
+RestrictedAnalytic extends [PolynomialQQ](polynomial-qq-1.md) with restricted exponential, sine and cosine functions and with quantification over real variables. A **grade** gives one real value for each parameter in the file. Each formula describes a [globally subanalytic set](#mathematical-scope) consisting of the grades at which the formula is true.
 
-Select it for the whole file by placing `requires fringe.restricted-analytic 1` immediately after `parameters`. Combine the [core grammar](../fringe-1.ebnf) with the [polynomial productions](polynomial-qq-1.ebnf) and the [additional productions](restricted-analytic-1.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
+Select it for the whole file by placing `requires fringe.restricted-analytic` immediately after `parameters`. Combine the [core grammar](../fringe-1.ebnf) with the [polynomial productions](polynomial-qq-1.ebnf) and the [additional productions](restricted-analytic-1.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
 
 ## Restricted functions
 
@@ -35,7 +35,7 @@ We chose `x` and `y` as parameter names, `birth` and `cap` as [region names](../
 fringe
 field Q
 parameters x y
-requires fringe.restricted-analytic 1
+requires fringe.restricted-analytic
 
 # 2. Region definitions
 region birth = exists(t, (

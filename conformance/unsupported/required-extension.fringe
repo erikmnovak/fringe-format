@@ -2,7 +2,7 @@
 fringe
 field Q                # Q selects the rational numbers.
 parameters t           # Name the parameter t.
-requires org.example.restricted 1
+requires org.example.restricted
 
 # 2. Region definitions
 region born = t >= 0   # Name this region born.

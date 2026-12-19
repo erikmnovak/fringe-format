@@ -2,7 +2,7 @@
    EOL is a logical record terminator, including the last record at EOF.
    H is required horizontal space. Inside a formula optional horizontal
    space is implicit between tokens. Take longest tokens. In a scalar,
-   version, identifier or digit sequence no internal space is allowed.
+   identifier or digit sequence no internal space is allowed.
    Single quotes mark literal text. In 'region' H name, the author
    chooses the name. In 'matrix' H 'dense', both words are literal.
    Postfix ?, * and + mean optional, zero or more, and one or more.
@@ -17,9 +17,8 @@ document     ::= 'fringe' EOL field parameters requirement*
 
 field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
 parameters   ::= 'parameters' (H name)+ EOL
-requirement  ::= 'requires' H label ('.' label)+ H version EOL
+requirement  ::= 'requires' H label ('.' label)+ EOL
 label        ::= [a-z] [a-z0-9-]*
-version      ::= [1-9] [0-9]*
 region       ::= 'region' H name H? '=' H? formula EOL
 columns      ::= 'columns' (H name)* EOL
 rows         ::= 'rows' (H name)* EOL
@@ -34,7 +33,7 @@ scalar       ::= ('+' | '-')? natural ('/' positive)?
 
 /* The formula production is supplied by the selected language.
    Default: languages/polynomial-qq-1.ebnf.
-   With requires fringe.restricted-analytic 1: extend those rules using
+   The record 'requires fringe.restricted-analytic' adds the rules in
    languages/restricted-analytic-1.ebnf. See languages/README.md. */
 
 name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */

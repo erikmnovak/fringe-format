@@ -106,7 +106,7 @@ In the Record column, words and symbols in monospace, such as `region` and `=`, 
 | 1. Preamble | `fringe` | Identifies the format. |
 | | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
 | | `parameters` *name …* | Choose one or more distinct parameter names in coordinate order. Their number is the dimension of the parameter space. |
-| | `requires` *identifier version* | Give one record per required extension, using its published identifier and version. Omit this record if none is required. See [§6](#6-versioning-and-extensions). |
+| | `requires` *identifier* | Give one record per required extension. Use its [published identifier](languages/README.md#selecting-a-language). Omit this record if no extension is required. See [§6](#6-versioning-and-extensions). |
 | 2. Region definitions | `region` *name* `=` *formula* | Name the set of grades satisfying the formula. Give one record per definition. This part can be empty. |
 | 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
@@ -128,7 +128,7 @@ The file may contain zero or more region definitions. Define each region name ex
 
 ### Numbers, lines and comments
 
-Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in the version number of a `requires` record.
+Unsigned integers use ASCII decimal digits. Leading zeros are allowed.
 
 Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region formula continues onto subsequent physical lines while parentheses remain open. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
 
@@ -136,13 +136,13 @@ Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCI
 
 A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. This requirement concerns the meaning of a formula, even when a particular reader cannot compute that value. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
-The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe-1.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ 1](languages/polynomial-qq-1.md). For [RestrictedAnalytic 1](languages/restricted-analytic-1.md), insert `requires fringe.restricted-analytic 1` after the parameters. See §6 for unknown or conflicting requirements.
+The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe-1.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ](languages/polynomial-qq-1.md). For [RestrictedAnalytic](languages/restricted-analytic-1.md), insert `requires fringe.restricted-analytic` after the parameters. See §6 for unknown or conflicting requirements.
 
 | Formula | Where it is legal | Set described |
 | --- | --- | --- |
 | `x + y < 2` | Both languages | Open half plane |
 | `x > 0 and y > 0 and x*y >= 1` | Both languages | Positive quadrant on or above the hyperbola |
-| `exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)` | RestrictedAnalytic 1 | Upward closure of the arc $y=e^{-x}$ for $0\le x\le1$ |
+| `exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)` | RestrictedAnalytic | Upward closure of the arc $y=e^{-x}$ for $0\le x\le1$ |
 
 The last formula defines the column region in [a complete subanalytic presentation](../examples/subanalytic/projected-arc.fringe). It is an upset because any $t$ satisfying $t\le x$ and $e^{-t}\le y$ still satisfies those inequalities after either coordinate increases. The closure test applies to the region defined by the whole formula. Its individual clauses can fail that test.
 
@@ -178,7 +178,7 @@ Over $\mathbb Q$, write signed integers or fractions with a positive denominator
 
 Both empty and universal sets satisfy both closure tests. An unused definition need not be monotone. Referencing the same name on both sides imposes both tests. A zero entry imposes no overlap test.
 
-A parser checks the grammar, extension versions, arithmetic, field, names, references and matrix layout. To report a **verified presentation**, a reader must also establish the following conditions.
+A parser checks the grammar, extension declarations, arithmetic, field, names, references and matrix layout. To report a **verified presentation**, a reader must also establish the following conditions.
 
 1. For each column there is no $p\le q$ with $p\in U_i$ and $q\notin U_i$.
 2. For each row there is no $p\le q$ with $q\in D_j$ and $p\notin D_j$.
@@ -233,9 +233,11 @@ There are at most $2^{r+m}$ signatures. To list exactly those that occur, one mu
 
 ## 6. Versioning and extensions
 
-The header `fringe` always denotes the core defined here, version 1. Writers emit that single word. An incompatible core must have a distinct identifier. A reader must never infer a newer grammar from the contents of a file.
+The header `fringe` identifies the core defined here. Each `requires` record names one extension by its identifier. For example, `requires fringe.restricted-analytic` selects the [RestrictedAnalytic language](languages/restricted-analytic-1.md). Version numbers belong to the specifications and do not appear in either record.
 
-Documents using only the default language need no `requires` record. The [registry](languages/README.md) lists the assigned language identifiers and versions. Each extension must use an identifier with at least two lowercase labels separated by dots, preferably under a domain controlled by its publisher, and a positive version number. A label begins with a letter and may continue with letters, digits and hyphens. Each identifier may appear at most once. A reader must understand all the listed identifier and version pairs for the requested operation before interpreting the body. A reader may inspect the header or retain the original bytes without claiming to interpret unknown content.
+An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. Repeating an identifier or selecting two known region languages makes a file invalid. The [registry](languages/README.md) lists the available region languages and their selection rules.
+
+Before interpreting the body, a reader must recognize every required extension and support their combination for the requested operation. A reader may inspect the header or retain the original bytes without interpreting the body.
 
 For example, this preamble requests an unassigned language.
 
@@ -243,17 +245,19 @@ For example, this preamble requests an unassigned language.
 fringe
 field Q
 parameters x y
-requires org.example.restricted 1
+requires org.example.restricted
 ```
 
-A reader that does not recognize this requirement stops here with **unsupported**. No rule permits replacing an unfamiliar predicate with `false` or silently passing over a record. An unrecognized record without a declared extension is invalid. A required extension may introduce new body syntax with a published interpretation. A change to the ambient order, image construction or meaning of any existing core document requires a new core version. Corrections to examples and clarifications that leave validity and meaning unchanged use the same header.
+A reader that does not recognize this requirement stops here with **unsupported**. It must not replace an unfamiliar predicate with `false` or skip the requirement. A record outside the core and the declared extensions is invalid.
+
+An incompatible change to the core requires a new header. An incompatible change to an extension requires a new identifier. This lets a reader determine which rules apply from the preamble alone. Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers.
 
 An extension specification must define its grammar, mathematical domain, validity conditions, interactions with other extensions and expected outcomes for examples. It must say which operations can be decided exactly and how to report missing evidence. No file author can require a reader to run supplied code or fetch external resources to interpret a core document. A language may change how membership is expressed. It cannot redefine the meaning of a column, a row, a field element or a structure map.
 
 ## 7. Interchange and conformance
 
-A document specifies a single source presentation. To preserve it, a writer must retain the selected language and required versions, ordered parameter names, region names and sets, both ordered lists including repetitions, the field and every matrix value. It may change comments, whitespace, arithmetic expressions, fraction reduction and matrix storage. There is no canonical byte serialization. Changing the presentation data can give a different presentation of the same module.
+A document specifies a single source presentation. To preserve it, a writer must retain the selected language, all required extension identifiers, ordered parameter names, region names and sets, both ordered lists including repetitions, the field and every matrix value. It may change comments, whitespace, arithmetic expressions, fraction reduction and matrix storage. There is no canonical byte serialization. Changing the presentation data can give a different presentation of the same module.
 
-The optional [JSON representation](json.md) is positional, loses parameter names and supports PolynomialQQ 1 only. An exporter cannot drop a required language to fit that representation. A computed encoding, a request for samples, an observation window, a proposed approximation error and a proof of that error are separate objects. None changes the interpretation of the source file.
+The optional [JSON representation](json.md) is positional, loses parameter names and supports PolynomialQQ only. An exporter cannot drop a required language to fit that representation. A computed encoding, a request for samples, an observation window, a proposed approximation error and a proof of that error are separate objects. None changes the interpretation of the source file.
 
 Readers must state their supported languages, operations and limits under the [capability rules](capabilities.md). A parser can return structural data. A verifier must meet §5 before reporting success. An evaluator working with verified inputs must implement §1, including maps and exact boundary behavior. Report a partial list of signatures as incomplete. The [conformance corpus](../conformance/README.md) pairs test files with expected outcomes.

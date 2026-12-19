@@ -24,7 +24,7 @@ A reader may offer any subset of these operations. It must state the supported l
 | Parsed | The syntax and structural checks passed | A file has valid formulas, references and matrix dimensions, with geometry still unchecked |
 | Verified | All structural and geometric conditions hold | After parsing, a verifier proves closure and every required overlap |
 | Invalid | A definite violation has been established | An unbound variable, a repeated sparse index or a witnessed order violation |
-| Unsupported | The requested language, version, combination or operation is unavailable | A polynomial reader receives `requires fringe.restricted-analytic 1` |
+| Unsupported | The reader cannot interpret a required extension or combination of extensions, or cannot perform the requested operation | A reader that supports only PolynomialQQ receives `requires fringe.restricted-analytic` |
 | Unresolved | An attempted decision has no justified answer under the available resources | A solver times out or enclosures do not settle an equality |
 
 Implementations choose their own diagnostic strings and exit codes. A reader may return the successful value of a query directly. It must distinguish an unanswered question from a negative answer. Never treat unknown membership as false or return a partial list of signatures as complete. A failed comparison leaves the validity of the two presentations unchanged.
@@ -37,7 +37,7 @@ In [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) the valu
 
 | Reader | Parse | Verify | Dimension at $(0,1)$ |
 | --- | --- | --- | --- |
-| Understands only PolynomialQQ 1 | Unsupported | Unsupported | Unsupported |
+| Understands only PolynomialQQ | Unsupported | Unsupported | Unsupported |
 | Parses both languages and evaluates only PolynomialQQ documents | Parsed | Unsupported | Unsupported |
 | Verifies the arc by the [worked proof](../guide/subanalytic.md) and evaluates the predicates at the requested grade | Parsed | Verified | 1 |
 
