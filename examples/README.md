@@ -1,31 +1,35 @@
 # Example collection
 
-Every `.fringe` file in this directory is a complete, valid presentation. Start with [interval.fringe](basic/interval.fringe), then try replacing its regions or adding a second column. The [polynomial expectations](../conformance/expected/queries.json) and [analytic expectations](../conformance/expected/restricted-analytic.json) give exact grades, dimensions and map ranks.
+Each `.fringe` file here is a complete presentation. A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+
+Start with the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The tables below give specific predictions for each example. The [polynomial data](../conformance/expected/queries.json) and [analytic data](../conformance/expected/restricted-analytic.json) list the dimensions and map ranks at selected grades.
 
 ## Read a space and a map
 
 | File | What to check |
 | --- | --- |
-| [interval.fringe](basic/interval.fringe) | At $0$ the dimension is 1. At $2$ it is 0. |
+| [interval.fringe](basic/interval.fringe) | $M_t=\mathbb Q$ for $0\le t<2$ and zero elsewhere. |
 | [constant.fringe](basic/constant.fringe) | Both regions are the whole plane. Every structure map is the identity. |
 | [zero.fringe](basic/zero.fringe) | Empty ordered lists and an empty sparse matrix give zero everywhere. |
-| [persistent.fringe](basic/persistent.fringe) | In one parameter, a single class survives from $0$ to $1$. |
-| [replacement.fringe](basic/replacement.fringe) | The same dimensions occur, but the map from $0$ to $1$ is zero. |
+| [persistent.fringe](basic/persistent.fringe) | Each space is $\mathbb Q$. The map from $0$ to $1$ sends 1 to 1. |
+| [replacement.fringe](basic/replacement.fringe) | Each space has dimension one. The [map from 0 to 1](../guide/maps.md) sends every vector to zero. |
 
 ## Build regions
 
+In these examples the matrix has a single nonzero entry. The [support](../guide/regions.md), the set of grades with nonzero space, is the intersection of the column and row regions.
+
 | File | What to check |
 | --- | --- |
-| [staircase.fringe](pl/staircase.fringe) | Two minimal grades define one upset by a union. |
-| [diagonal.fringe](pl/diagonal.fringe) | An entire line of minimal grades and a strict upper boundary. |
+| [staircase.fringe](pl/staircase.fringe) | The minimal grades of the support are $(0,1)$ and $(1,0)$. |
+| [diagonal.fringe](pl/diagonal.fringe) | The support is $0\le x+y<2$. Every point of $x+y=0$ is minimal. |
 | [line.fringe](pl/line.fringe) | The two closed sets overlap exactly on $x+y=0$. |
-| [box3.fringe](pl/box3.fringe) | Three parameters, mixed endpoints and scalar $-3/5$. |
-| [split-overlap.fringe](pl/split-overlap.fringe) | The same scalar 7 applies on both disconnected triangles. |
-| [parabola.fringe](semialgebraic/parabola.fringe) | The boundary follows $x^2$ up to $x=0$, then stays flat. |
-| [hyperbola.fringe](semialgebraic/hyperbola.fringe) | A product inequality needs both sign conditions. |
+| [box3.fringe](pl/box3.fringe) | The scalar $-3/5$ gives dimension one on $[-2,1]\times[0,2)\times[1/2,3]$. |
+| [split-overlap.fringe](pl/split-overlap.fringe) | The entry 7 acts on both triangles, one containing $(0,2)$ and one containing $(2,0)$. |
+| [parabola.fringe](semialgebraic/parabola.fringe) | The least allowed $y$ is $x^2$ on $[-1,0]$ and 0 for $x\ge0$. No grade with $x<-1$ belongs. |
+| [hyperbola.fringe](semialgebraic/hyperbola.fringe) | The product bound $xy\ge1$ holds at $(-1,-1)$, but the column region requires positive coordinates. |
 | [irrational.fringe](semialgebraic/irrational.fringe) | The only nonzero space occurs at $\sqrt{2}$. |
 
-For the irrational example the three signatures are `00` below $\sqrt{2}$, `10` at $\sqrt{2}$ and `11` above it. Only `10` has both the row and the column active. See [how to read the bits](../guide/maps.md#encode-a-continuum-with-finitely-many-labels).
+For the irrational example, write a first bit equal to 1 when the column is active and a second bit equal to 1 when the row is inactive. These [signatures](../guide/maps.md#encode-a-continuum-with-finitely-many-labels) are `00` below $\sqrt{2}$, `10` at $\sqrt{2}$ and `11` above it. Only `10` gives a nonzero space.
 
 ## Use restricted analytic functions
 
@@ -33,27 +37,27 @@ The [worked example](../guide/subanalytic.md) derives the dimensions and map ran
 
 | File | What to check |
 | --- | --- |
-| [projected-arc.fringe](subanalytic/projected-arc.fringe) | A real witness describes a birth along an exponential arc. The local variable leaves the grade dimension unchanged. |
-| [exponential-band.fringe](subanalytic/exponential-band.fringe) | An equivalent formula uses two pieces and no auxiliary variable. |
-| [cosine.fringe](subanalytic/cosine.fringe) | The cosine boundary includes its right endpoint. The matrix uses the field with two elements. |
+| [projected-arc.fringe](subanalytic/projected-arc.fringe) | At $(x,y)$ the column is active if some $t\in[0,1]$ satisfies $t\le x$ and $e^{-t}\le y$. |
+| [exponential-band.fringe](subanalytic/exponential-band.fringe) | The same column region requires $x\ge0$ and $y\ge e^{-\min(x,1)}$. |
+| [cosine.fringe](subanalytic/cosine.fringe) | At $x=1$ the column requires $y\ge\cos 1$. At $x>1$ every $y$ qualifies. |
 
 ## Vary the algebra
 
 | File | What to check |
 | --- | --- |
-| [two-columns.fringe](semialgebraic/two-columns.fringe) | Repeated names, distinct columns and a disappearing row. |
+| [two-columns.fringe](semialgebraic/two-columns.fringe) | Both columns use `U`. Their span has dimension two at $(0,0)$ and one at $(0,1/4)$. |
 | [sparse.fringe](algebra/sparse.fringe) | The same presentation with entries out of order and an unreduced fraction. |
-| [two-columns-f2.fringe](algebra/two-columns-f2.fringe) | Identical geometry over a field where $-1=1$. |
+| [two-columns-f2.fringe](algebra/two-columns-f2.fringe) | Over $\mathbb F_2$ the columns agree even at $(0,0)$ because $-1=1$. |
 | [three-births.fringe](algebra/three-births.fringe) | Over $\mathbb F_5$, the map from $(1,1)$ to $(3,2)$ sends the two active columns to $0$ and $4$ in the surviving row. |
 
 ## Compare or exchange presentations
 
 | Files | What to check |
 | --- | --- |
-| [chords.fringe](comparison/chords.fringe) and [claim.json](comparison/claim.json) | The [global bound](../guide/approximation.md) is sharp for the parabola and two chords. |
-| [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | The grid approximation agrees on all 25 sites in the box. |
-| [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | Two descriptions of the same merge and death. |
-| [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | A single entry of 1 produces different modules under image and cokernel semantics. |
-| [two-columns.json](interop/two-columns.json) | Positional polynomial data for the rational example. The first row has index 0 in this companion. |
+| [chords.fringe](comparison/chords.fringe) and [claim.json](comparison/claim.json) | The [diagonal interleaving distance](../guide/approximation.md) from the parabola to its two chords is $1/24$. |
+| [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | The two modules agree at all 25 grid points and differ at $(-1/2,1/4)$, where the dimensions are 1 and 0. |
+| [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | Along $y=1$, the generators become equal at $x=2$ and both map to zero at $x=3$. |
+| [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | At $x=0$ the Fringe image has dimension one and the SCC2020 quotient has dimension zero. |
+| [two-columns.json](interop/two-columns.json) | The first row of `two-columns.fringe` has index 0 in the JSON file. |
 
 See [SCC2020 and Fringe](../guide/scc2020.md) and the [JSON companion](../spec/json.md) for the conversion rules. The [conformance corpus](../conformance/README.md) pairs invalid files and unsupported requirements with their expected outcomes.

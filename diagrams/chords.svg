@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="438" viewBox="0 0 1000 438" role="img" aria-labelledby="title desc">
-<title id="title">The cost of two chords</title>
+<title id="title">Vertical gap and diagonal shift</title>
 <desc id="desc">Left, the upper orange boundary consists of two line segments. Right, a magnification near p shows the diagonal shift needed to reach the chord. Coordinates have equal scales within each panel.</desc>
 <rect width="1000" height="438" fill="#fbfcfe" rx="14"/>
 <g font-family="DejaVu Sans, Arial, sans-serif">
 <path d="M493 25 L493 410" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
 <text x="29" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#142947">Two chords of the parabola</text>
-<text x="524" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#142947">At the largest required shift</text>
+<text x="524" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#142947">The shift at p</text>
 <path d="M54 353 L443 353" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
 <path d="M370 58 L370 369" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
 <path d="M94 77 L94 353" fill="none" stroke="#dee7ed" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 5"/>

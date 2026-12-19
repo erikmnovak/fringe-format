@@ -8,7 +8,7 @@
 <text x="170" y="40" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">Staircase</text>
 <text x="170" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">Two minimal grades</text>
 <text x="510" y="40" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">Diagonal strip</text>
-<text x="510" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">A whole line of births</text>
+<text x="510" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">A line of minimal grades</text>
 <text x="850" y="40" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">Hyperbola</text>
 <text x="850" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">A curved boundary</text>
 <path d="M91 201 V85 H265 V259 H149 V201 Z" fill="#c9eee7" stroke="none" stroke-width="2" stroke-linejoin="round"/>

@@ -1,14 +1,14 @@
 # Fringe specification
 
-A `.fringe` file describes one geometric fringe presentation on a real parameter space. The **core** accepts arbitrary finite lists of upsets and downsets. Each region in the file must have a finite description in the selected **region language**.
+A `.fringe` file specifies a persistence module $M$ by a finite **fringe presentation**. The file gives a field $k$, an ordered list of real parameters, a matrix $A$ over $k$ and one region in parameter space for each column and each row of $A$. At each point in parameter space the regions select a submatrix. Its column span is the vector space assigned to that point. The rules in §1 determine how vectors map between these spaces.
 
 | Layer | Normative rules | What it determines |
 | --- | --- | --- |
-| Fringe core | This page and the [core grammar](fringe-1.ebnf) | The ambient order, field, ordered summands, matrix, image and structure maps |
+| Fringe core | This page and the [core grammar](fringe-1.ebnf) | How the field, order, regions and matrix determine the spaces and maps |
 | Region language | [Registry](languages/README.md), selected grammar and its semantics | Which formulas are legal and the exact sets they denote |
 | Implementation capabilities | [Conformance rules](capabilities.md) | What a reader can parse, evaluate, verify, encode or exchange and how to report a limitation |
 
-The default language describes semialgebraic regions defined over the rationals, including piecewise linear (PL) regions. An optional language describes a family of globally subanalytic regions. Use the rules in §6 to specify a language for another class of regions.
+The default language describes semialgebraic regions defined over the rationals, including piecewise linear (PL) regions. An optional language describes a family of globally subanalytic regions. The core imposes order and overlap conditions on the regions (§5). The selected language determines which of those regions have finite descriptions (§3).
 
 Sections 1 through 7 and the rules linked in the table are normative. Worked examples illustrate the rules.
 
@@ -31,26 +31,59 @@ matrix dense
 end
 ```
 
-In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), the two occurrences of `U` give two columns. At $p=(-1/4,1/16)$, both columns and both rows are active. Their matrix over $\mathbb Q$ has rank two. At $q=(0,1/4)$ the strict inequality in `early` fails. The first row survives, and the structure map from $p$ to $q$ projects onto its coordinate.
+The line `parameters x y` makes each **grade** a point $(x,y)$ of $\mathbb R^2$. In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), `columns U U` assigns the same region to both columns. The first row uses `everywhere` and the second uses `early`. At $p=(-1/4,1/16)$ both columns and both rows are active because their regions contain $p$. The columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$. At $q=(0,1/4)$ the second row is inactive because $4y=1$, so the submatrix is the single row $[1,1]$. Its columns span $\mathbb Q$. The structure map from $p$ to $q$ is $(a,b)\mapsto a$.
 
-Changing `field Q` to `field Fp 2` makes the rank at $p$ equal to one because the columns now agree. The real inequalities keep their meaning. Changing only `<` to `<=` in the original file keeps both rows at $q$, so the map from $p$ to $q$ has rank two instead of one.
+Changing `field Q` to `field Fp 2` makes the columns equal at $p$ because $-1=1$ in $\mathbb F_2$. The dimension there drops to one. The inequalities still use real arithmetic. Changing only `4*y < 1` to `4*y <= 1` in the original file keeps both rows at $q$, so the map becomes the identity on $\mathbb Q^2$.
 
 ## 1. Mathematical meaning
 
-Let $k$ be the field and let the ordered parameters give the coordinates of $\mathbb R^n$ with product order, so $p\le q$ means $p_i\le q_i$ in every coordinate. Suppose the columns name upsets $U_1,\ldots,U_r$ and the rows name downsets $D_1,\ldots,D_m$. An upset contains every grade above each of its members. A downset contains every grade below each of its members.
+### Grades and regions
 
-The module $M$ is the image of the map $\Phi$ from the sum of the column modules to the sum of the row modules.
+For $n$ parameters a **grade** $p$ is an element of $\mathbb R^n$ in the declared coordinate order. Write $p\le q$ if $p_\ell\le q_\ell$ for every coordinate $\ell$. A **region** is a subset of this parameter space. All vector spaces and linear maps use the field $k$ declared in the file. Let $A$ be the matrix in the file, with $m$ rows and $r$ columns. The file lists the following regions in matrix order.
+
+- Column $i$ has an **upset** $U_i$. If $p\in U_i$ and $p\le q$, then $q\in U_i$.
+- Row $j$ has a **downset** $D_j$. If $q\in D_j$ and $p\le q$, then $p\in D_j$.
+
+A column or row is **active** at $p$ if its region contains $p$. Let $I_p$ be the ordered list of active column indices and $J_p$ the ordered list of active row indices. Distinct positions remain distinct even when they refer to the same region.
+
+### The vector space at a grade
+
+For a list $I$ of indices, $k^I$ denotes the space of tuples with one coordinate in $k$ per index. Restrict $A$ to the rows in $J_p$ and the columns in $I_p$. The resulting matrix defines a linear map
 
 ```math
-M=\mathrm{im}(\Phi),\qquad
-\Phi:\bigoplus_{i=1}^r k[U_i]\to\bigoplus_{j=1}^m k[D_j].
+A_p=A[J_p,I_p]:k^{I_p}\longrightarrow k^{J_p}.
 ```
 
-Here $k[S]$ has value $k$ on $S$, zero elsewhere, and identity maps between comparable members of $S$. The entry $\Phi_{ji}$ acts by the same scalar at every point of $U_i\cap D_j$. Its component is zero elsewhere. A nonzero entry requires this intersection to be nonempty. Different components of an overlap share that scalar.
+The input $u$ gives a coefficient for each active column. The output coordinate for row $j\in J_p$ is $\sum_{i\in I_p} A_{ji}u_i$. The space of the module at $p$, also called its **stalk**, consists of all possible outputs.
 
-At grade $p$, retain precisely the columns and rows whose named regions contain $p$. The image of the resulting submatrix is $M_p$. If $p\le q$, every column active at $p$ is still active at $q$, and every row active at $q$ was active at $p$. Projecting onto the surviving row coordinates therefore sends $M_p$ into $M_q$. Indeed, the projection sends each retained column to the same column restricted to the new row list. The restrictions of these projections are the structure maps. They compose since deleting coordinates in two stages gives the same result as deleting them at once.
+```math
+M_p=\mathrm{im}(A_p)=\{A_p u:u\in k^{I_p}\}.
+```
 
-This interpretation determines what an importer must reconstruct. In particular, a single entry of 1 with both regions equal to `true` gives the constant module of dimension one. Interpreting this matrix as generators and relations for a cokernel would give zero.
+Equivalently, $M_p$ is the span of the columns of $A_p$ in the ambient space $k^{J_p}$. Two coefficient tuples $u,v$ give the same vector precisely when $A_p(u-v)=0$. Thus the number of active columns counts input coefficients, and the number of active rows counts output coordinates. The dimension of $M_p$ is the rank of $A_p$. If either list is empty, $M_p$ is zero.
+
+### The structure map between grades
+
+For $p\le q$ the two closure conditions give $I_p\subseteq I_q$ and $J_q\subseteq J_p$. Let $P_{pq}:k^{J_p}\to k^{J_q}$ be the coordinate projection that keeps the entries indexed by $J_q$. The **structure map** of $M$ is
+
+```math
+M(p\le q):M_p\longrightarrow M_q,\qquad v\longmapsto P_{pq}v.
+```
+
+Indeed, projecting column $i$ of $A_p$ gives column $i$ of $A_q$, with $i$ here denoting its original position in $A$. Hence the projected vector lies in $M_q$ and depends only on $v$, even if several inputs produce $v$. For $p=q$ the projection is the identity. For $p\le q\le s$, projecting first to $J_q$ and then to $J_s$ keeps exactly the coordinates in $J_s$. These two laws make the spaces and maps a **persistence module**. Incomparable grades have no prescribed structure map in either direction.
+
+### The fringe presentation
+
+For an upset or downset $S$, its **indicator module** $k[S]$ has space $k$ at grades in $S$ and zero elsewhere. Its maps are identities between comparable grades in $S$ and zero otherwise. Each column indexes one summand of the source below, and each row indexes one summand of the target.
+
+```math
+\Phi:\bigoplus_{i=1}^r k[U_i]\longrightarrow\bigoplus_{j=1}^m k[D_j],
+\qquad M=\mathrm{im}(\Phi).
+```
+
+The component from summand $i$ to summand $j$ multiplies by $A_{ji}$ on the whole intersection $U_i\cap D_j$, including every component of a disconnected intersection. It is zero elsewhere. A nonzero entry requires a nonempty intersection.
+
+At $p$ the map $\Phi$ is represented by $A_p$. For $p\le q$, the source extends input tuples by zero on new columns, and the target projects onto the rows in $J_q$. Multiplying after extension gives the same result as projecting after multiplication, since both use exactly $A[J_q,I_p]$. Thus $\Phi$ commutes with the structure maps. Its image as a map of modules has exactly the spaces and maps above.
 
 ## 2. Records
 
@@ -60,21 +93,21 @@ The first nonblank record after removing comments must be the single word `fring
 | --- | --- |
 | `fringe` | Begins one geometric fringe presentation |
 | `field Q` or `field Fp p` | Rationals or the prime field of order $p$. Supply the prime as an integer. |
-| `parameters x y ...` | One or more distinct names in coordinate order. Dimension is the number of names. |
+| `parameters x y ...` | One or more distinct names in coordinate order. The number of names is the dimension of the parameter space. |
 | `requires id version` | Zero or more required extensions. See §6 before reading their payloads. |
-| `region name = formula` | A named subset of the ambient space. Declare zero or more of these records. |
-| `columns U ...` | Ordered list of birth regions. Each must be upward closed. |
-| `rows D ...` | Ordered list of regions where row coordinates remain available. Each must be downward closed. |
+| `region name = formula` | A named subset of the real parameter space. Declare zero or more of these records. |
+| `columns U ...` | Position $i$ names the upset $U_i$ for column $i$. |
+| `rows D ...` | Position $j$ names the downset $D_j$ for row $j$. |
 | `matrix dense` or `matrix sparse` | Matrix entries in one of the forms in §4 |
 | `end` | Required terminator. Only whitespace and comments may follow. |
 
-Names and keywords are case sensitive. Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in the version number of a `requires` record. Use ASCII letters, digits and underscores, starting with a letter or underscore. The words `true`, `false`, `and`, `or` and `not` are reserved. Parameter names and region names have separate scopes. Each region is defined once. The only free variables of a region formula are declared parameters. A language may bind auxiliary variables within a formula. The two ordered lists use declared region names. Regions have no evaluation order or references to other regions in version 1. Unused definitions are allowed. A name may occur any number of times in either list. Never merge equal columns or rows.
+Names and keywords are case sensitive. Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in the version number of a `requires` record. Parameter and region names consist of ASCII letters, digits and underscores and begin with a letter or underscore. The words `true`, `false`, `and`, `or` and `not` are reserved. Parameter names and region names have separate scopes. Each region is defined once. The only free variables of a region formula are declared parameters. A language may bind auxiliary variables within a formula. The two ordered lists use declared region names. Regions have no evaluation order or references to other regions in version 1. Unused definitions are allowed. A name may occur any number of times in either list. Never merge equal columns or rows.
 
 Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region formula continues onto subsequent physical lines while parentheses remain open. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
 
 ## 3. Exact formulas
 
-A region consists of all grades where its formula is true. The language must assign every well formed formula a **total, exact predicate** on the ordered parameters. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
+A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. This requirement concerns the meaning of a formula, even when a particular reader cannot compute that value. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
 The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe-1.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ 1](languages/polynomial-qq-1.md). For [RestrictedAnalytic 1](languages/restricted-analytic-1.md), insert `requires fringe.restricted-analytic 1` after the parameters. See §6 for unknown or conflicting requirements.
 
@@ -84,11 +117,11 @@ The [region language registry](languages/README.md) determines the grammar of `f
 | `x > 0 and y > 0 and x*y >= 1` | Both languages | Positive quadrant on or above the hyperbola |
 | `exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)` | RestrictedAnalytic 1 | Upward closure of the arc $y=e^{-x}$ for $0\le x\le1$ |
 
-The last formula is the column of [a complete subanalytic presentation](../examples/subanalytic/projected-arc.fringe). Its proof of order closure follows directly from the witness. If $t$ works at $(x,y)$, it also works at every larger grade. Regardless of language, only the whole region referenced as a column or row needs the corresponding order closure.
+The last formula defines the column region in [a complete subanalytic presentation](../examples/subanalytic/projected-arc.fringe). It is an upset because any $t$ satisfying $t\le x$ and $e^{-t}\le y$ still satisfies those inequalities after either coordinate increases. The closure test applies to the region defined by the whole formula. Its individual clauses can fail that test.
 
 ## 4. Matrices
 
-The row and column lists determine the shape. In dense form give one line per row and one scalar per column. In sparse form give one line per nonzero entry, in any order.
+With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. In dense form give one line per row and one scalar per column. In sparse form give one line per nonzero entry, in any order.
 
 ```text
 matrix sparse
@@ -100,7 +133,7 @@ matrix sparse
 end
 ```
 
-This replaces the entire matrix block in the opening file. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero. An empty list consists of its keyword alone. Use sparse form when a nonempty row list has no columns. With zero rows, dense form has no data lines. The zero matrix can always be written as `matrix sparse` followed immediately by `end`.
+This replaces the entire matrix block in the opening file. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero. Write just `columns` or `rows` for an empty list. Use sparse form when a nonempty row list has no columns. With zero rows, dense form has no data lines. The zero matrix can always be written as `matrix sparse` followed immediately by `end`.
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers and reduce them modulo $p$. For example `-1` is 1 over $\mathbb F_2$. Check the prohibition of explicit sparse zeros after reduction.
 
@@ -131,27 +164,33 @@ matrix dense
 end
 ```
 
-For **any** region language, one exact encoding takes the feasible signatures
+### Computing dimensions and ranks
+
+To compute $\dim M_p$, use all columns active at $p$. For $p\le q$, restrict those same columns to the rows active at $q$. They span the image of the structure map. A column active at $q$ but inactive at $p$ can enlarge $M_q$ without contributing to that image.
 
 ```math
-\pi(p)=\big((1_{p\in U_i})_i,(1_{p\notin D_j})_j\big)
+\dim M_p=\mathrm{rank}_k(A[J_p,I_p]).
 ```
-
-in coordinatewise order. Write column bits first, then **complements** of row bits, in list order. Every bit is monotone. Use the same matrix with the induced masks on this finite poset. Pulling back the resulting images and row projections recovers the module in §1. Order closure and finiteness of the lists give the bound of $2^{r+m}$ labels. Determining which labels occur requires deciding feasibility of the corresponding region conditions. A reader may choose any encoding that preserves the module, including its maps.
-
-Let $I_p$ list the active columns at $p$, and let $J_p$ list the active rows. The dimension at $p$ is the rank of the active matrix.
 
 ```math
-\dim M_p=\mathrm{rank}_k(\Phi[J_p,I_p]).
+\mathrm{rank}_k(M(p\le q))=\mathrm{rank}_k(A[J_q,I_p]).
 ```
 
-For $p\le q$, project the same columns onto the rows that survive at $q$. This gives the rank of the structure map.
+Maps of the same rank can send different vectors to zero. The [merge example](../conformance/README.md#checking-a-structure-map) distinguishes them by following two columns.
+
+### A finite encoding
+
+A **finite encoding** consists of a finite partially ordered set of labels, a persistence module on these labels and an assignment $\pi$ of grades to labels with $\pi(p)\le\pi(q)$ whenever $p\le q$. Use the space at $\pi(p)$ for $M_p$ and the map for $\pi(p)\le\pi(q)$ for $M(p\le q)$. These choices must recover the original spaces and maps up to a consistent change of basis at each grade.
+
+For any region language, we can take $\pi(p)$ to be the **signature** of $p$. Write one bit for each column in order (1 if active, 0 otherwise), then one for each row in order (1 if inactive, 0 otherwise). In the formula, $1_C$ equals 1 when condition $C$ holds and 0 otherwise.
 
 ```math
-\mathrm{rank}_k(M(p\le q))=\mathrm{rank}_k(\Phi[J_q,I_p]).
+\pi(p)=\big((1_{p\in U_i})_i,(1_{p\notin D_j})_j\big).
 ```
 
-Maps of the same rank can kill different classes. The [merge example](../conformance/README.md#checking-a-structure-map) distinguishes them by following two columns.
+A signature is **feasible** if some real grade realizes it. Order the feasible signatures coordinatewise with $0<1$. Every bit is nondecreasing because an active column stays active and an inactive row stays inactive as the grade increases. Hence $\pi$ preserves order. Use §1 to form a space from each signature and a projection for every pair $\sigma\le\tau$ of signatures. The bits determine exactly which indices to use, so this recovers all spaces and maps at the original grades.
+
+There are at most $2^{r+m}$ signatures. To list exactly those that occur, one must determine which combinations of region memberships have a real solution. Computing a space or a map at specified grades only requires the signatures there. See the [example with four signatures](../guide/maps.md#encode-a-continuum-with-finitely-many-labels).
 
 ## 6. Versioning and extensions
 

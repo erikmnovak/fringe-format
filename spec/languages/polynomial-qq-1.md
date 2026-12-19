@@ -1,25 +1,27 @@
 # PolynomialQQ
 
-Version 1 of PolynomialQQ is the default region language for [Fringe](../fringe-1.md). It requires no declaration. Use the [formula grammar](polynomial-qq-1.ebnf) together with the [core grammar](../fringe-1.ebnf). Every name in a term must be a declared parameter. A complete formula has a truth value at every real grade.
+PolynomialQQ is the default [region language](README.md) for Fringe. Build formulas from `true`, `false` and polynomial comparisons with rational coefficients, using `not`, `and` and `or` to combine them. Each formula describes the set of **grades** (tuples of real parameter values) at which it is true. Such sets are semialgebraic over $\mathbb Q$.
+
+Version 1 requires no declaration. Use the [formula grammar](polynomial-qq-1.ebnf) with the [core grammar](../fringe-1.ebnf). Every name in a term must be a declared parameter.
 
 ## Terms and formulas
 
-Boolean combinations of polynomial comparisons with rational coefficients describe semialgebraic sets defined over $\mathbb Q$. Evaluate each expression by the rules below.
+For `parameters x y` each of the following expressions defines a subset of the plane.
 
 | Expression | Meaning |
 | --- | --- |
-| `true`, `false` | All space and the empty set |
-| `x*y >= 1` | A weak polynomial inequality |
-| `4*y < 1` | An open boundary |
-| `x^2 == 2` | Polynomial equality. The single `=` introduces a definition. |
-| `not (x < 0 or y < 0)` | Complement of a union |
-| `(x+y)^2 >= 1/3` | A polynomial comparison with an exact rational constant |
+| `true`, `false` | The whole plane and the empty set, respectively |
+| `x*y >= 1` | The points with $xy\ge1$, including the branch with both coordinates negative |
+| `4*y < 1` | The half plane $y<1/4$, excluding the line $y=1/4$ |
+| `x^2 == 2` | The lines $x=\pm\sqrt{2}$. A single `=` introduces a region definition. |
+| `not (x < 0 or y < 0)` | The closed quadrant $x\ge0$, $y\ge0$ |
+| `(x+y)^2 >= 1/3` | The two closed half planes $x+y\le-1/\sqrt{3}$ or $x+y\ge1/\sqrt{3}$ |
 
-Use `*` for multiplication. Division is permitted only by a positive integer literal. For example, `x/2` and `1/2*x` are equivalent. Use `x*y >= 1` together with the sign hypotheses you need when replacing a reciprocal inequality. The syntax `y >= 1/x` is outside the language. Decimals, function calls, chained comparisons and implicit multiplication are excluded. Write `0 <= x and x <= 1`.
+Use `*` for multiplication. Division is permitted only by a positive integer literal. For example, `x/2` and `1/2*x` are equivalent. For $x>0$, the inequality $y\ge1/x$ is equivalent to `x*y >= 1`. For $x<0$ the comparison reverses. The syntax `y >= 1/x` is outside the language. Decimals, function calls, chained comparisons and implicit multiplication are excluded. Write `0 <= x and x <= 1`.
 
 Read identifiers and digit strings as maximal tokens. Numeric literals follow the core integer rules. From strongest to weakest the operators are power, unary signs, multiplication and division by an integer, addition and subtraction, comparison, `not`, `and`, `or`. Division is exact rational division. Exponents are nonnegative integer literals. Exponent zero gives the constant polynomial 1. Thus `-x^2` means `-(x^2)`, and `(-x)^2` has a different meaning. Parenthesize nested powers and quotients used as bases, as in `(x/2)^2`. Products and sums associate to the left. Whitespace can separate tokens, but a comparison such as `>=` is a single token.
 
-The monotonicity requirement concerns the entire region. For example `y >= x^2` alone fails the upset test on the whole plane. The complete region `U` in [two-columns.fringe](../../examples/semialgebraic/two-columns.fringe) passes it. On the interval from $-1$ to $0$ the required lower bound on $y$ decreases to zero. It stays zero for all larger $x$.
+A column region must be [upward closed](../fringe-1.md#grades-and-regions). The formula `y >= x^2` includes $(0,0)$ but excludes the greater grade $(1,0)$, so it fails this test by itself. The complete region `U` in [two-columns.fringe](../../examples/semialgebraic/two-columns.fringe) passes it. On the interval from $-1$ to $0$ the required lower bound on $y$ decreases to zero. It stays zero for all larger $x$.
 
 ## Scope
 
@@ -27,6 +29,6 @@ A comparison means the sign test of the difference between its two sides. Use or
 
 Geometry always uses the reals. A prime field affects the matrix only. For instance, `2*x >= 1` still means $x\ge 1/2$ in a file with `field Fp 2`.
 
-At a rational grade, evaluate membership by rational arithmetic. The [global checks](../fringe-1.md#5-validity-and-exact-encoding) ask whether real grades satisfy given polynomial conditions. The [capability rules](../capabilities.md) distinguish these two operations.
+At a rational grade, evaluate membership by rational arithmetic. The [global checks](../fringe-1.md#5-validity-and-exact-encoding) quantify over all real grades. For example, the regions in [irrational.fringe](../../examples/semialgebraic/irrational.fringe) intersect only at $\sqrt{2}$. The [capability rules](../capabilities.md) distinguish these two operations.
 
 [Examples](../../examples/README.md) include a diagonal strip, disconnected overlap, an isolated irrational grade and two columns with a curved birth. The [JSON companion](../json.md) covers this language only.

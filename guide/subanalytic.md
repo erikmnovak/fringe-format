@@ -1,20 +1,20 @@
 # A birth along an exponential arc
 
-Suppose a class can appear at any point $(t,e^{-t})$ with $0\le t\le1$. Increasing either parameter afterwards keeps the column available. A row remains available through $x=1$ and $y=1$, including both edges.
+Which grades lie on or above a point of the arc $(t,e^{-t})$ for $0\le t\le1$? A grade is a point $(x,y)$, and the order compares both coordinates. We need a value of $t$ for which $t\le x$ and $e^{-t}\le y$. Such a value is a **witness** to membership in the column region `birth`.
 
-![The rising region above the decreasing exponential arc inside the unit square. A witness on the arc lies below the grade p. The row disappears to the right of x equal to one.](../diagrams/subanalytic.svg)
+The file [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) has matrix $[1]$ over $\mathbb Q$. Its only row uses the region `cap` defined by $x\le1$ and $y\le1$. At a grade in both regions the column spans $\mathbb Q$. Elsewhere there is no active column or no active row, so the space is zero.
 
-The two conditions describe one column and one row. Use the scalar 1. The result is a module of dimension one on
+![The shaded band includes the arc and the top and right edges. The grades p and q lie inside the band. The grade r is beyond its right edge.](../diagrams/subanalytic.svg)
+
+Inside `cap` a witness requires $0\le x\le1$. The smallest possible height $e^{-t}$ occurs at the largest allowed $t$, namely $t=x$. Thus the **support**, the set of grades with nonzero space, is the compact region
 
 ```math
-S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}
+S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}.
 ```
-
-and zero elsewhere. The support is compact. Its lower boundary follows $y=e^{-x}$ from $(0,1)$ to $(1,e^{-1})$.
 
 ## Describe the birth in two ways
 
-[projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) asks whether some point of the arc lies below the grade. The extra variable $t$ answers that question. It is local to the formula.
+In the [RestrictedAnalytic language](../spec/languages/restricted-analytic-1.md#restricted-functions), `rexp(-t)` equals $e^{-t}$ throughout $0\le t\le1$. The expression `exists` binds $t$ only within this formula. The two parameters of the file are still $x$ and $y$.
 
 ```text
 region birth = exists(t, (
@@ -34,7 +34,7 @@ region birth = x >= 0 and (
 )
 ```
 
-The regions agree on the **whole plane**, including beyond the cap. Both documents therefore have the same active columns and rows at every grade, and the same structure maps. The plateau matters. At $x=2$ a bare call to `rexp(-x)` returns zero by the [restriction rule](../spec/languages/restricted-analytic-1.md#restricted-functions).
+The regions agree on the **whole plane**, including beyond the cap. Both documents therefore have the same active columns and rows at every grade, and the same structure maps. For example, at $x=2$ the column requires $y\ge e^{-1}$. Using `rexp(-x)` there would give the incorrect threshold 0 because the argument lies outside $[-1,1]$.
 
 ## Check the answers by hand
 
@@ -46,26 +46,28 @@ The regions agree on the **whole plane**, including beyond the cap. Both documen
 | $(1,1/3)$ | 0 | $e<3$ gives $e^{-1}>1/3$. |
 | $(1,1/2)$ | 1 | $e>2$ gives $e^{-1}<1/2$. |
 | $(1,1)$ | 1 | The cap includes its corner. |
-| $(2,1)$ | 0 | The column remains active and the row is gone. |
+| $(2,1)$ | 0 | The column is active, but $x>1$ excludes the row. |
 
-The map from $(1/2,2/3)$ to $(1,1)$ is the identity. Moving further right to $(4/3,1)$, as in the diagram, or to $(2,1)$ takes the class to zero. To form a [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels), record whether the column is active and whether the row is inactive. The grades $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ realize all four signatures `00`, `01`, `10` and `11` respectively.
+The arrow from $p=(1/2,2/3)$ to $q=(1,1)$ in the diagram represents the identity on $\mathbb Q$ because the only row stays active. At $r=(4/3,1)$ the row is inactive. The map from $q$ to $r$ deletes the only coordinate, so its rank is zero.
+
+For a [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels), use two bits. The first is 1 exactly when the column is active, and the second is 1 exactly when the row is inactive. The grades $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ realize all four signatures `00`, `01`, `10` and `11` respectively.
 
 The [conformance data](../conformance/expected/restricted-analytic.json) record the dimensions and ranks for both descriptions of the band.
 
 ## Why polynomial regions cannot describe the band
 
-Every finite fringe has nonzero image precisely where at least one nonzero entry has both its row and its column active. Its support is therefore
+Let $A$ be the matrix of any finite presentation with column regions $U_i$ and row regions $D_j$. A submatrix has nonzero column span exactly when it contains a nonzero entry. Entry $A_{ji}$ occurs at the grades in $U_i\cap D_j$. The support is therefore
 
 ```math
-\bigcup_{\Phi_{ji}\ne0} U_i\cap D_j.
+\bigcup_{A_{ji}\ne0}(U_i\cap D_j).
 ```
 
-For polynomial formulas this union is semialgebraic. The lower boundary of the band rules out such a description.
+For polynomial formulas this finite union is **semialgebraic**, meaning it can be described by a finite Boolean combination of polynomial equalities and inequalities. Suppose such a combination described $S$.
 
 For any finite Boolean combination of polynomial comparisons, a boundary point must lie on a zero set of some nonzero comparison polynomial. Otherwise the signs are constant in a neighborhood. Discard identically zero polynomials first. Multiplying all the remaining polynomials would thus give a nonzero polynomial $P$ with $P(x,e^{-x})=0$ on $0<x<1$.
 
-The real analytic identity theorem extends the equality to all real $x$. Write $P(x,y)=\sum_j p_j(x)y^j$ and choose the smallest $j$ with $p_j\ne0$. Multiply by $e^{jx}$ and send $x$ to positive infinity. All the higher terms tend to zero, forcing the nonzero polynomial $p_j(x)$ to tend to zero. That is impossible. No change of basis or increase in the size of a polynomial fringe can fix the missing boundary.
+The real analytic identity theorem extends the equality to all real $x$. Write $P(x,y)=\sum_j p_j(x)y^j$ and choose the smallest $j$ with $p_j\ne0$. Multiply by $e^{jx}$ and send $x$ to positive infinity. All the higher terms tend to zero, forcing the nonzero polynomial $p_j(x)$ to tend to zero. That is impossible. Thus no finite presentation with polynomial regions has support $S$.
 
 ## Another restricted function
 
-The [cosine example](../examples/subanalytic/cosine.fringe) uses coefficients in $\mathbb F_2$. On $[0,1]$ the required height $\cos x$ decreases, and for $x>1$ every height is admitted. At $(1,0)$ the column is absent since $\cos 1>0$. At $(2,0)$ it is present. The field changes the algebra alone.
+In [cosine.fringe](../examples/subanalytic/cosine.fringe) the column region is empty for $x<0$, requires $y\ge\cos x$ for $0\le x\le1$ and accepts every $y$ for $x>1$. The last case follows from the clause `x > 1`. At $(1,0)$ the column is inactive since $\cos 1>0$, whereas at $(2,0)$ it is active. The matrix acts over $\mathbb F_2$ and the region conditions use real numbers.

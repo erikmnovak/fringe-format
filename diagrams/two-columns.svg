@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
-<title id="title">The active image at two grades</title>
-<desc id="desc">A parabola and two rays bound the upset. Its image has dimension two below y = 1/4 and dimension one at and above the cutoff. Moving from p to q removes the second row.</desc>
+<title id="title">Two independent columns have the same projection</title>
+<desc id="desc">Both columns use region U. Outside U the space is zero. Inside U its dimension over the rationals is two for y less than 1/4 and one for y at least 1/4. The map from p to q sends (a, b) to a.</desc>
 <rect width="1000" height="430" fill="#fbfcfe" rx="14"/>
 <g font-family="DejaVu Sans, Arial, sans-serif">
-<text x="32" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#142947">Dimension over the rationals</text>
+<text x="32" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#142947">Dimension of the column span</text>
 <path d="M518 27 L518 404" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
 <path d="M110 53 H490 V328 H355 Q232.5 328 110 83 Z" fill="#c9eee7" stroke="none" stroke-width="2" stroke-linejoin="round"/>
 <path d="M232.5 266.75 H490 V328 H355 Q293.75 328 232.5 266.75 Z" fill="#dce1ff" stroke="none" stroke-width="2" stroke-linejoin="round"/>
@@ -37,10 +37,10 @@
 <circle cx="355" cy="266.75" r="6" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
 <text x="263" y="321" text-anchor="start" font-size="19" font-weight="700" fill="#142947">p</text>
 <text x="366" y="258" text-anchor="start" font-size="19" font-weight="700" fill="#142947">q</text>
-<text x="273" y="410" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">The early row disappears at y = 1/4.</text>
-<text x="553" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#142947">What the map keeps</text>
+<text x="273" y="410" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">Row 2 is active exactly when y &lt; 1/4.</text>
+<text x="553" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#142947">The map from p to q</text>
 <text x="553" y="82" text-anchor="start" font-size="19" font-weight="700" fill="#3644a5">p = (−1/4, 1/16)</text>
-<text x="553" y="111" text-anchor="start" font-size="17" font-weight="400" fill="#465d72">Both rows are active.</text>
+<text x="553" y="111" text-anchor="start" font-size="17" font-weight="400" fill="#465d72">The columns span ℚ².</text>
 <rect x="554" y="123" width="403" height="36" fill="#c9eee7" rx="6"/>
 <text x="571" y="147" text-anchor="start" font-size="17" font-weight="400" fill="#142947">everywhere</text>
 <text x="798" y="148" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
@@ -55,9 +55,9 @@
 <text x="896" y="325" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
 <path d="M574 211 L574 246.5" fill="none" stroke="#142947" stroke-width="2" stroke-linejoin="round"/>
 <path d="M574 251 l4.5 -9 l-9 0 Z" fill="#142947" stroke="none" stroke-width="2" stroke-linejoin="round"/>
-<text x="597" y="237" text-anchor="start" font-size="17" font-weight="700" fill="#142947">Project onto the first row.</text>
+<text x="597" y="237" text-anchor="start" font-size="17" font-weight="700" fill="#142947">Keep the first coordinate.</text>
 <text x="553" y="285" text-anchor="start" font-size="19" font-weight="700" fill="#086b64">q = (0, 1/4)</text>
-<text x="553" y="373" text-anchor="start" font-size="17" font-weight="400" fill="#465d72">Both columns now give the same vector.</text>
+<text x="553" y="373" text-anchor="start" font-size="17" font-weight="400" fill="#465d72">Both columns map to 1.</text>
 <text x="553" y="403" text-anchor="start" font-size="17" font-weight="700" fill="#142947">The structure map has rank 1.</text>
 </g>
 </svg>

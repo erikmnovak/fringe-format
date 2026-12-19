@@ -1,8 +1,8 @@
 # RestrictedAnalytic
 
-RestrictedAnalytic is an optional [Fringe](../fringe-1.md) region language. Version 1 describes a family of **globally subanalytic** regions. It includes the entire [PolynomialQQ 1 language](polynomial-qq-1.md), restricted exponential, sine and cosine, and projection by quantification over a real variable. It permits compositions, strict boundaries, equality and arbitrary finite Boolean combinations.
+RestrictedAnalytic extends [PolynomialQQ](polynomial-qq-1.md) with restricted exponential, sine and cosine functions and with quantification over real variables. A **grade** gives one real value for each parameter in the file. A formula defines the region of grades that satisfy it, even when deciding membership involves other, bound variables. Version 1 describes a family of [globally subanalytic sets](#mathematical-scope).
 
-Select it for the whole file by placing `requires fringe.restricted-analytic 1` immediately after `parameters`. Combine the [core grammar](../fringe-1.ebnf) with the [polynomial productions](polynomial-qq-1.ebnf) and the [additional productions](restricted-analytic-1.ebnf). Operators, exact rational literals and precedence retain their existing meaning. Terms may now contain analytic calls wherever the base grammar allows a primary expression. Division remains limited to positive integer literals.
+Select it for the whole file by placing `requires fringe.restricted-analytic 1` immediately after `parameters`. Combine the [core grammar](../fringe-1.ebnf) with the [polynomial productions](polynomial-qq-1.ebnf) and the [additional productions](restricted-analytic-1.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
 
 ## Restricted functions
 
@@ -16,7 +16,7 @@ The three calls take one real term. Arguments of trigonometric functions are in 
 
 Both endpoints are included. The restriction is applied **at each call** to the value of its argument. For instance, `rexp(-1)` is $e^{-1}$ while `rexp(-2)` is zero. Consequently `rcos(rexp(-2))` is 1. The comparisons are exact. Neither rounding nor an application tolerance is part of the language.
 
-These names are contextual when followed by an opening parenthesis, with optional spaces or tabs. A bare `rexp` is an ordinary identifier and must be in scope. No other functions, implicit multiplication, user code or arbitrary series literals are permitted. The names `exp` and `sin` do not denote unrestricted functions here.
+The names `rexp`, `rsin` and `rcos` denote function calls only when followed by an opening parenthesis, allowing intervening spaces or tabs. A bare `rexp` is an ordinary identifier and must be in scope. No other functions, implicit multiplication, user code or arbitrary series literals are permitted. The names `exp` and `sin` do not denote unrestricted functions here.
 
 ## Real quantification
 
@@ -24,7 +24,7 @@ These names are contextual when followed by an opening parenthesis, with optiona
 
 The first argument must be a single identifier. It binds occurrences only inside the second argument. The binder cannot reuse a parameter or an enclosing binder. Disjoint scopes may reuse the same name. Nested quantifiers are allowed. Names are resolved to the parameters and enclosing binders only. A bound variable is never a new coordinate or a named region. The keyword `exists` is contextual before an opening parenthesis just like the function names.
 
-For example, `exists(t, t^2 == 2 and t > 0 and t <= x)` is equivalent to `x >= 0 and x^2 >= 2`. Searching over rational witnesses would give the wrong answer.
+For example, `exists(t, t^2 == 2 and t > 0 and t <= x)` is equivalent to `x >= 0 and x^2 >= 2`. The only possible witness is $\sqrt{2}$. For $x=2$ the formula is true even though no rational witness exists.
 
 ## A complete file
 
@@ -47,7 +47,7 @@ matrix dense
 end
 ```
 
-In [projected-arc.fringe](../../examples/subanalytic/projected-arc.fringe) the quantified variable traces an arc. The grade itself still has two coordinates. The row cuts off the upper and right portions of the upset. The [worked example](../../guide/subanalytic.md) proves validity, determines the support and gives an equivalent presentation without quantifiers.
+In [projected-arc.fringe](../../examples/subanalytic/projected-arc.fringe) the column is active at $(x,y)$ if some point $(t,e^{-t})$ of the arc with $0\le t\le1$ satisfies $t\le x$ and $e^{-t}\le y$. The row is active if $x\le1$ and $y\le1$. Where both conditions hold, the column of $[1]$ spans $\mathbb Q$. Elsewhere the space is zero. The [worked example](../../guide/subanalytic.md) derives the boundaries and eliminates the quantifier.
 
 ## Mathematical scope
 
@@ -57,7 +57,7 @@ The full structure $\mathbb R_{\mathrm{an}}$ allows all restricted analytic func
 
 ## Verification and exchange
 
-To prove that the column of the arc is upward closed, reuse the same witness $t$ at every larger grade. The [worked example](../../guide/subanalytic.md) checks the row and overlap as well. These are the three [core conditions](../fringe-1.md#5-validity-and-exact-encoding).
+To prove that the column region is upward closed, observe that increasing $x$ or $y$ preserves both inequalities for the same witness $t$. The [worked example](../../guide/subanalytic.md) checks the row and overlap as well. These are the three [core conditions](../fringe-1.md#5-validity-and-exact-encoding).
 
 Use exact arguments for verification. For example, a rigorous upper bound below zero proves that a difference is negative. A bound that includes both zero and nonzero values leaves equality undecided. Report `unsupported` for a missing capability and `unresolved` for an inconclusive attempt under the [capability rules](../capabilities.md).
 

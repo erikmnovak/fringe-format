@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="262" viewBox="0 0 960 262" role="img" aria-labelledby="title desc">
 <title id="title">The same dimension at every grade</title>
-<desc id="desc">Both examples have dimension one. Only the upper class persists across t = 1. The lower bars meet at one open and one closed endpoint.</desc>
+<desc id="desc">Both modules have dimension one at every real t. From 0 to 1 the upper map is the identity and the lower map is zero. In the lower panel, the first interval excludes 1 and the second includes 1.</desc>
 <rect width="960" height="262" fill="#fbfcfe" rx="14"/>
 <g font-family="DejaVu Sans, Arial, sans-serif">
 <text x="28" y="39" text-anchor="start" font-size="18" font-weight="700" fill="#142947">Module</text>
-<text x="742" y="39" text-anchor="start" font-size="18" font-weight="700" fill="#142947">Rank from 0 to 1</text>
+<text x="825" y="39" text-anchor="middle" font-size="15" font-weight="700" fill="#142947">Rank of the map from 0 to 1</text>
 <text x="365" y="39" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">0</text>
 <path d="M365 49 L365 231" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 5"/>
 <text x="502" y="39" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">1</text>
