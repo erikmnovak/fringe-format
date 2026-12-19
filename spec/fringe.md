@@ -2,7 +2,7 @@
 
 A `.fringe` file specifies a persistence module $M$ by a finite **fringe presentation**. The file gives a field $k$, an ordered list of real parameters, a matrix $A$ over $k$ and one region in parameter space for each column and each row of $A$. At each point in parameter space the regions select a submatrix. Its column span is the vector space assigned to that point. The [structure maps](#the-structure-map-between-grades) describe how vectors pass between these spaces.
 
-Sections 1 through 7 and the [core grammar](fringe.ebnf) define the [records](#2-records), the [conditions for validity](#5-validity-and-exact-encoding) and the mathematical meaning of the file. The [selected region language](languages/README.md#selecting-a-language) defines the syntax and meaning of each formula. The default language, [PolynomialQQ](languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions. [RestrictedAnalytic](languages/restricted-analytic.md) adds a family of globally subanalytic regions.
+Sections 1 through 7 and the [core grammar](fringe.ebnf) define the [records](#2-records), the [conditions for validity](#5-validity) and the mathematical meaning of the file. The [selected region language](languages/README.md#selecting-a-language) defines the syntax and meaning of each formula. The default language, [PolynomialQQ](languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions. [RestrictedAnalytic](languages/restricted-analytic.md) adds a family of globally subanalytic regions.
 
 ## A complete file
 
@@ -56,13 +56,19 @@ For a list $I$ of indices, $k^I$ denotes the space of tuples with one coordinate
 A_p=A[J_p,I_p]:k^{I_p}\longrightarrow k^{J_p}.
 ```
 
-The input $u$ gives a coefficient for each active column. The output coordinate for row $j\in J_p$ is $\sum_{i\in I_p} A_{ji}u_i$. The space of the module at $p$, also called its **stalk**, consists of all possible outputs.
+The input $u$ gives a coefficient for each active column. The output coordinate for row $j\in J_p$ is $\sum_{i\in I_p} A_{ji}u_i$. The vector space $M_p$ consists of all possible outputs.
 
 ```math
 M_p=\mathrm{im}(A_p)=\{A_p u:u\in k^{I_p}\}.
 ```
 
-Equivalently, $M_p$ is the span of the columns of $A_p$ in the ambient space $k^{J_p}$. Two coefficient tuples $u,v$ give the same vector precisely when $A_p(u-v)=0$. Thus the number of active columns counts input coefficients, and the number of active rows counts output coordinates. The dimension of $M_p$ is the rank of $A_p$. If either list is empty, $M_p$ is zero.
+Equivalently, $M_p$ is the span of the columns of $A_p$ in the ambient space $k^{J_p}$. Two coefficient tuples $u,v$ give the same vector precisely when $A_p(u-v)=0$. Thus the number of active columns counts input coefficients, and the number of active rows counts output coordinates. The dimension of the column span is the rank of the active matrix over the declared field.
+
+```math
+\dim M_p=\mathrm{rank}_k(A[J_p,I_p]).
+```
+
+If either list is empty, $M_p$ is the zero space.
 
 ### The structure map between grades
 
@@ -73,6 +79,14 @@ M(p\le q):M_p\longrightarrow M_q,\qquad v\longmapsto P_{pq}v.
 ```
 
 Indeed, projecting column $i$ of $A_p$ gives column $i$ of $A_q$, with $i$ here denoting its original position in $A$. Hence the projected vector lies in $M_q$ and depends only on $v$, even if several inputs produce $v$. For $p=q$ the projection is the identity. For $p\le q\le s$, projecting first to $J_q$ and then to $J_s$ keeps exactly the coordinates in $J_s$. These two laws make the spaces and maps a **persistence module**. Incomparable grades have no prescribed structure map in either direction.
+
+The projected columns of $A_p$ span the image of the structure map. To compute its rank, keep the columns active at $p$ and the rows active at $q$.
+
+```math
+\mathrm{rank}_k(M(p\le q))=\mathrm{rank}_k(A[J_q,I_p]).
+```
+
+In [replacement.fringe](../examples/basic/replacement.fringe), only column 1 is active at $0$ and only row 2 is active at $1$. Their entry is zero, so $A[J_1,I_0]=[0]$. Column 2 spans $M_1$ but is inactive at $0$. Thus [the map from 0 to 1](../guide/maps.md#does-a-vector-persist-from-0-to-1) has rank zero even though both spaces have dimension one.
 
 ### The fringe presentation
 
@@ -166,7 +180,7 @@ Write just `columns` or `rows` for an empty list. With zero rows, dense form has
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers interpreted modulo $p$. For example, `-1` is 1 over $\mathbb F_2$. Over $\mathbb F_3$, `6` represents zero, so it is valid in a [dense row](../examples/algebra/zero-matrix.fringe) and invalid in a [sparse triple](../conformance/invalid/sparse-zero.fringe).
 
-## 5. Validity and exact encoding
+## 5. Validity
 
 A document is valid if and only if it follows the rules for [records](#2-records), [formulas](#3-exact-formulas), [matrices](#4-matrices) and [extensions](#6-versioning-and-extensions), and its regions satisfy all three conditions below.
 
@@ -194,34 +208,6 @@ rows left
 matrix dense
   1
 ```
-
-### Computing dimensions and ranks
-
-To compute $\dim M_p$, use all columns active at $p$. For $p\le q$, restrict those same columns to the rows active at $q$. They span the image of the structure map. A column active at $q$ but inactive at $p$ can enlarge $M_q$ without contributing to that image.
-
-```math
-\dim M_p=\mathrm{rank}_k(A[J_p,I_p]).
-```
-
-```math
-\mathrm{rank}_k(M(p\le q))=\mathrm{rank}_k(A[J_q,I_p]).
-```
-
-Maps of the same rank can send different vectors to zero. The [merge example](../conformance/README.md#checking-a-structure-map) distinguishes them by following two columns.
-
-### A finite encoding
-
-A **finite encoding** consists of a finite partially ordered set of labels, a persistence module on these labels and an assignment $\pi$ of grades to labels with $\pi(p)\le\pi(q)$ whenever $p\le q$. Use the space at $\pi(p)$ for $M_p$ and the map for $\pi(p)\le\pi(q)$ for $M(p\le q)$. These choices must recover the original spaces and maps up to a consistent change of basis at each grade.
-
-For any region language, we can take $\pi(p)$ to be the **signature** of $p$. Write one bit for each column in order (1 if active, 0 otherwise), then one for each row in order (1 if inactive, 0 otherwise). In the formula, $1_C$ equals 1 when condition $C$ holds and 0 otherwise.
-
-```math
-\pi(p)=\big((1_{p\in U_i})_i,(1_{p\notin D_j})_j\big).
-```
-
-A signature is **feasible** if some real grade realizes it. Order the feasible signatures coordinatewise with $0<1$. Every bit is nondecreasing because an active column stays active and an inactive row stays inactive as the grade increases. Hence $\pi$ preserves order. Use §1 to form a space from each signature and a projection for every pair $\sigma\le\tau$ of signatures. The bits determine exactly which indices to use, so this recovers all spaces and maps at the original grades.
-
-There are at most $2^{r+m}$ signatures. To list exactly those that occur, one must determine which combinations of region memberships have a real solution. Computing a space or a map at specified grades only requires the signatures there. See the [example with four signatures](../guide/maps.md#encode-a-continuum-with-finitely-many-labels).
 
 ## 6. Versioning and extensions
 

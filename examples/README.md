@@ -48,9 +48,7 @@ In these examples the matrix has a single nonzero entry. The [support](../guide/
 | [split-overlap.fringe](pl/split-overlap.fringe) | The entry 7 acts on both triangles, one containing $(0,2)$ and one containing $(2,0)$. |
 | [parabola.fringe](semialgebraic/parabola.fringe) | The least allowed $y$ is $x^2$ on $[-1,0]$ and 0 for $x\ge0$. No grade with $x<-1$ belongs. |
 | [hyperbola.fringe](semialgebraic/hyperbola.fringe) | The product bound $xy\ge1$ holds at $(-1,-1)$, but the column region requires positive coordinates. |
-| [irrational.fringe](semialgebraic/irrational.fringe) | The only nonzero space occurs at $\sqrt{2}$. |
-
-For the irrational example, write a first bit equal to 1 when the column is active and a second bit equal to 1 when the row is inactive. These [signatures](../guide/maps.md#encode-a-continuum-with-finitely-many-labels) are `00` below $\sqrt{2}$, `10` at $\sqrt{2}$ and `11` above it. Only `10` gives a nonzero space.
+| [irrational.fringe](semialgebraic/irrational.fringe) | The column requires $x\ge\sqrt{2}$ and the row requires $x\le\sqrt{2}$. Their [only overlap](../spec/fringe.md#5-validity) occurs at $\sqrt{2}$. |
 
 ## Use restricted analytic functions
 

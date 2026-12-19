@@ -64,7 +64,7 @@ The structure map from $s$ to $t$ keeps the coordinate when $0\le s\le t<2$, so 
 
 ## Which regions can the matrix use?
 
-The interval illustrates the [three conditions on the regions](spec/fringe.md#5-validity-and-exact-encoding).
+The interval illustrates the [three conditions on the regions](spec/fringe.md#5-validity).
 
 1. Each column region must be an **upset**. If a column is active at $p$, it stays active at every $q\ge p$. Once $t\ge0$, increasing $t$ keeps the column active.
 2. Each row region must be a **downset**. If a row is active at $q$, it was active at every $p\le q$. Whenever $t<2$, decreasing $t$ keeps the row active.
@@ -149,7 +149,7 @@ The [region language registry](spec/languages/README.md) lists the grammars and 
 | Where can I find complete `.fringe` files? | [Examples and what to check in each file](examples/README.md) |
 | How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
-| How do I compute a structure map? | [Spaces, maps and finite encodings](guide/maps.md) |
+| How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |
 | Why does Fringe use the image of a matrix? | [When two combinations of columns give the same vector](guide/design.md) |
 | When can I translate a presentation from SCC2020? | [A merge as a quotient and as an image](guide/scc2020.md) |
 | How much does a piecewise linear approximation change the module? | [Two chords and a sharp bound](guide/approximation.md) |

@@ -18,7 +18,7 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 [rejections.json](rejections.json) groups the files in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/) by what they illustrate. The names below are keys in that file. Paths start in this directory.
 
 - `parse_invalid` covers errors in the structure of a file. For example, [reference.fringe](invalid/reference.fringe) uses a region called `missing` without defining it. [region-twice.fringe](invalid/region-twice.fringe) defines `born` twice.
-- `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#5-validity-and-exact-encoding) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
+- `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#5-validity) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
 - `unsupported` groups the files that require `org.example.restricted`. For example, in [unknown-formula.fringe](unsupported/unknown-formula.fringe) the extension determines what `positive(t)` means. The core alone cannot settle whether this formula is valid.
 
 Compare [one declaration](unsupported/required-extension.fringe) with [two declarations](invalid/repeated-unknown.fringe) of the same unfamiliar identifier. The second file violates the [preamble rules](../spec/fringe.md#invalid-declarations-and-unknown-extensions) because it repeats an identifier. The same rule applies to [two declarations of RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
@@ -41,7 +41,7 @@ Open [queries.json](expected/queries.json) and find `basic/interval`. That name 
 | What is the dimension at $t=2$? | 0, since `t < 2` fails. | `at` contains `["2",0]` |
 | What is the rank of the map from $3/2$ to $2$? | 0, since every vector maps to zero. | `maps` contains `["3/2","2",0]` |
 
-Each quoted string gives a **grade**, one value per parameter in the order listed in the file. For `parameters x y`, `"-1/4,1/16"` means $x=-1/4$ and $y=1/16$. In `at`, the number after the grade is the dimension of the vector space there. In `maps`, the number after the two grades is the rank of the map from the first to the second, meaning the dimension of its image.
+Each quoted string gives a **grade**, one value per parameter in the order listed in the file. For `parameters x y`, `"-1/4,1/16"` means $x=-1/4$ and $y=1/16$. In `at`, the number after the grade is the [dimension of the space](../spec/fringe.md#the-vector-space-at-a-grade) there. In `maps`, the number after the two grades is the [rank of the structure map](../spec/fringe.md#the-structure-map-between-grades) from the first to the second, meaning the dimension of its image.
 
 To check how your reader handles [names and keywords](../spec/fringe.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still specifies how the entries are written.
 
@@ -58,15 +58,9 @@ Compare [three-births.fringe](../examples/algebra/three-births.fringe) with [thr
 
 At $(-1,4)$ and $(4,-1)$ we have $x+y=3$. The strict inequality in `region C = x + y > 3` fails, so no column is active and the dimension is zero.
 
-## Checking which rows and columns are active
-
-Some examples have a third list, `patterns`, alongside `at` and `maps`. Each [pattern](../guide/maps.md#encode-a-continuum-with-finitely-many-labels) records which columns and rows are active at a grade, meaning their regions contain it. Write one bit per column (1 if active), then one per row (1 if inactive). Use 0 otherwise. Repeated names get separate bits.
-
-In the interval example the column requires `t >= 0` and the row requires `t < 2`. This gives `00` for $t<0$, `10` for $0\le t<2$ and `11` for $t\ge2$. Compare the complete set in any order. In [zero.fringe](../examples/basic/zero.fringe) there are no columns or rows, so the only pattern is the empty string.
-
 ## Checking a structure map
 
-Two maps can have the same rank and send different vectors to zero. [projections.json](expected/projections.json) lets you check where each column goes.
+Two maps can have the same rank and send different vectors to zero. For each pair of grades in [projections.json](expected/projections.json), check which columns are active at the start, which rows are active at each grade and where the map sends each starting column.
 
 In [merge.fringe](../examples/interop/merge.fringe) the columns at $(1,1)$ are $(1,1)$ and $(0,1)$ over the field with two elements. At $(2,1)$ only the second row is active. The [structure map](../guide/maps.md#compute-with-the-active-submatrix) keeps the second coordinate, so both columns map to $(1)$ and their sum maps to zero.
 

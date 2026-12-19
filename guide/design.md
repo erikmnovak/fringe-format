@@ -8,6 +8,8 @@ If $A_p$ is the matrix restricted to these rows and columns, the coefficient tup
 
 Ezra Miller defines a fringe presentation in [Data structures for real multiparameter persistence modules](https://arxiv.org/abs/1709.08155), version 2, Definitions 2.21, 5.1 and 5.4. The component from a column region $U_i$ to a row region $D_j$ acts by a single scalar throughout $U_i\cap D_j$, even on [disconnected pieces](regions.md#one-coefficient-on-a-disconnected-overlap). In the file that scalar occupies row $j$, column $i$.
 
+For a characterization of the modules that admit finite fringe presentations, see Theorem 6.12 in Ezra Miller’s [Homological algebra of modules over posets](https://arxiv.org/pdf/2008.00063).
+
 ## Which way does the matrix go?
 
 Fringe writes the output as $Au$ for a column vector $u$ of input coefficients. Each input coefficient has a column labeled by an upset, and each output coordinate has a row labeled by a downset. This agrees with the text of [Definition 5.4](https://arxiv.org/pdf/1709.08155#page=44). The display on page 44 puts the upsets down the left and the downsets across the top. To copy that display into a file, transpose the array. Its entry $\varphi_{ij}$ from $U_i$ to $D_j$ goes in $A_{ji}$.
@@ -30,18 +32,12 @@ For example, in [three-births.fringe](../examples/algebra/three-births.fringe) w
 
 On the left, read across the row labeled `C`. On the right, the same pair $(3,4)$ is the third column. The [dense file](../examples/algebra/three-births-dense.fringe) lists the two rows of the matrix on the right. In the sparse file, `1 3 3` and `2 3 4` give the two entries of that third column.
 
-## Analytic regions and tameness
+## Analytic regions
 
 [RestrictedAnalytic](../spec/languages/restricted-analytic.md) gives three restricted functions a precise meaning on and off the closed interval $[-1,1]$. It also includes real quantification. Each operation is definable in the real field expanded by restricted analytic functions. The definable sets of that structure are the globally subanalytic sets. See [Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for the restriction convention and the identification.
-
-A [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels) assigns a label to every grade so that finitely many spaces and maps recover the module. For the [exponential band](subanalytic.md) we record membership in the column region and nonmembership in the row region. These two bits suffice. For any finite presentation with $r$ columns and $m$ rows the same construction uses $r+m$ bits, even when the support is unbounded.
-
-In [Homological algebra of modules over posets](https://arxiv.org/pdf/2008.00063), Ezra Miller’s Theorem 6.12 identifies tameness with the existence of a finite encoding and with the existence of a finite fringe presentation. Requiring the regions to belong to a specified geometric class is a further condition. Definition 2.15 gives the hypotheses on that class. For subanalytic modules the theorem assumes compact support and excludes item 9, which asks for a finite encoding that also respects prescribed data such as a particular subdivision, presentation or resolution. The direct construction above starts with a particular finite presentation and uses only the order conditions on its regions.
 
 ## What a new language adds
 
 The exponential band has a finite description in RestrictedAnalytic. Its lower boundary follows $y=e^{-x}$ for $0\le x\le1$, so [no finite family of polynomial regions can represent its support](subanalytic.md#why-polynomial-regions-cannot-describe-the-band). A [new language](../spec/languages/README.md#defining-another-language) can describe more regions while keeping the same rule for how a matrix defines the spaces and maps.
-
-A finite description places a limit on what a language can express. The interval modules supported on $[a,a+1]$ have distinct supports as $a$ ranges over the reals, so there are uncountably many of them. There are only countably many finite text files. Even this family of intervals contains modules with no finite description in a fixed file language.
 
 [All guides and examples](../README.md#guides)

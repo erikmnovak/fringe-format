@@ -24,7 +24,7 @@ The `fringe.` prefix is reserved for specifications registered here. Independent
 1. Choose a distinct [extension identifier](../fringe.md#6-versioning-and-extensions). State which core and which other extensions the language works with.
 2. Supply a grammar for `formula`, including tokenization, precedence, name binding and interactions with the core record rules.
 3. Define exact values and truth conditions at **every** real grade, including domain boundaries, undefined arguments, constants and quantified variables. Either exclude undefined terms by a decidable syntax rule or assign them an unambiguous total meaning.
-4. State which mathematical family is described, which assumptions justify that statement and any restrictions on representation. Preserve order closure and overlap as separate [validity conditions](../fringe.md#5-validity-and-exact-encoding).
+4. State which mathematical family is described, which assumptions justify that statement and any restrictions on representation. Preserve order closure and overlap as separate [validity conditions](../fringe.md#5-validity).
 5. Give [examples](../../examples/README.md) with the expected values at boundaries and the maps between grades. Include a malformed formula and a legal formula whose use violates a geometric condition. For any translations, state whether they preserve the [presentation](../fringe.md#7-interchange-and-conformance) or only the module.
 
 A new language may define its own formula grammar independently of PolynomialQQ. A change to the interpretation of existing formulas requires a new language identifier. A change to the meaning of the matrix field, the ambient order, the image construction or any existing core record requires a new core header.

@@ -1,4 +1,4 @@
-# Spaces, maps and finite encodings
+# Spaces and structure maps
 
 ## Does a vector persist from 0 to 1?
 
@@ -45,26 +45,5 @@ B_q T=P_{pq} B_p.
 ```
 
 Each column on the right belongs to $M_q$ and hence has unique coordinates in the basis $B_q$. Those coordinates form the corresponding column of $T$. If we need only the rank, the projected columns of $A_p$ span the image of the map, so its rank is the rank of $A[J_q,I_p]$ over $k$.
-
-## Encode a continuum with finitely many labels
-
-Which information about the grade did we actually use? The lists $I_p$ and $J_p$ determine both the submatrix at $p$ and the projections to other grades. We can record these lists as a **signature**, a string of bits. Write one bit per column (1 if active), then one per row (1 if inactive), setting all other bits to 0. The reversed convention for rows makes every bit nondecreasing as the grade increases.
-
-For the curved example the only possible labels are the following.
-
-| Bits | A grade with this label | Active columns | Active rows | Dimension over $\mathbb Q$ |
-| --- | --- | --- | --- | --- |
-| `0000` | $(0,-1)$ | none | 1, 2 | 0 |
-| `0001` | $(-1,1/2)$ | none | 1 | 0 |
-| `1100` | $(0,0)$ | 1, 2 | 1, 2 | 2 |
-| `1101` | $(0,1/4)$ | 1, 2 | 1 | 1 |
-
-The first two bits agree because the column regions coincide. The third is zero because the first row is active everywhere. The grades in the table realize all four remaining possibilities.
-
-Order the signatures coordinatewise with $0<1$. For instance, `1100` is below `1101`, while `0001` and `1100` are incomparable. Assign the indicated column span to each signature. For every pair $\sigma\le\tau$ keep the row coordinates active at $\tau$. This defines a map even if no comparable pair of grades realizes the pair of signatures. The bits alone guarantee inclusion of the column lists and reverse inclusion of the row lists. Projections compose because each step deletes coordinates.
-
-The finite ordered set, its spaces and maps, and the assignment of grades to signatures form a **finite encoding**. In our example $p$ has signature `1100` and $q$ has `1101`, so the encoding gives the projection $(a,b)\mapsto a$ computed above. Only pairs of grades with $p\le q$ have a structure map from $p$ to $q$, even if their signatures happen to be ordered.
-
-For $r$ columns and $m$ rows there are at most $2^{r+m}$ possible signatures. To compute one map, evaluate the region formulas at the two grades and apply the resulting coordinate projection to the source column span. This calculation uses no other signatures.
 
 [All guides and examples](../README.md#guides)

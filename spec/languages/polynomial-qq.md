@@ -31,6 +31,6 @@ A comparison means the sign test of the difference between its two sides. Use or
 
 Geometry always uses the reals. A prime field affects the matrix only. For instance, `2*x >= 1` still means $x\ge 1/2$ in a file with `field Fp 2`.
 
-At a rational grade, rational arithmetic suffices to decide membership. The [conditions for validity](../fringe.md#5-validity-and-exact-encoding) range over all real grades. For example, the regions in [irrational.fringe](../../examples/semialgebraic/irrational.fringe) intersect only at $\sqrt{2}$. The space there has dimension one even though its dimension at every rational grade is zero.
+At a rational grade, rational arithmetic suffices to decide membership. The [conditions for validity](../fringe.md#5-validity) range over all real grades. For example, the regions in [irrational.fringe](../../examples/semialgebraic/irrational.fringe) intersect only at $\sqrt{2}$. The space there has dimension one even though its dimension at every rational grade is zero.
 
 [Examples](../../examples/README.md#build-regions) include a diagonal strip, a disconnected overlap and an isolated irrational grade.
