@@ -87,6 +87,45 @@ Follow the second column again. It starts at vertex 4, reaches 3 and survives at
 
 What happens if we increase `vertices 5` to `vertices 20000` and leave everything else alone? Each of the 19,995 additional vertices is isolated. None belongs to any of these four regions, so each carries the zero space. An isolated vertex can also carry a nonzero space. In [indexed-20000.fringe](../examples/finite/indexed-20000.fringe), both `up(20000, 27)` and `down(1, 27)` contain 27 because each lists it as a generator. The sole matrix entry is 1, so the space at 27 has dimension one.
 
+## Numbering a grid
+
+What changes if each vertex has two coordinates? In [grid.fringe](../examples/finite/grid.fringe) the first coordinate runs from 1 to 2 and the second from 1 to 3. We order the six tuples coordinatewise.
+
+```text
+fringe finite
+field Q
+vertices 6
+relations grid 2 3
+
+region U[i in vertices] = up(i)
+region D[i in vertices] = down(i)
+
+columns U[1..2] U[4]
+rows D[2..3] D[6]
+
+matrix diagonal
+  2 3 -1/2
+```
+
+The [last coordinate changes fastest](../spec/domains/finite.md#chains-and-grids). Move to the right to increase the second coordinate and down the table to increase the first.
+
+| First coordinate | Second coordinate 1 | Second coordinate 2 | Second coordinate 3 |
+| --- | --- | --- | --- |
+| 1 | Vertex 1 | Vertex 2 | Vertex 3 |
+| 2 | Vertex 4 | Vertex 5 | Vertex 6 |
+
+Each [family](../spec/fringe.md#families-of-regions) defines six regions. We use three from each. The first two columns begin at vertices 1 and 2, and the third begins at vertex 4. The rows end at vertices 2, 3 and 6. The three diagonal entries therefore contribute on the following sets.
+
+| Matrix position | Column | Row | Vertices in both regions | Entry |
+| --- | --- | --- | --- | --- |
+| $(1,1)$ | `U[1]` | `D[2]` | 1, 2 | $2$ |
+| $(2,2)$ | `U[2]` | `D[3]` | 2, 3 | $3$ |
+| $(3,3)$ | `U[4]` | `D[6]` | 4, 5, 6 | $-1/2$ |
+
+At vertex 2 the first two columns are active and all three rows remain. The columns are $(2,0,0)$ and $(0,3,0)$. Moving to 3 drops row 1 but keeps rows 2 and 3, so the second vector maps to $(3,0)$. Moving to 5 keeps only row 3, so both vectors map to zero. The space at 5 still has dimension one because column 3 supplies $-1/2$ there. There is no map from 2 to 4 since the second coordinate would decrease.
+
+Compare the file above with [the same order written using two chains](../examples/finite/grid-generators.fringe) and [the seven generating pairs and twelve regions](../examples/finite/grid-expanded.fringe). All three files assign the same regions to the same matrix positions, including `U_4` at column 3. The [answer key](../conformance/README.md#checking-compact-presentations) also checks the six regions that no column or row uses.
+
 ## Two paths with the same endpoints
 
 In [diamond.fringe](../examples/finite/diamond.fringe), the vertex `s` lies below both `left` and `right`, which in turn lie below `t`. Neither middle vertex lies below the other. How do we specify a column that first appears at both of them?

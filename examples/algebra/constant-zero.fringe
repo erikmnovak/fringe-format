@@ -1,0 +1,11 @@
+fringe
+field Fp 3
+parameters t
+
+region late = t >= 1
+region early = t < 0
+
+columns late*2
+rows early
+
+matrix constant 6

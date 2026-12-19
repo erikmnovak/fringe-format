@@ -9,29 +9,42 @@
    Postfix ?, * and + mean optional, zero or more, and one or more.
    Section 4 gives the validity conditions and section 6 covers extensions. */
 
-/* Read the whole first record. The selected grading domain supplies
-   grades_and_regions (parts 1 and 2) and uses field and definition below.
-   See README.md for the domain and language grammars to combine.
-   Parts 3 and 4 are the same for every grading domain. */
-document     ::= grades_and_regions columns rows (dense | sparse)
-field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
-definition   ::= 'region' H name H? '=' H?
-columns      ::= 'columns' (H name_list)? EOL
-rows         ::= 'rows' (H name_list)? EOL
+/* The grading domain supplies grades_and_regions (parts 1 and 2).
+   Each domain uses field and definition. A domain that supplies a
+   finite index set may also use family_definition, specifying which
+   source name and which expressions may occur. See domains/finite.ebnf. */
+document          ::= grades_and_regions columns rows matrix
+field             ::= 'field' H ('Q' | 'Fp' H positive) EOL
+definition        ::= 'region' H name H? '=' H?
+family_definition ::= 'region' H name '[' name H 'in' H name ']' H? '=' H?
 
 /* A parenthesized list may span lines. Join continued lines with a
-   space before parsing. Parameters require at least one name. Columns,
-   rows and named vertices also allow an empty list or a bare keyword. */
+   space before parsing. Parameters and named vertices use plain names. */
 name_list     ::= nonempty_list | '(' H? ')'
 nonempty_list ::= names | '(' H? names H? ')'
 names         ::= name (H name)*
 
-/* Section 2 fixes the repetition counts. Dense form has one record per
-   row and one scalar per column. In sparse form the unsigned integer
-   after 'sparse' gives the exact number of nonzero entries that follow. */
-dense        ::= 'matrix' H 'dense' EOL (scalar (H scalar)* EOL)*
+/* A selector requires a declared family. Expand the selector before
+   repeating the resulting sequence. Counts and indices start at 1. */
+columns      ::= 'columns' (H assignments)? EOL
+rows         ::= 'rows' (H assignments)? EOL
+assignments  ::= items | '(' H? items H? ')' | '(' H? ')'
+items        ::= item (H item)*
+item         ::= name selector? ('*' positive)?
+selector     ::= '[' ('*' | positive | span) ']'
+span         ::= positive '..' positive
+
+/* Section 2 fixes the counts from the expanded lists. Dense form
+   has one record per row. Diagonal form has min(rows, columns)
+   scalars in total, grouped into any number of nonempty records. */
+matrix       ::= dense | sparse | identity | diagonal | constant
+dense        ::= 'matrix' H 'dense' EOL values*
 sparse       ::= 'matrix' H 'sparse' H natural EOL
                  (positive H positive H scalar EOL)*
+identity     ::= 'matrix' H 'identity' EOL
+diagonal     ::= 'matrix' H 'diagonal' EOL values*
+constant     ::= 'matrix' H 'constant' H scalar EOL
+values       ::= scalar (H scalar)* EOL
 scalar       ::= ('+' | '-')? natural ('/' positive)?
 
 name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */

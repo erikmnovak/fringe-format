@@ -36,10 +36,10 @@ Words and symbols in monospace appear literally. Italics mark what you supply. A
 | 1. Preamble | *header* | The complete first record selects a [grading domain](README.md#grading-domains). |
 | | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
 | | *domain records* | Specify the poset and select the region language as the domain prescribes. |
-| 2. Region definitions | `region` *name* `=` *expression* | Give one record per definition. Use the selected language throughout. This part can be empty. |
-| 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. Position $i$ in the [list of names](#lists-of-names) specifies the upset $U_i$. |
-| | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
-| 4. Matrix entries | `matrix dense` or `matrix sparse` *K* | List all entries by row, or supply the count *K* followed by exactly *K* nonzero entries. See [Matrices](#matrices). |
+| 2. Region definitions | `region` *name* `=` *expression* | Name a region or define a [family of regions](#families-of-regions) over an index set supplied by the domain. This part can be empty. |
+| 3. Column and row assignments | `columns` *items* | Expand the [assignments](#column-and-row-assignments) in order. Position $i$ gives the upset $U_i$. |
+| | `rows` *items* | Position $j$ in the expanded list gives the downset $D_j$. |
+| 4. Matrix entries | `matrix` *form* | Specify the entries in [dense, sparse, identity, diagonal or constant form](#matrices). |
 
 The [real preamble](domains/real.md#1-records) starts with `fringe` and the [integer lattice preamble](domains/lattice.md#1-records) with `fringe lattice`. Both use `parameters` after the field. The [finite preamble](domains/finite.md#1-records) starts with `fringe finite` and uses `vertices` and `relations`. Write the entire header on one line. A separate line containing `lattice` or `finite` cannot select a domain.
 
@@ -49,13 +49,13 @@ The [zero example](../examples/basic/zero.fringe) has no region definitions. The
 
 In `region early = 4*y < 1`, the keyword `region` starts a definition. The author chooses `early` as a name for the set and uses the parameter `y` declared by `parameters x y`. In `rows everywhere early`, the second name refers back to that definition. Renaming `early` in the definition and all its references changes the [presentation](#7-interchange-and-conformance) while leaving the module unchanged.
 
-Some words are **keywords** only in particular positions. After `matrix` the only choices are `dense` and `sparse`. Where the grammar calls for a name, either word is legal. For example, after `region dense = true`, the line `rows dense` uses the region named `dense` while `matrix dense` still specifies how to read the entries.
+Some words are **keywords** only in particular positions. After `matrix` choose `dense`, `sparse`, `identity`, `diagonal` or `constant`. Where the grammar calls for a name, all five words are legal. For example, after `region dense = true`, the line `rows dense` uses the region named `dense` while `matrix dense` still specifies how to read the entries.
 
 The five **reserved words** (`true`, `false`, `and`, `or`, `not`) cannot name a parameter, a vertex, a region or a bound variable. Names and keywords are case sensitive. A name starts with an ASCII letter or underscore and continues with zero or more ASCII letters, digits or underscores.
 
-Region names have a separate scope from the labels used by the grading domain. The `columns` and `rows` records always take region names. A region definition cannot refer to another region, so the order of definitions does not matter.
+Region names have a separate scope from the labels used by the grading domain. After expanding the assignments, each column and row must refer to a defined region name. A region definition cannot refer to another region, so the order of definitions does not matter.
 
-The file may contain zero or more region definitions. Define each region name exactly once. A name may occur any number of times in either list or go unused. Each occurrence specifies a separate column or row, even when the entries agree.
+The file may contain zero or more region definitions. Define each region name exactly once. A name may occur any number of times in either list or go unused. Each occurrence after expansion specifies a separate column or row, even when the entries agree.
 
 ### Numbers, lines and comments
 
@@ -63,13 +63,13 @@ Unsigned integers use ASCII decimal digits. Leading zeros are allowed.
 
 Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Use LF or CRLF. A final newline is optional. A lone carriage return is invalid.
 
-On each physical line, discard the first `#` and everything after it. Then trim spaces and tabs from both ends and skip empty lines. Parentheses in comments have no effect. Separate fields within a header, a list or a matrix row by one or more spaces or tabs.
+On each physical line, discard the first `#` and everything after it. Then trim spaces and tabs from both ends and skip empty lines. Parentheses in comments have no effect. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. Keep each assignment such as `U[2..5]*3` together.
 
 Each remaining line forms one **record** unless a region definition or a [list of names](#lists-of-names) has an open parenthesis. In those two cases, join successive lines with a space while parentheses remain open. A line break separates tokens, so it cannot split a name or number. Every opening parenthesis must close before the end of the file. Region expressions can contain nested parentheses as their language permits.
 
 ### Lists of names
 
-After `columns`, `rows`, `parameters` or `vertices`, write the names on one line or enclose the whole list in one pair of parentheses. In [three-births-multiline.fringe](../examples/algebra/three-births-multiline.fringe) the following two records have the same meaning as `columns A B C` and `rows L R`.
+Write each list on one line or enclose the whole list in one pair of parentheses. In `columns` and `rows` the items are [assignments](#column-and-row-assignments). In `parameters` and a list of named `vertices` they are plain names. In [three-births-multiline.fringe](../examples/algebra/three-births-multiline.fringe) the following two records have the same meaning as `columns A B C` and `rows L R`.
 
 ```text
 columns (
@@ -82,30 +82,74 @@ rows (
 )
 ```
 
-Write the opening `(` on the same line as the keyword, with at least one space or tab between them. Inside the parentheses, separate names with spaces, tabs or line breaks. Whitespace next to either parenthesis is optional, so `columns (A B C)` and `columns ( A B C )` are both valid. Commas and nested lists are invalid.
+Write the opening `(` on the same line as the keyword, with at least one space or tab between them. Inside the parentheses, separate items with spaces, tabs or line breaks. Whitespace next to either parenthesis is optional, so `columns (A B C)` and `columns ( A B C )` are both valid. Commas and nested lists are invalid.
 
 The closing `)` ends the record. Only spaces, tabs and a comment may follow it on that line. Without parentheses the record ends on the same line as the keyword.
 
 | Record | How to read the names | Empty forms |
 | --- | --- | --- |
-| `columns`, `rows` | Each occurrence of a region name gives a separate position in file order. Numbering continues across line breaks. | `columns` or `columns ()`, and `rows` or `rows ()` |
+| `columns`, `rows` | Each name in the [expanded list](#column-and-row-assignments) gives a separate position. Numbering continues across line breaks. | `columns` or `columns ()`, and `rows` or `rows ()` |
 | `parameters` | List distinct names in coordinate order. A name cannot recur on a later line. | At least one name is required. |
-| `vertices` | List each vertex name once. The relation pairs determine the order on the vertices. | `vertices` or `vertices ()` |
+| `vertices` | List each vertex name once. The `relations` record specifies how to obtain the order. | `vertices` or `vertices ()` |
 
 A [vertex count](domains/finite.md#vertex-names-and-indices) is a single integer. Write `vertices 20000`. The form [`vertices (20000)`](../conformance/finite-invalid/list-number.fringe) is invalid because `20000` cannot be a vertex name.
 
-Separate arguments in region expressions with commas, as in `up(a, b)` and `flat(0, *)`. Keep each relation pair, dense matrix row and sparse matrix entry on its own line.
+Separate arguments in region expressions with commas, as in `up(a, b)` and `flat(0, *)`. Keep each [order generator](domains/finite.md#combining-chains-and-pairs), dense matrix row and sparse matrix entry on its own line.
 
 ### Region expressions
 
-The core supplies `region`, the name and `=`. The language supplies the expression to the right of `=` and determines membership at every grade of the declared poset. In the [three interval examples](../README.md#grading-domains-and-region-languages), the expression for `alive` is `t < 2` on the [real line](domains/real.md#3-region-language), `injective(1)` on the [integer line](languages/flange.md#3-mathematical-meaning) and `down(inside)` on the [finite chain](languages/finite.md#3-mathematical-meaning). In each file `rows alive` makes row 1 active precisely on the region named `alive`.
+For an ordinary definition the core supplies `region`, the name and `=`. The language supplies the expression to the right of `=` and determines membership at every grade of the declared poset. In the [three interval examples](../README.md#grading-domains-and-region-languages), the expression for `alive` is `t < 2` on the [real line](domains/real.md#3-region-language), `injective(1)` on the [integer line](languages/flange.md#3-mathematical-meaning) and `down(inside)` on the [finite chain](languages/finite.md#3-mathematical-meaning). In each file `rows alive` makes row 1 active precisely on the region named `alive`.
+
+### Families of regions
+
+How can we give each of 20,000 columns its own region? The [numbered vertices](domains/finite.md#vertex-names-and-indices) of a finite poset give us an index set. With `vertices 3`, the definition
+
+```text
+region U[i in vertices] = up(i)
+```
+
+stands for three ordinary definitions.
+
+```text
+region U_1 = up(1)
+region U_2 = up(2)
+region U_3 = up(3)
+```
+
+In `region U[i in vertices]`, we chose `U` as the family name and `i` as the local index. Write `[` immediately after the name. Put spaces or tabs on both sides of `in` and no other whitespace inside the brackets. The grading domain specifies the allowed index sets and the region language determines where the local index can occur. Of the three grading domains, only `fringe finite` supplies an index set. Declare `vertices` *N* to use `vertices` in the brackets. The [finite language](languages/finite.md#families-on-numbered-vertices) allows the index as an argument of `up` or `down`.
+
+For each index $k$ from 1 through $N$, substitute $k$ for the local index in the expression. Append an underscore and the decimal digits of $k$ without leading zeros to the family name to obtain the region name. Thus `U[02]` selects `U_2`. Substitute only where the index occurs as an argument. Its scope ends with this definition.
+
+Family names, explicit region names and generated region names must all be distinct, regardless of declaration order. For example, defining [`U_2` separately](../conformance/finite-invalid/family-collision.fringe) in the example above would give the same name two definitions. Check these rules even for unused names. With `vertices 0` a family declares no members. Its name still identifies the family within the file.
+
+### Column and row assignments
+
+Read each item from left to right. A region name gives one position. Appending `*` and a positive integer repeats the item that many times. For example, `columns A*2 B*2` gives `columns A A B B`. Every grading domain permits multiplicities in `columns` and `rows`. A [zero multiplicity](../conformance/invalid/zero-multiplicity.fringe) is invalid.
+
+With the three members defined above, we can assign one member, a range of members or the entire family.
+
+| Item | Names after expansion |
+| --- | --- |
+| `U[2]` | `U_2` |
+| `U[1..2]` | `U_1 U_2` |
+| `U[*]` | `U_1 U_2 U_3` |
+| `U[2..3]*2` | `U_2 U_3 U_2 U_3` |
+
+A selector in brackets requires a declared family. If `U` names a family, `columns U` is invalid. You can refer to a generated name such as `U_2` directly. Defining ordinary regions called `U_1` and `U_2` does not by itself declare a family.
+
+Both endpoints of `a..b` are included. Require $1\le a\le b\le N$ and visit the indices in increasing order. A single index must also lie between 1 and $N$. The star in `[*]` selects all members, giving no positions for an empty family. A multiplicity after the brackets repeats the entire selection in order. Keep each item together without spaces, even inside a [multiline list](#lists-of-names).
+
+In [family-order.fringe](../examples/finite/family-order.fringe) the list `U[02..3]*2 U_1` assigns `U_1` to column 5. The sparse entry `1 5 5` therefore uses `U_1`. Matrix indices always count positions **after expansion**.
 
 ### Matrices
 
-Part 3 fixes the matrix dimensions. With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. The keyword after `matrix` in part 4 specifies how the entries are written.
+Part 3 fixes the matrix dimensions. With $m$ row assignments and $r$ column assignments after expansion, the matrix has shape $m\times r$. The keyword after `matrix` in part 4 specifies how the entries are written.
 
 - After `matrix dense`, write exactly $m$ rows of $r$ scalars each, including zeros. List the rows and the entries within each row in the order given in part 3.
 - After `matrix sparse`, write the number $K$ of nonzero entries on the same line. Use an unsigned decimal integer with $0\le K\le mr$. Follow it with exactly $K$ records, in any order. Each record gives the row number, column number and value of one nonzero entry.
+- `matrix identity` requires $m=r$. Put 1 at every position $(i,i)$ and 0 elsewhere. No data records follow.
+- After `matrix diagonal`, supply exactly $\min(m,r)$ scalars, including zeros, starting on the next line. Separate them by spaces, tabs or line breaks. The $i$th scalar goes in position $(i,i)$. All other entries are zero.
+- `matrix constant` *a* takes one scalar on the same line. Set every entry to $a$. No data records follow.
 
 The file finishes after the required matrix records. Comments and blank lines do not count as records. Missing records, extra records and dense rows of the wrong length make the file invalid. Only whitespace and comments may follow the last record.
 
@@ -113,9 +157,21 @@ In a sparse triple $(j,i,a)$, the row index $j$ must satisfy $1\le j\le m$ and t
 
 In sparse form each listed position must be in range, occur only once and have a nonzero value in the field. Unlisted positions are zero.
 
-An [empty list](#lists-of-names) contributes no columns or rows. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
+An [empty list](#lists-of-names) contributes no columns or rows. With zero rows, dense form has no data lines. With rows but no columns, dense form is invalid because blank lines cannot represent rows. Either zero dimension leaves no diagonal entries to supply. A $0\times0$ identity is valid. The constant form always needs its scalar, even when there are no entries. For any shape, `matrix sparse 0` specifies the zero matrix with no data lines.
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers interpreted modulo $p$. For example, `-1` is 1 over $\mathbb F_2$. Over $\mathbb F_3$, `6` represents zero, so it is valid in a [dense row](../examples/algebra/zero-matrix.fringe) and invalid in a [sparse triple](../conformance/invalid/sparse-zero.fringe).
+
+In [diagonal.fringe](../examples/algebra/diagonal.fringe), `columns A*2 B*2` and `rows D*2 E` give four columns and three rows. The three scalars after `matrix diagonal` are `2 5` on one line and `-1` on the next. Over $\mathbb F_5$ the matrix is
+
+```math
+\begin{pmatrix}
+2&0&0&0\\
+0&0&0&0\\
+0&0&4&0
+\end{pmatrix}.
+```
+
+The zero in position $(2,2)$ counts toward the three required scalars. Every [nonzero entry needs an overlap](#4-validity-conditions), including entries supplied by a matrix form. For `matrix constant 1`, each column region must meet every row region. For `matrix identity` the overlap test applies only to corresponding pairs.
 
 #### Matrix orientation
 
@@ -286,7 +342,7 @@ The preamble rules apply even when the language is unknown. With [`fringe lattic
 
 A [new grading domain](README.md#defining-another-grading-domain) needs a distinct header and must specify how to interpret its grades, order and preamble. A [new region language](README.md#defining-another-language) specifies subsets of a domain. An incompatible change to an extension language requires a new identifier. An incompatible change to a domain or its default language requires a distinct header.
 
-Adding a core record type, changing the structure of the file or changing the meaning of a core record requires a new core header. The two forms of [`vertices`](domains/finite.md#vertex-names-and-indices) share one header. Both declare the vertices in a single record, and the forms are unambiguous because a name cannot begin with a digit.
+Adding a core record type, changing the structure of the file or changing the meaning of a core record requires a new core header. An alternative spelling can use the same header when it expands into existing records without changing the interpretation of any previously valid file. The two forms of [`vertices`](domains/finite.md#vertex-names-and-indices) share one header. Both declare the vertices in a single record, and the forms are unambiguous because a name cannot begin with a digit.
 
 Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers. Interpreting a core document requires no external resources or code supplied by the file author.
 
@@ -296,10 +352,12 @@ Two files specify the same **presentation** if and only if they agree on the fol
 
 1. The field, header, grading domain data and selected region language. The domain data include the parameter names in order for [real](domains/real.md#4-interchange) and [integer](domains/lattice.md#4-interchange) grades or the [vertex labels and order relation](domains/finite.md#3-interchange) for finite grades.
 2. Every region name and the set it denotes, including unused definitions.
-3. The column and row lists, including their order and repetitions.
+3. The expanded column and row lists, including their order and repetitions.
 4. Every matrix entry as an element of the field.
 
-Changing the [layout of a name list](../conformance/README.md#checking-multiline-lists) preserves the presentation. Comments, spacing, equivalent region expressions, fraction reduction and the choice of dense or sparse storage can also vary. For example, [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe) gives $4$ in row 2, column 2, where [three-births.fringe](../examples/algebra/three-births.fringe) gives $-1$. These are the same element of $\mathbb F_5$, so the presentations agree.
+Compare the data after expanding the order generators, families, assignments and matrix. For example, [the grid](../examples/finite/grid.fringe) and [its expansion](../examples/finite/grid-expanded.fringe) have the same twelve named regions, including the six unused ones. Once the generated names are fixed, a writer can replace a family with its ordinary definitions. Keep every generated name and replace all selections with their expansions. A reader may compute directly from the compact forms. For instance, it can test whether an entry of an identity matrix is 1 by comparing the two indices.
+
+Changing the [layout of a name list](../conformance/README.md#checking-multiline-lists) preserves the presentation. Comments, spacing, equivalent region expressions, fraction reduction and the choice of matrix form can also vary. For example, [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe) gives $4$ in row 2, column 2, where [three-births.fringe](../examples/algebra/three-births.fringe) gives $-1$. These are the same element of $\mathbb F_5$, so the presentations agree.
 
 In [split-overlap.fringe](../examples/pl/split-overlap.fringe), replacing $7$ with $1$ changes the presentation. Both scalars span $\mathbb Q$ wherever the entry is active, so the module stays the same.
 

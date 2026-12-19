@@ -1,0 +1,9 @@
+fringe
+field Q
+parameters t*2
+
+region A = true
+
+columns A
+rows A
+matrix identity

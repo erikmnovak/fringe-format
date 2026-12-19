@@ -1,0 +1,22 @@
+fringe finite
+field Q
+vertices 6
+relations 4
+  chain 1..3
+  chain 4..6
+  pairs 1..2 4..5
+  3 6
+
+region U[i in vertices] = up(i)
+region D[i in vertices] = down(i)
+
+columns (
+  U[1..2]
+  U[4]
+)
+rows D[2..3] D[6]
+
+matrix sparse 3
+  1 1 2
+  2 2 3
+  3 3 -1/2

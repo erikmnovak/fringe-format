@@ -1,0 +1,9 @@
+fringe
+field Fp 5
+parameters t
+
+region A = true
+
+columns A
+rows A
+matrix constant 2/3

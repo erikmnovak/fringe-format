@@ -1,0 +1,11 @@
+fringe lattice
+field Q
+parameters x y
+
+region F = flat(0, *)
+region E = injective(2, *)
+
+columns F*3
+rows E*2
+
+matrix constant -2/3

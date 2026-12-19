@@ -1,0 +1,11 @@
+fringe finite
+field Q
+vertices 20000
+relations chain
+
+region everywhere = true
+
+columns everywhere*20000
+rows everywhere*20000
+
+matrix identity

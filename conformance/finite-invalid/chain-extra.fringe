@@ -1,0 +1,9 @@
+fringe finite
+field Q
+vertices 2
+relations chain
+  1 2
+
+columns
+rows
+matrix sparse 0

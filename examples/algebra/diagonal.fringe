@@ -1,0 +1,15 @@
+fringe
+field Fp 5
+parameters t
+
+region A = t >= 0
+region B = t >= 1
+region D = t < 2
+region E = t < 3
+
+columns A*2 B*2
+rows D*2 E
+
+matrix diagonal
+  2 5
+  -1

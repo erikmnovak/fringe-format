@@ -1,0 +1,9 @@
+fringe finite
+field Q
+vertices 2
+relations chain
+
+region U[i in vertices] = up(i)
+columns V[*]
+rows
+matrix sparse 0

@@ -1,0 +1,10 @@
+fringe finite
+field Q
+vertices 6
+relations grid 2 3
+
+region U = up(3)
+region D = down(4)
+columns U
+rows D
+matrix identity

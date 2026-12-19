@@ -1,18 +1,24 @@
-/* Finite grading domain. See finite.md. Import field, definition, name,
-   name_list, natural, positive, H and EOL from ../fringe.ebnf. Import
-   named_set and indexed_set from ../languages/finite.ebnf. Use a single
-   form throughout. */
+/* Finite grading domain. See finite.md. Import field, definition,
+   family_definition, name, name_list, span, natural, positive, H and
+   EOL from ../fringe.ebnf. Import named_set, indexed_set and family_set
+   from ../languages/finite.ebnf. Use a single vertex form throughout. */
 
 grades_and_regions ::= 'fringe' H 'finite' EOL field (named | indexed)
-named              ::= 'vertices' (H name_list)? EOL relations named_pair* named_region*
-indexed            ::= 'vertices' H natural EOL relations indexed_pair* indexed_region*
+named              ::= 'vertices' (H name_list)? EOL counted named_pair* named_region*
+indexed            ::= 'vertices' H natural EOL indexed_order indexed_region*
 
-/* Read exactly the declared number of pairs. All endpoints and generators
-   must be declared names in the named form. In the indexed form, the
-   natural number N after 'vertices' gives the allowed range 1..N. */
-relations          ::= 'relations' H natural EOL
+/* Count records before expansion. Check all endpoints against the
+   declaration. A chain or grid on all vertices takes no further records. */
+counted            ::= 'relations' H natural EOL
 named_pair         ::= name H name EOL
-indexed_pair       ::= positive H positive EOL
+indexed_order      ::= counted generator* | chain | grid
+generator          ::= positive H positive EOL
+                     | 'chain' H span EOL
+                     | 'pairs' H span H span EOL
+chain              ::= 'relations' H 'chain' EOL
+grid               ::= 'relations' H 'grid' H positive (H positive)* EOL
 
+/* In family_definition the source name must be 'vertices'. Only the
+   bound name may stand for a vertex index in the family expression. */
 named_region       ::= definition named_set EOL
-indexed_region     ::= definition indexed_set EOL
+indexed_region     ::= definition indexed_set EOL | family_definition family_set EOL

@@ -1,0 +1,10 @@
+fringe
+field Q
+parameters t
+
+region A = true
+
+columns A*2 A
+rows A
+matrix dense
+  1 2

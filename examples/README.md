@@ -17,6 +17,37 @@ In each pair below, the two files describe the same presentation. The second fil
 
 In [empty-lists.fringe](finite/empty-lists.fringe) all three lists are empty. The poset has no vertices and the matrix has no rows or columns.
 
+## Write repeated assignments and structured matrices
+
+Compare the [two chains](../README.md#one-column-and-one-row-per-vertex) first. They use the same field, order and identity matrix of size 20,000. Which diagonal entries remain at vertex 3?
+
+| File | What to check |
+| --- | --- |
+| [chain-20000.fringe](finite/chain-20000.fringe) | The two [families](../spec/fringe.md#families-of-regions) give one column and one row per vertex. Only entry $(3,3)$ survives at 3. |
+| [constant-20000.fringe](finite/constant-20000.fringe) | Both lists repeat `everywhere` 20,000 times. All diagonal entries survive at every vertex. |
+| [family-order.fringe](finite/family-order.fringe) | The selection `U[02..3]*2` repeats the two members together. At vertex 2 columns 1, 3 and 5 are active. |
+| [empty-chain.fringe](finite/empty-chain.fringe) | Both families are empty. As in [empty-lists.fringe](finite/empty-lists.fringe), the matrix has size $0\times0$. |
+
+The [matrix forms](../spec/fringe.md#matrices) work on every grading domain. Compare the entries in the declared field, including any zeros.
+
+| File | What to check |
+| --- | --- |
+| [replacement-identity.fringe](basic/replacement-identity.fringe) | The same presentation as [replacement.fringe](basic/replacement.fringe). The matrix is the identity, but the map from 0 to 1 is zero. |
+| [diagonal.fringe](algebra/diagonal.fringe) | The diagonal of this $3\times4$ matrix is $2,0,4$ over $\mathbb F_5$. Column 4 is zero. |
+| [constant-matrix.fringe](lattice/constant-matrix.fringe) | All six entries equal $-2/3$. Where both regions contain the grade, the three equal columns span a line. |
+| [constant-zero.fringe](algebra/constant-zero.fringe) | The constant 6 represents zero over $\mathbb F_3$, so the row and column regions may be disjoint. |
+
+## Write a product of chains
+
+In the [grid calculation](../guide/finite.md#numbering-a-grid), moving from 2 to 3 preserves a vector that moving from 2 to 5 kills. The first three files give the same presentation. Compare their [regions and maps](../conformance/README.md#checking-compact-presentations).
+
+| File | How it specifies the order and matrix |
+| --- | --- |
+| [grid.fringe](finite/grid.fringe) | `relations grid 2 3` numbers six tuples. Three scalars give the diagonal. |
+| [grid-generators.fringe](finite/grid-generators.fringe) | Two chains, a pair of matching ranges and one explicit pair generate the order. Sparse triples give the entries. |
+| [grid-expanded.fringe](finite/grid-expanded.fringe) | Seven pairs, twelve ordinary definitions and a dense matrix give the full expansion. |
+| [cube.fringe](finite/cube.fringe) | Three chains of length two give eight vertices. The single column uses `V[3]`, whose two generators are 3 and 2. |
+
 ## Read a space and a map
 
 A **grade** $p$ is an element of the poset specified by the [grading domain](../spec/README.md#grading-domains). In these examples it is a point with real or integer coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
@@ -45,7 +76,7 @@ The header `fringe lattice` selects the [integer lattice](../spec/domains/lattic
 
 ## Finite posets
 
-Each of these files uses the header `fringe finite` and the [finite region language](../spec/languages/finite.md). The [vertex declaration](../spec/domains/finite.md#vertex-names-and-indices) gives a list of names or a count. Read each pair from the lower vertex to the upper one, even when the indices decrease. Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
+Each of these files uses the header `fringe finite` and the [finite region language](../spec/languages/finite.md). The [vertex declaration](../spec/domains/finite.md#vertex-names-and-indices) gives a list of names or a count. Read each pair from the lower vertex to the upper one, even when the indices decrease. See also [the two chains](#write-repeated-assignments-and-structured-matrices) and [the grids](#write-a-product-of-chains). Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
 
 | File | What to check |
 | --- | --- |
@@ -92,7 +123,7 @@ The [worked example](../guide/subanalytic.md) derives the dimensions and map ran
 | [sparse.fringe](algebra/sparse.fringe) | The same matrix in sparse form. The line `2 2 -2/2` puts $-1$ in row 2, column 2. |
 | [two-columns-f2.fringe](algebra/two-columns-f2.fringe) | Over $\mathbb F_2$ the columns agree even at $(0,0)$ because $-1=1$. |
 | [three-births.fringe](algebra/three-births.fringe) and [three-births-dense.fringe](algebra/three-births-dense.fringe) | Both give the same [two rows and three columns](../spec/fringe.md#matrix-orientation) over $\mathbb F_5$. The map from $(1,1)$ to $(3,2)$ sends the first two columns to $0$ and $4$. At $(-1,5)$ and $(5,-1)$ only the third column is active. |
-| [no-columns.fringe](algebra/no-columns.fringe) | One row and no columns give a $1\times0$ matrix. Write `matrix sparse 0` because the reader ignores blank lines. |
+| [no-columns.fringe](algebra/no-columns.fringe) | One row and no columns give a $1\times0$ matrix. The file uses `matrix sparse 0` because a blank line cannot supply a dense row. |
 | [no-rows.fringe](algebra/no-rows.fringe) | One column and no rows give a $0\times1$ matrix. The file finishes at `matrix dense`. |
 | [zero-matrix.fringe](algebra/zero-matrix.fringe) | Both entries of this $2\times1$ matrix are zero over $\mathbb F_3$ because $6$ reduces to $0$. The unused region named `origin` needs no order condition. |
 

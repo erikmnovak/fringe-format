@@ -1,0 +1,13 @@
+fringe finite
+field Q
+vertices 6
+relations grid 2 3
+
+region U[i in vertices] = up(i)
+region D[i in vertices] = down(i)
+
+columns U[1..2] U[4]
+rows D[2..3] D[6]
+
+matrix diagonal
+  2 3 -1/2

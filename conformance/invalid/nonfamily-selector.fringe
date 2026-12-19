@@ -1,0 +1,9 @@
+fringe
+field Q
+parameters t
+
+region A = true
+
+columns A[*]
+rows A
+matrix constant 1

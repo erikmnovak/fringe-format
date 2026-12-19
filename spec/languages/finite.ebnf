@@ -1,9 +1,11 @@
 /* Finite region language. See finite.md. Import name and positive
    from ../fringe.ebnf. The vertex declaration in ../domains/finite.ebnf
-   selects named_set or indexed_set for every region definition.
-   Horizontal space is optional between tokens. Open parentheses allow
-   a definition to continue on the next line. */
+   selects the form. In family_set, every name used as a generator
+   must be the local index of this definition. Horizontal space is
+   optional between tokens. Open parentheses allow continuation. */
 
 named_set   ::= 'true' | 'false' | direction '(' (name (',' name)*)? ')'
 indexed_set ::= 'true' | 'false' | direction '(' (positive (',' positive)*)? ')'
+family_set  ::= 'true' | 'false' | direction '(' (argument (',' argument)*)? ')'
+argument    ::= positive | name
 direction   ::= 'up' | 'down'

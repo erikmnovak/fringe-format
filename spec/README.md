@@ -33,9 +33,9 @@ RestrictedAnalytic accepts every PolynomialQQ formula and adds three restricted 
 
 ## Where the grammars meet
 
-Start with `document` in [fringe.ebnf](fringe.ebnf). The domain grammar selected by the header supplies `grades_and_regions`, which covers the preamble and all region definitions. Use exactly one domain grammar. The core supplies `field` and the prefix `region` *name* `=` through the rule `definition`. The region language supplies the expression that follows. The core then reads `columns`, `rows` and the matrix.
+Start with `document` in [fringe.ebnf](fringe.ebnf). The domain grammar selected by the header supplies `grades_and_regions`, which covers the preamble and all region definitions. Use exactly one domain grammar. The core supplies `field` and the prefix `region` *name* `=` through the rule `definition`. A domain with a finite index set can also use `family_definition`. The region language supplies the expression that follows. The core then reads `columns`, `rows` and the [matrix](fringe.md#matrices).
 
-All three domains use the core rules for [lists of names](fringe.md#lists-of-names). The rule `name_list` allows empty lists for `columns`, `rows` and named `vertices`. The rule `nonempty_list` requires at least one name for `parameters`. Both allow parentheses so the list can span several lines.
+All three domains use the core rules for [lists of names](fringe.md#lists-of-names). The finite domain uses `name_list` for named vertices. The real and lattice domains use `nonempty_list` for parameters. The core uses `assignments` for `columns` and `rows`. All three lists allow parentheses so they can span several lines. Only assignments allow [repetitions and family selections](fringe.md#column-and-row-assignments).
 
 ### Real parameters
 
@@ -59,13 +59,15 @@ The first position gives the upper bound $x\le2$. The second leaves $y$ free. Bo
 
 ### Finite posets
 
-In [diamond.fringe](../examples/finite/diamond.fringe), the finite domain declares `vertices s left right t` and gives the pairs that generate the order. The [finite domain grammar](domains/finite.ebnf) uses `definition named_set EOL` because the vertices have names. With a count such as `vertices 5` it uses `definition indexed_set EOL` instead. The [finite language grammar](languages/finite.ebnf) supplies both expressions.
+In [diamond.fringe](../examples/finite/diamond.fringe), the finite domain declares `vertices s left right t` and gives the pairs that generate the order. The [finite domain grammar](domains/finite.ebnf) uses `definition named_set EOL` because the vertices have names. With a count such as `vertices 5` it uses `definition indexed_set EOL` for an ordinary definition. The [finite language grammar](languages/finite.ebnf) supplies both expressions.
 
 ```text
 region early = down(left, right)
 ```
 
 The region contains the two incomparable vertices `left` and `right` and the vertex `s` below them. It excludes `t`, which lies above both. Here following an arrow backward keeps a vertex in the region. This gives the same downward closure that we checked by decreasing coordinates in the other two examples.
+
+In [grid.fringe](../examples/finite/grid.fringe), `vertices 6` also makes the index set `vertices` available. The domain supplies the [order](domains/finite.md#chains-and-grids) and the six indices. The core rule `family_definition` reads `region U[i in vertices] =`. The language rule `family_set` reads `up(i)`, using `i` as a [local vertex index](languages/finite.md#families-on-numbered-vertices). The core expands `columns U[1..2] U[4]` to `columns U_1 U_2 U_4`. This is the same list as in [the explicit file](../examples/finite/grid-expanded.fringe).
 
 ### One region in two languages
 
@@ -99,7 +101,7 @@ A `requires` record selects a region language by its [identifier](fringe.md#6-ve
 
 1. Choose a distinct complete header. Specify the preamble records that describe the grades and which declarations identify the same domain data.
 2. Define equality and comparison of grades. Show that the resulting order is reflexive, transitive and antisymmetric. State how the declarations determine the labels available to region expressions.
-3. Specify a default region language and how any alternatives are selected. Supply a grammar for `grades_and_regions` using the shared `field` and `definition` rules. Identify the expression rules supplied by each language.
+3. Specify a default region language and how any alternatives are selected. Supply a grammar for `grades_and_regions` using the shared `field` and `definition` rules. Identify the expression rules supplied by each language. If the domain uses `family_definition`, specify the name, size and indexing of each available finite index set and where a local index can occur.
 4. Give complete files and checks for the order, region membership, spaces and maps. Include incomparable grades when the domain admits them and examples of invalid declarations.
 
 ## Defining another language

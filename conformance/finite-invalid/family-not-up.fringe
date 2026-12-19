@@ -1,0 +1,9 @@
+fringe finite
+field Q
+vertices 2
+relations chain
+
+region D[i in vertices] = down(i)
+columns D[*]
+rows
+matrix sparse 0

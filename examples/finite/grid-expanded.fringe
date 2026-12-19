@@ -1,0 +1,32 @@
+fringe finite
+field Q
+vertices 6
+relations 7
+  1 2
+  2 3
+  4 5
+  5 6
+  1 4
+  2 5
+  3 6
+
+region U_1 = up(1)
+region U_2 = up(2)
+region U_3 = up(3)
+region U_4 = up(4)
+region U_5 = up(5)
+region U_6 = up(6)
+region D_1 = down(1)
+region D_2 = down(2)
+region D_3 = down(3)
+region D_4 = down(4)
+region D_5 = down(5)
+region D_6 = down(6)
+
+columns U_1 U_2 U_4
+rows D_2 D_3 D_6
+
+matrix dense
+  2 0 0
+  0 3 0
+  0 0 -1/2

@@ -1,0 +1,12 @@
+fringe finite
+field Q
+vertices 0
+relations chain
+
+region U[i in vertices] = up(i)
+region D[i in vertices] = down(i)
+
+columns U[*]
+rows D[*]
+
+matrix identity

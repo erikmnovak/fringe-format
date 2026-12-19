@@ -1,0 +1,9 @@
+fringe
+field Q
+parameters t
+
+region A[i in vertices] = true
+
+columns
+rows
+matrix sparse 0

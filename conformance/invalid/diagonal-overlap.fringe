@@ -1,0 +1,12 @@
+fringe
+field Q
+parameters t
+
+region late = t >= 1
+region all = true
+region early = t < 0
+
+columns all late
+rows all early
+matrix diagonal
+  0 1

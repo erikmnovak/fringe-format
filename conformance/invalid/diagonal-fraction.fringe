@@ -1,0 +1,10 @@
+fringe
+field Fp 3
+parameters t
+
+region A = true
+
+columns A
+rows A
+matrix diagonal
+  1/2

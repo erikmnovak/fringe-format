@@ -11,7 +11,7 @@ Select the checks for the [grading domain and region language](../spec/README.md
 | [Real](../spec/domains/real.md) | [PolynomialQQ](../spec/languages/polynomial-qq.md) | [Dimensions and map ranks](answer-keys/queries.json) |
 | [Real](../spec/domains/real.md) | [RestrictedAnalytic](../spec/languages/restricted-analytic.md) | [Dimensions and map ranks](answer-keys/restricted-analytic.json) |
 | [Integer lattice](../spec/domains/lattice.md) | [Flange](../spec/languages/flange.md) | [Membership, dimensions, ranks and projections](answer-keys/lattice.json) |
-| [Finite](../spec/domains/finite.md) | [Finite](../spec/languages/finite.md) | [Regions, dimensions, ranks and projections](answer-keys/finite.json) |
+| [Finite](../spec/domains/finite.md) | [Finite](../spec/languages/finite.md) | [Regions, dimensions, ranks and projections](answer-keys/finite.json) and [the two large chains](answer-keys/chains.json) |
 
 ## Try these four files
 
@@ -39,6 +39,52 @@ Read each [pair of examples](../examples/README.md#split-a-list-across-lines) an
 Check that a [comment containing the only closing parenthesis](invalid/list-unclosed.fringe) leaves the list open. Reject a [comma between names](invalid/list-comma.fringe), a [name after the closing parenthesis](invalid/list-after-close.fringe) and a [vertex count in parentheses](finite-invalid/list-number.fringe).
 
 Check uniqueness across lines for [parameters](lattice-invalid/list-duplicate-parameter.fringe) and [vertices](finite-invalid/list-duplicate-vertex.fringe). In [list-short-row.fringe](invalid/list-short-row.fringe) the name `U` occurs twice in `columns`. Both occurrences are legal. The error is in the dense row, which gives only one entry for two columns.
+
+## Checking compact presentations
+
+Compare [grid.fringe](../examples/finite/grid.fringe), [grid-generators.fringe](../examples/finite/grid-generators.fringe) and [grid-expanded.fringe](../examples/finite/grid-expanded.fringe) after expanding the declarations. Each gives seven generating pairs and twelve strict comparisons. In the second file `relations 4` counts four records. In the first file the [numbering of tuples](../spec/domains/finite.md#chains-and-grids) makes vertices 3 and 4 incomparable.
+
+Check all twelve names in [finite.json](answer-keys/finite.json). The columns use `U_1 U_2 U_4` and the rows use `D_2 D_3 D_6`. The other six definitions must survive a rewrite. All three matrices have diagonal $2,3,-1/2$ and zeros elsewhere. From vertex 2 to 3 the projected columns are `[[0,0],[3,0]]`. From 2 to 5 they are `[[0],[0]]`.
+
+| File | Expected result |
+| --- | --- |
+| [cube.fringe](../examples/finite/cube.fringe) | The three coordinates give 19 strict comparisons. `V[3]` contains 2, 3, 4, 6, 7 and 8. The scalar `-1` gives 2 over $\mathbb F_3$. |
+| [family-order.fringe](../examples/finite/family-order.fringe) | The five columns use `U_2 U_3 U_2 U_3 U_1`. At 2, column 3 gives $(7,0)$ and the other two active columns give zero. |
+| [empty-chain.fringe](../examples/finite/empty-chain.fringe) | No vertices, no generated names and no assignments. The empty identity gives the same presentation as [empty-lists.fringe](../examples/finite/empty-lists.fringe). |
+| [replacement-identity.fringe](../examples/basic/replacement-identity.fringe) | Compare every entry with [the sparse file](../examples/basic/replacement.fringe). The projected column from 0 to 1 is `[0]`. |
+| [diagonal.fringe](../examples/algebra/diagonal.fringe) | Read three scalars over two lines. At 1 the dimension is two. At 2 only row 3 remains, and column 3 projects to `[4]`. |
+| [constant-matrix.fringe](../examples/lattice/constant-matrix.fringe) | At $(0,0)$ all three columns equal $(-2/3,-2/3)$. The map to $(2,1)$ has rank one. |
+| [constant-zero.fringe](../examples/algebra/constant-zero.fringe) | Reduce 6 modulo 3 before testing overlap. The two entries are zero. Changing the constant to 1 makes the file invalid. |
+
+Reject a [name collision](finite-invalid/family-collision.fringe), [unequal ranges of endpoints](finite-invalid/pairs-unequal.fringe) and [a cycle across generators](finite-invalid/pairs-cycle.fringe). Check the [shape of an identity](invalid/identity-shape.fringe) after expanding both lists. Even with the right shape, [a diagonal 1 can lack an overlap](finite-invalid/identity-overlap.fringe).
+
+### Checking the two large chains
+
+For [chain-20000.fringe](../examples/finite/chain-20000.fringe) and [constant-20000.fringe](../examples/finite/constant-20000.fringe), [chains.json](answer-keys/chains.json) gives uniform results for all vertices and comparisons. Use this key in place of `finite.json` for these two files. Both orders are $1<2<\cdots<20000$, with $199{,}990{,}000$ strict comparisons.
+
+| Key | What to compare |
+| --- | --- |
+| `vertices`, `strict_comparisons`, `regions` | Counts of vertices, pairs $p<q$ and distinct region names after expansion. |
+| `identity_size` | The number of rows and columns. All diagonal entries are 1 and every other entry is zero. |
+| `dimension` | The dimension at each vertex, also the rank of each identity map. |
+| `strict_rank` | The rank for every $p<q$. |
+| `active` | At each indicated vertex, `columns` and `rows` give the first and last active positions, inclusive. |
+
+In the first file, region $U_i$ contains vertices $i$ through 20,000 and $D_i$ contains vertices 1 through $i$. For instance, the names at index 3 are `U_3` and `D_3`. At $p$ columns 1 through $p$ and rows $p$ through 20,000 remain. With an identity matrix the rank from $p$ to $q$ counts indices that occur both as a column at $p$ and as a row at $q$. Only $p$ qualifies for $p=q$ and none for $p<q$. In the second file `everywhere` names the whole chain and labels every position. All 20,000 indices qualify for every $p\le q$.
+
+### Changing the order and the assignments
+
+Keep `vertices 20000` in [chain-20000.fringe](../examples/finite/chain-20000.fringe) and change just the `relations` record. Count pairs before taking paths and strict comparisons afterwards.
+
+| Order | Generated pairs | Strict comparisons |
+| --- | ---: | ---: |
+| `relations chain` | 19,999 | 199,990,000 |
+| `relations grid 100 200` | 39,700 | 101,485,000 |
+| `relations grid 20 20 50` | 57,600 | 56,207,500 |
+
+For a coordinate of size $n$, there are $n(n+1)/2$ choices of two values in weakly increasing order. Multiply these counts over the coordinates and subtract the 20,000 equal pairs. At every vertex $p$ only diagonal entry $(p,p)$ survives, since $i\le p\le i$ forces $i=p$. Thus every strict map still has rank zero. Check incomparability separately. For example, in the first grid there is no map from 200 to 201.
+
+To test multiplicities, define `U`, `V`, `W`, `D` and `E` as `true` in place of the two families. Write `columns U*5000 V*10000 W*5000` and `rows D*15000 E*5000`. The matrix still has 20,000 rows and columns. At position 15,000 the column uses `V` and the row uses `D`. At position 15,001 they use `W` and `E`.\n\nTo test a selection that skips a range, replace the last three records in the original chain file with `columns U[1..5000] U[10001..20000]`, `rows D[1..15000]` and `matrix sparse 0`. Both lists have length 15,000. Column 5,001 uses `U_10001` and row 5,001 uses `D_5001`. Keeping `matrix identity` would give a nonzero entry there, but the two regions are disjoint.
 
 ## Invalid files and unknown extensions
 
@@ -74,7 +120,7 @@ In [replacement.fringe](../examples/lattice/replacement.fringe), the first colum
 
 ## Checking a finite poset
 
-Start with [branches.fringe](../examples/finite/branches.fringe) and the entry `finite/branches` in [finite.json](answer-keys/finite.json). The names of the entries are paths under `examples/` without the suffix. The key uses JSON strings for vertex names and integers for vertex indices.
+For the [two large chains](#checking-the-two-large-chains) use `chains.json`. For the other files start with [branches.fringe](../examples/finite/branches.fringe) and the entry `finite/branches` in [finite.json](answer-keys/finite.json). The names of the entries are paths under `examples/` without the suffix. The key uses JSON strings for vertex names and integers for vertex indices.
 
 | Key | What to compare |
 | --- | --- |
@@ -107,7 +153,7 @@ In the `at` array of [finite.json](answer-keys/finite.json), `[[i,j],d]` gives d
 | --- | --- |
 | In `branches.fringe` replace `c e` by `e c`. | Invalid. Column 1 still reaches `c`, but it never meets `down(e)`. Entry $(2,1)$ is nonzero. |
 | In `branches.fringe` replace `relations 4` by `relations 5` without adding a pair. | Invalid. The next region definition cannot supply the missing pair. |
-| In [antichain.fringe](../examples/finite/antichain.fringe) remove `relations 0`. | Invalid. The count is required even when there are no pairs. |
+| In [antichain.fringe](../examples/finite/antichain.fringe) remove `relations 0`. | Invalid. A `relations` record is required even when there are no pairs. |
 | In `branches-indexed.fringe` replace `vertices 5` by `vertices 05` and `up(4)` by `up(04)`. | The presentation stays the same. Leading zeros do not change an index or a count. |
 | In the same file increase the count to `vertices 20000`. | Keep the five original spaces and maps. Each added vertex is isolated and carries the zero space. |
 | In `indexed-20000.fringe` change `vertices 20000` to `vertices 19999`. | Invalid. The first pair and the definition of `U` both refer to 20000. |
@@ -194,11 +240,11 @@ At the first grade the column is absent. At the second it is active and gives a 
 
 ## Checking a file after writing it
 
-Read a file, write it in the other matrix storage form when [the dimensions permit it](../spec/fringe.md#matrices), then read the result. Compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance) with the original, including unused definitions and the order and repetitions in both lists. Check each matrix entry in its field. A writer can change `-1` to `4` over $\mathbb F_5$ because both represent the same element.
+Read a file, write it in another [matrix form](../spec/fringe.md#matrices) that represents the same entries, then read the result. Compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance) with the original, including unused definitions and the order and repetitions in both lists. Check each matrix entry in its field. A writer can change `-1` to `4` over $\mathbb F_5$ because both represent the same element.
 
 For lattice files, compare the parameter names in order and the bounds and free positions in each region. In [replacement-dense.fringe](../examples/lattice/replacement-dense.fringe), `-02` and `+3` give the same bounds as `-2` and `3` in [replacement.fringe](../examples/lattice/replacement.fringe). The star between them leaves the second coordinate free. In [constant.fringe](../examples/lattice/constant.fringe), preserve both names for the whole lattice even though the matrix uses only one.
 
-For finite files, compare all vertex labels, the order after closing the listed pairs under paths, and the sets of vertices denoted by the regions. Replacing an index with a name such as `v1` changes the label. [branches.fringe](../examples/finite/branches.fringe) and [branches-sparse.fringe](../examples/finite/branches-sparse.fringe) should agree despite the differences in the order of declarations, pair counts, generator lists and storage. Both `vertices` alone and `vertices 0` give the same empty poset. In [empty.fringe](../examples/finite/empty.fringe), preserve the two region names and the $1\times1$ matrix even though there are no grades.
+For finite files, compare all vertex labels, the order after expanding the generators and taking paths, and the sets of vertices denoted by the regions. Replacing an index with a name such as `v1` changes the label. [branches.fringe](../examples/finite/branches.fringe) and [branches-sparse.fringe](../examples/finite/branches-sparse.fringe) should agree despite the differences in the order of declarations, pair counts, generator lists and storage. Both `vertices` alone and `vertices 0` give the same empty poset. In [empty.fringe](../examples/finite/empty.fringe), preserve the two region names and the $1\times1$ matrix even though there are no grades.
 
 Use [projections.json](answer-keys/projections.json) to check the coefficients in the following files before and after writing. Integer coordinates appear as numbers, nonintegral rational coordinates as fraction strings, and elements of $\mathbb F_p$ as integers from $0$ to $p-1$.
 
@@ -209,4 +255,4 @@ Use [projections.json](answer-keys/projections.json) to check the coefficients i
 | [box3.fringe](../examples/pl/box3.fringe) | The projected column is `["-3/5"]`. In sparse form the single triple `1 1 -3/5` preserves the exact value. |
 | [zero-matrix.fringe](../examples/algebra/zero-matrix.fringe) | Both entries reduce to zero. The sparse form ends with `matrix sparse 0`. Keep the two rows, the column and the unused definition `region origin = t == 0`. |
 
-For [no-columns.fringe](../examples/algebra/no-columns.fringe) the only legal storage form is sparse. Replacing `matrix sparse 0` with `matrix dense` produces [an invalid file](invalid/dense-no-columns.fringe) because a blank line cannot supply the required row.
+For [no-columns.fringe](../examples/algebra/no-columns.fringe), `matrix sparse 0`, `matrix constant 0` and `matrix diagonal` without further records all give the same matrix. Replacing `matrix sparse 0` with `matrix dense` produces [an invalid file](invalid/dense-no-columns.fringe) because a blank line cannot supply the required row.

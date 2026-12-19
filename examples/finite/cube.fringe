@@ -1,0 +1,12 @@
+fringe finite
+field Fp 3
+vertices 8
+relations grid 2 2 2
+
+region V[j in vertices] = up(j, 2)
+region all = true
+
+columns V[3]
+rows all
+
+matrix constant -1
