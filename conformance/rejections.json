@@ -2,6 +2,7 @@
   "parse_invalid": {
     "invalid/dense-missing-row.fringe": "expected one dense row but found none",
     "invalid/dense-extra-row.fringe": "expected one dense row but found two",
+    "invalid/dense-no-columns.fringe": "one row and no columns require matrix sparse 0",
     "invalid/sparse-missing-count.fringe": "missing count of nonzero entries",
     "invalid/sparse-missing-entry.fringe": "declared two nonzero entries but supplied one",
     "invalid/sparse-extra-entry.fringe": "declared one nonzero entry but supplied two",
@@ -9,6 +10,7 @@
     "invalid/unknown-axis.fringe": "undeclared parameter",
     "invalid/axis-twice.fringe": "duplicate parameter",
     "invalid/region-twice.fringe": "duplicate definition",
+    "invalid/repeated-unknown.fringe": "duplicate requirement in the preamble, even though its identifier is unknown",
     "invalid/reference.fringe": "undefined region",
     "invalid/division.fringe": "division by a variable",
     "invalid/decimal.fringe": "decimal literal",
@@ -36,7 +38,8 @@
     "invalid/parabola.fringe": "the column contains (0,0) but omits (0,1)"
   },
   "unsupported": {
-    "unsupported/required-extension.fringe": "unknown extension identifier"
+    "unsupported/required-extension.fringe": "unknown extension identifier",
+    "unsupported/unknown-formula.fringe": "unknown extension identifier, stop before parsing positive(t)"
   },
   "analytic_geometry_invalid": {
     "analytic-invalid/not-up.fringe": "(1,-1/2) belongs but (2,-1/2) does not, since rsin(2) is zero"

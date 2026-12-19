@@ -235,20 +235,29 @@ There are at most $2^{r+m}$ signatures. To list exactly those that occur, one mu
 
 The header `fringe` identifies the core defined here. Each `requires` record names one extension by its identifier. For example, `requires fringe.restricted-analytic` selects the [RestrictedAnalytic language](languages/restricted-analytic.md). Version numbers belong to the specifications and do not appear in either record.
 
-An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. Repeating an identifier or selecting two known region languages makes a file invalid. The [registry](languages/README.md) lists the available region languages and their selection rules.
+An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. The [registry](languages/README.md) lists the available region languages and their selection rules.
 
-Before interpreting the body, a reader must recognize every required extension and support their combination for the requested operation. A reader may inspect the header or retain the original bytes without interpreting the body.
+### In what order does a reader check a file?
 
-For example, this preamble requests an unassigned language.
+A reader may inspect the header or retain the original bytes without interpreting the body. To parse or verify a document, apply the following checks in order.
+
+1. **Check the whole preamble.** Read all consecutive `requires` records after `parameters`, even after encountering an unfamiliar identifier. Check the syntax, field, parameter names and extension declarations. Any violation makes the file **invalid**. This includes repeating any identifier, known or unknown, or selecting two known region languages. The order of the declarations has no effect.
+2. **Check support.** If any requirement is unknown or the reader cannot use the declared combination for the requested operation, report **unsupported** and stop before interpreting the body. Never skip a requirement or replace an unfamiliar predicate with `false`.
+3. **Parse the body.** Use the selected language for all region definitions and check the assignments and matrix. A record outside the core and the declared extensions is invalid. A successful parse establishes that the file satisfies the structural rules.
+4. **For verification, check the geometry.** Establish the [closure and overlap conditions](#5-validity-and-exact-encoding) over the reals before reporting **verified**. Follow the [outcome rules](capabilities.md#outcomes) if a check cannot be completed.
+
+For example, suppose a reader does not recognize `org.example.restricted` in the following preamble.
 
 ```text
 fringe
 field Q
-parameters x y
+parameters t
 requires org.example.restricted
 ```
 
-A reader that does not recognize this requirement stops here with **unsupported**. It must not replace an unfamiliar predicate with `false` or skip the requirement. A record outside the core and the declared extensions is invalid.
+With [one declaration](../conformance/unsupported/required-extension.fringe) the preamble passes step 1 and the reader reports **unsupported** at step 2. With [the same declaration twice](../conformance/invalid/repeated-unknown.fringe) the reader reports **invalid** at step 1. Neither case requires interpreting a formula.
+
+### Changes to the core and extensions
 
 An incompatible change to the core requires a new header. An incompatible change to an extension requires a new identifier. This lets a reader determine which rules apply from the preamble alone. Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers.
 

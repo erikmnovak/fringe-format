@@ -2,7 +2,7 @@
 
 RestrictedAnalytic extends [PolynomialQQ](polynomial-qq.md) with restricted exponential, sine and cosine functions and with quantification over real variables. A **grade** gives one real value for each parameter in the file. Each formula describes a [globally subanalytic set](#mathematical-scope) consisting of the grades at which the formula is true.
 
-Select it for the whole file by placing `requires fringe.restricted-analytic` immediately after `parameters`. Combine the [core grammar](../fringe.ebnf) with the [polynomial productions](polynomial-qq.ebnf) and the [additional productions](restricted-analytic.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
+Select it for the whole file by including `requires fringe.restricted-analytic` among the [requirements after `parameters`](../fringe.md#in-what-order-does-a-reader-check-a-file). Combine the [core grammar](../fringe.ebnf) with the [polynomial productions](polynomial-qq.ebnf) and the [additional productions](restricted-analytic.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
 
 ## Restricted functions
 

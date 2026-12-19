@@ -15,7 +15,7 @@ The selected language supplies the rule for `formula` in the [Fringe grammar](..
 
 The [preamble](../fringe.md#2-records) selects one language for every region definition, including unused definitions. In `requires fringe.restricted-analytic`, the first word is a keyword and the second is the registered identifier for RestrictedAnalytic. This language includes the polynomial syntax, so affine and analytic regions can occur together. A reader must use the declared language even when every formula is polynomial.
 
-The order of `requires` records has no effect. Repeating an identifier or selecting two known region languages is invalid. An unknown identifier is [unsupported](../capabilities.md#outcomes). Additional extensions may coexist only if their specifications define the combination. The [example with `org.example.restricted`](../../conformance/unsupported/required-extension.fringe) uses an unassigned identifier.
+The order of `requires` records has no effect. [Check the entire preamble](../fringe.md#in-what-order-does-a-reader-check-a-file) before deciding whether the reader supports the language. Repeating an identifier, even an unknown one, or selecting two known region languages is invalid. If the preamble passes these checks, an unrecognized requirement gives [unsupported](../capabilities.md#outcomes). Additional extensions may coexist only if their specifications define the combination.
 
 The `fringe.` prefix is reserved for specifications registered here. Independent publishers should use an identifier under a domain they control. Identifiers name specifications. They are never instructions to fetch a file or run code.
 

@@ -62,6 +62,16 @@ In the interval example, $A=[1]$ over the field $\mathbb Q$ of rational numbers.
 
 The structure map from $s$ to $t$ keeps the coordinate when $0\le s\le t<2$, so it is the identity. The map from $1$ to $2$ deletes the only coordinate and sends every vector to zero. Changing `t < 2` to `t <= 2` includes the right endpoint.
 
+## Which regions can the matrix use?
+
+The interval illustrates the [three conditions on the regions](spec/fringe.md#5-validity-and-exact-encoding).
+
+1. Each column region must be an **upset**. If a column is active at $p$, it stays active at every $q\ge p$. Once $t\ge0$, increasing $t$ keeps the column active.
+2. Each row region must be a **downset**. If a row is active at $q$, it was active at every $p\le q$. Whenever $t<2$, decreasing $t$ keeps the row active.
+3. For each **nonzero entry**, its row and column must be active together at some grade. The entry $1$ occurs in the active matrix throughout $[0,2)$.
+
+What if we replace `region alive = t < 2` with `region alive = t < 0`? Both regions still satisfy their order conditions, but no grade satisfies both $t\ge0$ and $t<0$. The [resulting file](conformance/invalid/empty-overlap.fringe) is invalid because its entry $1$ never occurs in an active matrix. Replacing the entry by $0$ gives a valid presentation of the zero module.
+
 ## How two vectors become equal
 
 In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as [region names](examples/README.md#which-words-can-i-change). The keyword `true` makes the region named `everywhere` the entire plane.
@@ -107,7 +117,7 @@ At $p=(-1/4,1/16)$ we have $x\ge-1$, $y=x^2\ge0$ and $4y<1$, so both columns and
 
 ![The left panel gives the dimension at each point. The matrices on the right show how deleting the second coordinate sends both columns at p to 1 at q.](diagrams/two-columns.svg)
 
-Fringe requires two [order conditions](guide/regions.md). For $p\le q$, every column active at $p$ stays active at $q$ (its region is an **upset**), and each row active at $q$ was active at $p$ (its region is a **downset**). The structure map keeps precisely the coordinates indexed by the rows active at $q$. It sends each column at $p$ to the corresponding column at $q$, so it sends their span into $M_q$.
+The [order conditions](guide/regions.md) explain how to follow a vector from $p$ to $q$ when $p\le q$. Every column active at $p$ stays active at $q$, and every row active at $q$ was active at $p$. Keeping just the row coordinates active at $q$ sends each column at $p$ to its counterpart at $q$. This projection therefore sends their span into $M_q$.
 
 Here $p\le q$ and the map is $(a,b)\mapsto a$. It sends both $(1,1)$ and $(1,-1)$ to 1 and their difference $(0,2)$ to zero. Over [the field with two elements](examples/algebra/two-columns-f2.fringe), $-1=1$, so the columns already agree at $p$. The same regions then give dimension one at both grades.
 

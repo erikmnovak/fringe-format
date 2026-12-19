@@ -1,0 +1,13 @@
+fringe
+field Q
+parameters t
+requires org.example.restricted
+
+region born = positive(t)
+region alive = t < 2
+
+columns born
+rows alive
+
+matrix dense
+  1

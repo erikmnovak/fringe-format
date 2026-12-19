@@ -1,0 +1,15 @@
+fringe
+field Fp 3
+parameters t
+
+region born = t >= 0
+region early = t < 0
+region always = true
+region origin = t == 0   # Neither list uses this region.
+
+columns born
+rows early always
+
+matrix dense
+  6
+  0

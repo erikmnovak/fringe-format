@@ -1,0 +1,16 @@
+fringe
+field Fp 5
+parameters x y
+
+region A = x >= 0 and y >= 1
+region B = x >= 1 and y >= 0
+region C = x + y > 3
+region L = x < 3
+region R = y <= 2
+
+columns A B C
+rows L R
+
+matrix dense
+  1 2 3
+  0 4 4

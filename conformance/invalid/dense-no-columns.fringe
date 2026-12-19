@@ -1,0 +1,10 @@
+fringe
+field Q
+parameters t
+
+region alive = t < 2
+
+columns
+rows alive
+
+matrix dense
