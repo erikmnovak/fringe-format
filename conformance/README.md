@@ -1,29 +1,37 @@
 # How to test a `.fringe` reader
 
-Run your reader on the valid `.fringe` files in [examples/](../examples/) and on the files here, which contain deliberate errors or require an unknown extension. Use the JSON files to check the [expected answers](expected/) and the [reasons to reject a file or report an unsupported extension](rejections.json). Your reader needs to interpret only the `.fringe` files.
+The `.fringe` files in [examples/](../examples/README.md) are valid. Compare your results with the [expected answers](expected/) for the [operations your program supports](../spec/fringe.md#implementations). The `.fringe` files in this directory contain deliberate errors or name an unknown extension. [rejections.json](rejections.json) explains each case.
 
 ## Try these four files
 
 The first file describes the interval $[0,2)$. The numbered comments mark the [four parts of a file](../README.md#the-four-parts-of-a-fringe-file). Each of the other files differs from it by one line.
 
-| File | What your program should do |
+| File | What the file contains |
 | --- | --- |
-| [interval.fringe](../examples/basic/interval.fringe) | Accept the file. The vector space has dimension 1 at $t=0$ and dimension 0 at $t=2$. |
-| [dense-missing-row.fringe](invalid/dense-missing-row.fringe) | Reject the file. The line `rows alive` requires one matrix row, but the file stops at `matrix dense`. |
-| [dense-extra-row.fringe](invalid/dense-extra-row.fringe) | Reject the file. There is a second row of data even though the matrix has only one row. |
-| [required-extension.fringe](unsupported/required-extension.fringe) | The preamble asks for a feature called `org.example.restricted`. If your program does not recognize it, report `unsupported` and stop. |
+| [interval.fringe](../examples/basic/interval.fringe) | A valid interval. The space has dimension 1 at $t=0$ and dimension 0 at $t=2$. |
+| [dense-missing-row.fringe](invalid/dense-missing-row.fringe) | An invalid matrix. The line `rows alive` requires one row, but the file stops at `matrix dense`. |
+| [dense-extra-row.fringe](invalid/dense-extra-row.fringe) | An invalid matrix. There are two rows of data for a matrix with one row. |
+| [required-extension.fringe](unsupported/required-extension.fringe) | A single declaration of `org.example.restricted`. The formulas look like those in the first file, but their meaning depends on this extension. |
 
-The first and last files use the same formulas and matrix. A reader that does not recognize `org.example.restricted` cannot tell whether those formulas still describe the same interval.
+## Invalid files and unknown extensions
+
+[rejections.json](rejections.json) groups the files in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/) by what they illustrate. The names below are keys in that file. Paths start in this directory.
+
+- `parse_invalid` covers errors in the structure of a file. For example, [reference.fringe](invalid/reference.fringe) uses a region called `missing` without defining it. [region-twice.fringe](invalid/region-twice.fringe) defines `born` twice.
+- `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#5-validity-and-exact-encoding) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
+- `unsupported` groups the files that require `org.example.restricted`. For example, in [unknown-formula.fringe](unsupported/unknown-formula.fringe) the extension determines what `positive(t)` means. The core alone cannot settle whether this formula is valid.
+
+Compare [one declaration](unsupported/required-extension.fringe) with [two declarations](invalid/repeated-unknown.fringe) of the same unfamiliar identifier. The second file violates the [preamble rules](../spec/fringe.md#invalid-declarations-and-unknown-extensions) because it repeats an identifier. The same rule applies to [two declarations of RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
 
 ## Checking the sparse entry count
 
-In [replacement.fringe](../examples/basic/replacement.fringe), `matrix sparse 2` tells the reader to expect two nonzero entries. The two lines that follow put a 1 at each diagonal position. Both entries matter. If a reader silently accepted just the first one, it would give dimension 0 at $t=1$ instead of 1.
+In [replacement.fringe](../examples/basic/replacement.fringe), `matrix sparse 2` declares two nonzero entries. The two lines that follow put a 1 at each diagonal position. Omitting the second entry would change the dimension at $t=1$ from 1 to 0.
 
-Reject a [missing count](invalid/sparse-missing-count.fringe), [too few entries](invalid/sparse-missing-entry.fringe) and [too many entries](invalid/sparse-extra-entry.fringe). A count of zero is valid. In [zero.fringe](../examples/basic/zero.fringe) the final record is `matrix sparse 0`. Comments and blank lines do not count as entries.
+The count is [required](invalid/sparse-missing-count.fringe) and must match the number of entries. Files with [too few entries](invalid/sparse-missing-entry.fringe) or [too many entries](invalid/sparse-extra-entry.fringe) are invalid. A count of zero is valid. In [zero.fringe](../examples/basic/zero.fringe) the final record is `matrix sparse 0`. Comments and blank lines do not count as entries.
 
-Row and column indices start at 1. For a matrix with one row and one column, the only position is $(1,1)$. Reject both [`0 1 1`](invalid/zero-row-index.fringe) and [`1 0 1`](invalid/zero-column-index.fringe).
+Row and column indices start at 1. For a matrix with one row and one column, the only position is $(1,1)$. Both [`0 1 1`](invalid/zero-row-index.fringe) and [`1 0 1`](invalid/zero-column-index.fringe) use an index outside the matrix.
 
-## Checking a valid file
+## Checking dimensions and map ranks
 
 Open [queries.json](expected/queries.json) and find `basic/interval`. That name points to `examples/basic/interval.fringe`. Compare your program’s answers with these entries.
 
@@ -35,11 +43,11 @@ Open [queries.json](expected/queries.json) and find `basic/interval`. That name 
 
 Each quoted string gives a **grade**, one value per parameter in the order listed in the file. For `parameters x y`, `"-1/4,1/16"` means $x=-1/4$ and $y=1/16$. In `at`, the number after the grade is the dimension of the vector space there. In `maps`, the number after the two grades is the rank of the map from the first to the second, meaning the dimension of its image.
 
-To check how your reader handles [names and keywords](../spec/fringe.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers must stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still tells the reader to expect every entry by row.
+To check how your reader handles [names and keywords](../spec/fringe.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still specifies how the entries are written.
 
 For examples that declare `requires fringe.restricted-analytic`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
 
-## Checking the third column
+### Isolating the third column
 
 Compare [three-births.fringe](../examples/algebra/three-births.fringe) with [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe). At $(2,2)$ the first two columns already span $\mathbb F_5^2$, so losing the third column would leave the dimension unchanged. At the two grades below, only the third column is active. Each grade isolates one of its entries.
 
@@ -49,22 +57,6 @@ Compare [three-births.fringe](../examples/algebra/three-births.fringe) with [thr
 | $(5,-1)$ | 2 (region `R`) | 4 | 1 |
 
 At $(-1,4)$ and $(4,-1)$ we have $x+y=3$. The strict inequality in `region C = x + y > 3` fails, so no column is active and the dimension is zero.
-
-## Checking error reports
-
-[rejections.json](rejections.json) gives the reason for each file in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/). Paths start in this directory. Your error messages can use different wording.
-
-- `parse_invalid` covers mistakes your program can catch while reading the file, such as a repeated index or a dense row with too few entries.
-- `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
-- `unsupported` covers an unrecognized requirement in a valid preamble. In [unknown-formula.fringe](unsupported/unknown-formula.fringe), stop before trying to interpret `positive(t)`.
-
-[Check the complete preamble first](../spec/fringe.md#in-what-order-does-a-reader-check-a-file). Compare [one declaration](unsupported/required-extension.fringe) of `org.example.restricted` with [two declarations](invalid/repeated-unknown.fringe). A reader unfamiliar with the identifier reports `unsupported` for the first file. The second file is invalid because the identifier occurs twice. The same rule applies to [a repeated declaration of RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
-
-In [reference.fringe](invalid/reference.fringe) the line `columns missing` refers to a region the file never defines. In [region-twice.fringe](invalid/region-twice.fringe) the file defines `born` twice. A parser must catch both errors.
-
-In [not-up.fringe](invalid/not-up.fringe) the column uses `t^2 >= 1`. The formula is legal. It holds at $t=-1$ and fails at $t=0$. Once a column is active, it must stay active as $t$ increases. That is why the geometry check fails.
-
-Test the [operations your program supports](../spec/capabilities.md). If a check runs out of time, report `unresolved`. Count skipped and unresolved checks separately from passes.
 
 ## Checking which rows and columns are active
 

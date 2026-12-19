@@ -39,7 +39,7 @@
   },
   "unsupported": {
     "unsupported/required-extension.fringe": "unknown extension identifier",
-    "unsupported/unknown-formula.fringe": "unknown extension identifier, stop before parsing positive(t)"
+    "unsupported/unknown-formula.fringe": "the meaning of positive(t) depends on the unknown extension"
   },
   "analytic_geometry_invalid": {
     "analytic-invalid/not-up.fringe": "(1,-1/2) belongs but (2,-1/2) does not, since rsin(2) is zero"

@@ -70,3 +70,5 @@ Let $\mathbf{1}$ denote the vector of ones. For $p\in A_i$, choose $z\le p$ in $
 The proof uses the original matrix for both modules. When writing each file, [set an entry to zero](../spec/fringe.md#5-validity-and-exact-encoding) if its column and row regions no longer intersect. The entry never occurs in an active submatrix of that presentation, so the change preserves every space and map. The bound therefore holds even when this step gives the two files different matrices.
 
 In [clipped.fringe](../examples/comparison/clipped.fringe) the box is $[-1,1]\times[0,2]$. At spacing $1/2$ the grid has 25 points. The minimal elements of $U\cap G$ are $(-1,1)$, $(-1/2,1/2)$ and $(0,0)$. Their upward closures give [grid.fringe](../examples/comparison/grid.fringe). The row region in both files is `x <= 1 and y <= 2`.
+
+[All guides and examples](../README.md#guides)

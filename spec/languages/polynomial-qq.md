@@ -6,7 +6,7 @@ Omit the `requires` record to use PolynomialQQ. The [formula grammar](polynomial
 
 ## Terms and formulas
 
-In `region early = 4*y < 1`, you choose the [region name](../fringe.md#names-and-keywords) `early`. The variable `y` comes from `parameters x y`. You can use `early` in a `rows` list. You cannot use it to stand for `4*y < 1` in another formula.
+In `region early = 4*y < 1`, you choose the [region name](../fringe.md#names-and-keywords) `early`. The variable `y` comes from `parameters x y`. The [example with two columns](../../README.md#how-two-vectors-become-equal) uses `early` in its `rows` list. You cannot use it to stand for `4*y < 1` in another formula.
 
 For `parameters x y` each of the following expressions defines a subset of the plane.
 
@@ -31,6 +31,6 @@ A comparison means the sign test of the difference between its two sides. Use or
 
 Geometry always uses the reals. A prime field affects the matrix only. For instance, `2*x >= 1` still means $x\ge 1/2$ in a file with `field Fp 2`.
 
-At a rational grade, evaluate membership by rational arithmetic. The [global checks](../fringe.md#5-validity-and-exact-encoding) quantify over all real grades. For example, the regions in [irrational.fringe](../../examples/semialgebraic/irrational.fringe) intersect only at $\sqrt{2}$. The [capability rules](../capabilities.md) distinguish these two operations.
+At a rational grade, rational arithmetic suffices to decide membership. The [conditions for validity](../fringe.md#5-validity-and-exact-encoding) range over all real grades. For example, the regions in [irrational.fringe](../../examples/semialgebraic/irrational.fringe) intersect only at $\sqrt{2}$. The space there has dimension one even though its dimension at every rational grade is zero.
 
 [Examples](../../examples/README.md#build-regions) include a diagonal strip, a disconnected overlap and an isolated irrational grade.

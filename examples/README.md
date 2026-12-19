@@ -25,7 +25,7 @@ You choose the [names](../spec/fringe.md#names-and-keywords) after `parameters` 
 
 A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
-See the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The [conformance guide](../conformance/README.md#checking-a-valid-file) explains how to check dimensions and map ranks at selected grades.
+Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
 
 | File | What to check |
 | --- | --- |

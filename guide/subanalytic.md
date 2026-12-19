@@ -52,7 +52,7 @@ The arrow from $p=(1/2,2/3)$ to $q=(1,1)$ in the diagram represents the identity
 
 For a [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels), use two bits. The first is 1 exactly when the column is active, and the second is 1 exactly when the row is inactive. The grades $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ realize all four signatures `00`, `01`, `10` and `11` respectively.
 
-Use the [conformance guide](../conformance/README.md#checking-a-valid-file) to check that a reader gives the same dimensions and map ranks for both descriptions of the band.
+The [conformance guide](../conformance/README.md#checking-dimensions-and-map-ranks) explains how to compare the [expected dimensions and map ranks](../conformance/expected/restricted-analytic.json) for both descriptions of the band.
 
 ## Why polynomial regions cannot describe the band
 
@@ -71,3 +71,5 @@ The real analytic identity theorem extends the equality to all real $x$. Write $
 ## Another restricted function
 
 In [cosine.fringe](../examples/subanalytic/cosine.fringe) the column region is empty for $x<0$, requires $y\ge\cos x$ for $0\le x\le1$ and accepts every $y$ for $x>1$. The last case follows from the clause `x > 1`. At $(1,0)$ the column is inactive since $\cos 1>0$, whereas at $(2,0)$ it is active. The matrix acts over $\mathbb F_2$ and the region conditions use real numbers.
+
+[All guides and examples](../README.md#guides)

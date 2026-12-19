@@ -156,7 +156,7 @@ The [region language registry](spec/languages/README.md) lists the grammars and 
 
 ## Conformance
 
-The [conformance guide](conformance/README.md) shows how to check your reader’s answers for valid files and distinguish [invalid files from unsupported features](spec/capabilities.md#outcomes).
+The [conformance guide](conformance/README.md) pairs valid files with expected results and explains which rules the invalid files break. Choose the checks that match [what your program supports](spec/fringe.md#implementations).
 
 ## Contributing
 

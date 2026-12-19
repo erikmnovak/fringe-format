@@ -66,3 +66,5 @@ Order the signatures coordinatewise with $0<1$. For instance, `1100` is below `1
 The finite ordered set, its spaces and maps, and the assignment of grades to signatures form a **finite encoding**. In our example $p$ has signature `1100` and $q$ has `1101`, so the encoding gives the projection $(a,b)\mapsto a$ computed above. Only pairs of grades with $p\le q$ have a structure map from $p$ to $q$, even if their signatures happen to be ordered.
 
 For $r$ columns and $m$ rows there are at most $2^{r+m}$ possible signatures. To compute one map, evaluate the region formulas at the two grades and apply the resulting coordinate projection to the source column span. This calculation uses no other signatures.
+
+[All guides and examples](../README.md#guides)

@@ -55,3 +55,5 @@ With several columns and rows, the dimension is the rank of the active matrix. I
 ## Beyond polynomials
 
 The same order tests apply to every region language. In [the exponential example](subanalytic.md), the column region consists of all grades $(x,y)$ above some point $(t,e^{-t})$ with $0\le t\le1$. A value of $t$ satisfying both inequalities at one grade still satisfies them when either coordinate increases. This proves upward closure.
+
+[All guides and examples](../README.md#guides)

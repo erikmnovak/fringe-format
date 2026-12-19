@@ -40,6 +40,8 @@ In [Homological algebra of modules over posets](https://arxiv.org/pdf/2008.00063
 
 ## What a new language adds
 
-A language assigns each formula a truth value at every real grade. For instance, the exponential band has a finite description in RestrictedAnalytic, but [no finite family of polynomial regions can represent its support](subanalytic.md#why-polynomial-regions-cannot-describe-the-band). The [registry](../spec/languages/README.md) specifies how to add a language. A reader lists its [operations](../spec/capabilities.md) separately, since parsing a formula, testing membership and verifying order conditions are different problems.
+The exponential band has a finite description in RestrictedAnalytic. Its lower boundary follows $y=e^{-x}$ for $0\le x\le1$, so [no finite family of polynomial regions can represent its support](subanalytic.md#why-polynomial-regions-cannot-describe-the-band). A [new language](../spec/languages/README.md#defining-another-language) can describe more regions while keeping the same rule for how a matrix defines the spaces and maps.
 
 A finite description places a limit on what a language can express. The interval modules supported on $[a,a+1]$ have distinct supports as $a$ ranges over the reals, so there are uncountably many of them. There are only countably many finite text files. Even this family of intervals contains modules with no finite description in a fixed file language.
+
+[All guides and examples](../README.md#guides)

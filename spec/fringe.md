@@ -1,16 +1,8 @@
 # Fringe specification
 
-A `.fringe` file specifies a persistence module $M$ by a finite **fringe presentation**. The file gives a field $k$, an ordered list of real parameters, a matrix $A$ over $k$ and one region in parameter space for each column and each row of $A$. At each point in parameter space the regions select a submatrix. Its column span is the vector space assigned to that point. The rules in §1 determine how vectors map between these spaces.
+A `.fringe` file specifies a persistence module $M$ by a finite **fringe presentation**. The file gives a field $k$, an ordered list of real parameters, a matrix $A$ over $k$ and one region in parameter space for each column and each row of $A$. At each point in parameter space the regions select a submatrix. Its column span is the vector space assigned to that point. The [structure maps](#the-structure-map-between-grades) describe how vectors pass between these spaces.
 
-| Layer | Normative rules | What it determines |
-| --- | --- | --- |
-| Fringe core | This page and the [core grammar](fringe.ebnf) | How the field, order, regions and matrix determine the spaces and maps |
-| Region language | [Registry](languages/README.md), selected grammar and its semantics | Which formulas are legal and the exact sets they denote |
-| Implementation capabilities | [Conformance rules](capabilities.md) | What a reader can parse, evaluate, verify, encode or exchange and how to report a limitation |
-
-The default language describes semialgebraic regions defined over the rationals, including piecewise linear (PL) regions. An optional language describes a family of globally subanalytic regions. The core imposes order and overlap conditions on the regions (§5). The selected language determines which of those regions have finite descriptions (§3).
-
-Sections 1 through 7 and the rules linked in the table are normative. Worked examples illustrate the rules.
+Sections 1 through 7 and the [core grammar](fringe.ebnf) define the [records](#2-records), the [conditions for validity](#5-validity-and-exact-encoding) and the mathematical meaning of the file. The [selected region language](languages/README.md#selecting-a-language) defines the syntax and meaning of each formula. The default language, [PolynomialQQ](languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions. [RestrictedAnalytic](languages/restricted-analytic.md) adds a family of globally subanalytic regions.
 
 ## A complete file
 
@@ -97,7 +89,7 @@ At $p$ the map $\Phi$ is represented by $A_p$. For $p\le q$, the source extends 
 
 ## 2. Records
 
-A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The records fall into four parts and must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. After removing comments and blank lines, the first record must be the single word `fringe`. Apply the [grammar](fringe.ebnf) to logical records.
+A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The [four parts of the file](../README.md#the-four-parts-of-a-fringe-file) must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. The first record is the single word `fringe`. The [grammar](fringe.ebnf) applies to logical records after removing comments and blank lines.
 
 In the Record column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or a *formula*. An ellipsis indicates that a list can continue.
 
@@ -116,7 +108,7 @@ The [zero example](../examples/basic/zero.fringe) has no region definitions. The
 
 ### Names and keywords
 
-In `region early = 4*y < 1`, the keyword `region` starts a definition. The author chooses `early` as a name for the set and uses the parameter `y` declared by `parameters x y`. In `rows everywhere early`, the second name refers back to that definition. Renaming `early` in the definition and all its references leaves the module unchanged. A writer preserving the original [presentation](#7-interchange-and-conformance) must retain the names.
+In `region early = 4*y < 1`, the keyword `region` starts a definition. The author chooses `early` as a name for the set and uses the parameter `y` declared by `parameters x y`. In `rows everywhere early`, the second name refers back to that definition. Renaming `early` in the definition and all its references changes the [presentation](#7-interchange-and-conformance) while leaving the module unchanged.
 
 Some words are **keywords** only in particular positions. After `matrix` the only choices are `dense` and `sparse`. Where the grammar calls for a name, either word is legal. For example, after `region dense = true`, the line `rows dense` uses the region named `dense` while `matrix dense` still specifies how to read the entries.
 
@@ -134,9 +126,9 @@ Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCI
 
 ## 3. Exact formulas
 
-A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. This requirement concerns the meaning of a formula, even when a particular reader cannot compute that value. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
+A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
-The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ](languages/polynomial-qq.md). For [RestrictedAnalytic](languages/restricted-analytic.md), insert `requires fringe.restricted-analytic` after the parameters. See §6 for unknown or conflicting requirements.
+One [region language](languages/README.md#selecting-a-language) supplies the `formula` rule in the [core grammar](fringe.ebnf) for the entire document. The default is [PolynomialQQ](languages/polynomial-qq.md). To select [RestrictedAnalytic](languages/restricted-analytic.md), add `requires fringe.restricted-analytic` after the parameters. See [§6](#invalid-declarations-and-unknown-extensions) for unknown or conflicting requirements.
 
 | Formula | Where it is legal | Set described |
 | --- | --- | --- |
@@ -153,7 +145,7 @@ Part 3 fixes the matrix dimensions. With $m$ names after `rows` and $r$ after `c
 - After `matrix dense`, write exactly $m$ rows of $r$ scalars each, including zeros. List the rows and the entries within each row in the order given in part 3.
 - After `matrix sparse`, write the number $N$ of nonzero entries on the same line. Use an unsigned decimal integer with $0\le N\le mr$. Follow it with exactly $N$ records, in any order. Each record gives the row number, column number and value of one nonzero entry.
 
-The file finishes after the required matrix records. Ignore comments and blank lines when counting. Reject missing records, extra records and dense rows of the wrong length. Only whitespace and comments may follow the last record.
+The file finishes after the required matrix records. Comments and blank lines do not count as records. Missing records, extra records and dense rows of the wrong length make the file invalid. Only whitespace and comments may follow the last record.
 
 For example, the [opening file](#a-complete-file) has four nonzero entries. We can replace part 4 with the following lines.
 
@@ -168,25 +160,25 @@ matrix sparse 4
 
 In a sparse triple $(j,i,a)$, the row index $j$ must satisfy $1\le j\le m$ and the column index $i$ must satisfy $1\le i\le r$. The value $a$ goes in $A_{ji}$. For example, `1 2 1` puts 1 in the first row of the column corresponding to the second occurrence of `U` in `columns U U`.
 
-Reject indices outside these ranges, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
+In sparse form each listed position must be in range, occur only once and have a nonzero value in the field. Unlisted positions are zero.
 
 Write just `columns` or `rows` for an empty list. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
 
-Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers and reduce them modulo $p$. For example `-1` is 1 over $\mathbb F_2$. Check the prohibition of explicit sparse zeros after reduction.
+Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers interpreted modulo $p$. For example, `-1` is 1 over $\mathbb F_2$. Over $\mathbb F_3$, `6` represents zero, so it is valid in a [dense row](../examples/algebra/zero-matrix.fringe) and invalid in a [sparse triple](../conformance/invalid/sparse-zero.fringe).
 
 ## 5. Validity and exact encoding
 
-Both empty and universal sets satisfy both closure tests. An unused definition need not be monotone. Referencing the same name on both sides imposes both tests. A zero entry imposes no overlap test.
+A document is valid if and only if it follows the rules for [records](#2-records), [formulas](#3-exact-formulas), [matrices](#4-matrices) and [extensions](#6-versioning-and-extensions), and its regions satisfy all three conditions below.
 
-A parser checks the grammar, extension declarations, arithmetic, field, names, references and matrix layout. To report a **verified presentation**, a reader must also establish the following conditions.
+1. **Columns are active on upsets.** For each column $i$, if $p\le q$ and $p\in U_i$, then $q\in U_i$.
+2. **Rows are active on downsets.** For each row $j$, if $p\le q$ and $q\in D_j$, then $p\in D_j$.
+3. **Every nonzero entry has an overlap.** If $A_{ji}\ne0$, some real grade belongs to both $U_i$ and $D_j$.
 
-1. For each column there is no $p\le q$ with $p\in U_i$ and $q\notin U_i$.
-2. For each row there is no $p\le q$ with $q\in D_j$ and $p\notin D_j$.
-3. For each nonzero entry some real $p$ belongs to both corresponding regions.
+These conditions apply to the regions used by the matrix. An unused definition need not be monotone. A region used for both a row and a column must be both an upset and a downset. The empty set and the whole parameter space have both properties. A zero entry imposes no overlap condition.
 
-A violation makes the document invalid. Report **unsupported** for a missing operation and **unresolved** for an attempted check that reaches no decision. These [outcomes](capabilities.md) leave validity open.
+The formula `t^2 >= 1` is legal, but [using it for a column](../conformance/invalid/not-up.fringe) violates the first condition. Its region contains $-1$ and omits $0$.
 
-The overlap test ranges over the reals. Here we call the two regions `right` and `left`. They meet only at $\sqrt{2}$, so every rational sample misses the overlap.
+The third condition ranges over the reals. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the regions named `right` and `left` meet only at $\sqrt{2}$. Every rational sample misses the overlap, yet the presentation is valid.
 
 ```text
 fringe
@@ -237,34 +229,35 @@ The header `fringe` identifies the core defined here. Each `requires` record nam
 
 An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. The [registry](languages/README.md) lists the available region languages and their selection rules.
 
-### In what order does a reader check a file?
+### Invalid declarations and unknown extensions
 
-A reader may inspect the header or retain the original bytes without interpreting the body. To parse or verify a document, apply the following checks in order.
+The `requires` records form a single list after `parameters`. Their order has no effect. Each identifier may occur only once. The list may select at most one region language. Additional extensions may coexist only when their specifications define the combination. A record outside the core and the declared extensions is invalid.
 
-1. **Check the whole preamble.** Read all consecutive `requires` records after `parameters`, even after encountering an unfamiliar identifier. Check the syntax, field, parameter names and extension declarations. Any violation makes the file **invalid**. This includes repeating any identifier, known or unknown, or selecting two known region languages. The order of the declarations has no effect.
-2. **Check support.** If any requirement is unknown or the reader cannot use the declared combination for the requested operation, report **unsupported** and stop before interpreting the body. Never skip a requirement or replace an unfamiliar predicate with `false`.
-3. **Parse the body.** Use the selected language for all region definitions and check the assignments and matrix. A record outside the core and the declared extensions is invalid. A successful parse establishes that the file satisfies the structural rules.
-4. **For verification, check the geometry.** Establish the [closure and overlap conditions](#5-validity-and-exact-encoding) over the reals before reporting **verified**. Follow the [outcome rules](capabilities.md#outcomes) if a check cannot be completed.
+**An error in the preamble takes precedence over an unknown requirement.** The core rules for the entire preamble apply even when an identifier is unfamiliar. Understanding the body requires the meaning of every declared extension. Omitting an unknown requirement or assuming the default language can change the presentation.
 
-For example, suppose a reader does not recognize `org.example.restricted` in the following preamble.
-
-```text
-fringe
-field Q
-parameters t
-requires org.example.restricted
-```
-
-With [one declaration](../conformance/unsupported/required-extension.fringe) the preamble passes step 1 and the reader reports **unsupported** at step 2. With [the same declaration twice](../conformance/invalid/repeated-unknown.fringe) the reader reports **invalid** at step 1. Neither case requires interpreting a formula.
+For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` satisfies the core rules for declarations. A program unfamiliar with that extension cannot determine what the formulas mean. With [two occurrences](../conformance/invalid/repeated-unknown.fringe), the duplicate alone makes the file invalid.
 
 ### Changes to the core and extensions
 
 An incompatible change to the core requires a new header. An incompatible change to an extension requires a new identifier. This lets a reader determine which rules apply from the preamble alone. Corrections to examples and clarifications that preserve validity and meaning keep the same identifiers.
 
-An extension specification must define its grammar, mathematical domain, validity conditions, interactions with other extensions and expected outcomes for examples. It must say which operations can be decided exactly and how to report missing evidence. No file author can require a reader to run supplied code or fetch external resources to interpret a core document. A language may change how membership is expressed. It cannot redefine the meaning of a column, a row, a field element or a structure map.
+An extension specification defines its grammar, mathematical domain, validity conditions and interactions with other extensions. A [new region language](languages/README.md#defining-another-language) can change how membership is expressed. It cannot redefine a column, a row, a field element or a structure map. Interpreting a core document requires no external resources or code supplied by the file author.
 
 ## 7. Interchange and conformance
 
-A document specifies a single source presentation. To preserve it, a writer must retain the selected language, all required extension identifiers, ordered parameter names, region names and sets, both ordered lists including repetitions, the field and every matrix value. It may change comments, whitespace, arithmetic expressions, fraction reduction and matrix storage. There is no canonical byte serialization. Changing the presentation data can give a different presentation of the same module.
+Two files specify the same **presentation** if and only if they agree on the following data.
 
-Readers must state their supported languages, operations and limits under the [capability rules](capabilities.md). A parser can return structural data. A verifier must meet §5 before reporting success. An evaluator working with verified inputs must implement §1, including maps and exact boundary behavior. Report a partial list of signatures as incomplete. The [conformance corpus](../conformance/README.md) pairs test files with expected outcomes.
+1. The field, ordered parameter names, selected region language and set of required extensions.
+2. Every region name and the set it denotes, including unused definitions.
+3. The column and row lists, including their order and repetitions.
+4. Every matrix entry as an element of the field.
+
+Comments, spacing, equivalent formulas, fraction reduction and the choice of dense or sparse storage can vary. For example, [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe) gives $4$ in row 2, column 2, where [three-births.fringe](../examples/algebra/three-births.fringe) gives $-1$. These are the same element of $\mathbb F_5$, so the presentations agree.
+
+In [split-overlap.fringe](../examples/pl/split-overlap.fringe), replacing $7$ with $1$ changes the presentation. Both scalars span $\mathbb Q$ wherever the entry is active, so the module stays the same.
+
+### Implementations
+
+An implementation may support any subset of the region languages and operations described here. For every document it interprets, the meaning of the supported records and formulas is determined by this specification. An implementation cannot infer that a document is invalid solely because it lacks support for a required extension or cannot establish a mathematical condition.
+
+The [conformance guide](../conformance/README.md) gives examples for checking individual operations, including [whether writing a file preserves the presentation](../conformance/README.md#checking-a-file-after-writing-it).
