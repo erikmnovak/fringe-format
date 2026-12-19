@@ -99,6 +99,8 @@ matrix dense
 
 How large is $A$? Part 2 defines three regions. In part 3, `columns U U` gives **two columns** because each occurrence of `U` counts separately. The two names in `rows everywhere early` give two rows. Thus $A$ is a $2\times 2$ matrix whose columns differ in the second row.
 
+Why these entries? We want the two columns to agree and remain nonzero when only the first row is active. We therefore put $1$ in both entries of that row. With this choice, the columns of $A$ are linearly independent exactly when their second coordinates differ. Over $\mathbb Q$ we choose $1$ and $-1$.
+
 At $p=(-1/4,1/16)$ we have $x\ge-1$, $y=x^2\ge0$ and $4y<1$, so both columns and both rows are active. The two columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$ because the determinant is $-2$. At $q=(0,1/4)$ both columns are still active, but $4y=1$ excludes the second row. Each column now consists of the single entry 1, so $M_q=\mathbb Q$.
 
 ![The left panel gives the dimension at each point. The matrices on the right show how deleting the second coordinate sends both columns at p to 1 at q.](diagrams/two-columns.svg)
