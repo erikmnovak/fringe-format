@@ -70,4 +70,4 @@ The real analytic identity theorem extends the equality to all real $x$. Write $
 
 In [cosine.fringe](../examples/subanalytic/cosine.fringe) the column region is empty for $x<0$, requires $y\ge\cos x$ for $0\le x\le1$ and accepts every $y$ for $x>1$. The last case follows from the clause `x > 1`. At $(1,0)$ the column is inactive since $\cos 1>0$, whereas at $(2,0)$ it is active. The matrix acts over $\mathbb F_2$ and the region conditions use real numbers.
 
-[All guides and examples](../README.md#guides)
+[All guides](../README.md#guides) · [Example collection](../examples/README.md)

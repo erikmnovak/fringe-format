@@ -2,7 +2,7 @@
 
 A `.fringe` file describes a multiparameter persistence module. It gives a **fringe presentation** consisting of a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
 
-The **[Fringe specification](spec/fringe.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes.
+The **[Fringe specification](spec/fringe.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes. The **[example collection](examples/README.md)** contains complete `.fringe` files and explains what to check in each one.
 
 ## The four parts of a Fringe file
 
@@ -144,9 +144,8 @@ The [region language registry](spec/languages/README.md) lists the grammars and 
 
 ## Guides
 
-| Question | Guide or example |
+| Question | Guide |
 | --- | --- |
-| Where can I find complete `.fringe` files? | [Examples and what to check in each file](examples/README.md) |
 | How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |

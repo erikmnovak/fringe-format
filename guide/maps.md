@@ -46,4 +46,4 @@ B_q T=P_{pq} B_p.
 
 Each column on the right belongs to $M_q$ and hence has unique coordinates in the basis $B_q$. Those coordinates form the corresponding column of $T$. If we need only the rank, the projected columns of $A_p$ span the image of the map, so its rank is the rank of $A[J_q,I_p]$ over $k$.
 
-[All guides and examples](../README.md#guides)
+[All guides](../README.md#guides) · [Example collection](../examples/README.md)
