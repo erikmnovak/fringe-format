@@ -6,14 +6,14 @@ Compare [two-columns.fringe](semialgebraic/two-columns.fringe) with [sparse.frin
 
 ## Which words can I change?
 
-You choose the [names](../spec/fringe-1.md#names-and-keywords) after `parameters` and `region`. To rename a parameter or region, change its declaration and every reference to it in that file.
+You choose the [names](../spec/fringe.md#names-and-keywords) after `parameters` and `region`. To rename a parameter or region, change its declaration and every reference to it in that file.
 
 | Line from an example | Names you choose or reuse | Words with fixed meanings here |
 | --- | --- | --- |
 | `fringe` | None | Begins the presentation. |
 | `field Q` | None | `field` selects the matrix field. `Q` means the rational numbers. |
 | `parameters t` | Choose `t` for the parameter. | `parameters` declares the coordinates. |
-| `requires fringe.restricted-analytic` | None | `requires` introduces the identifier for [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md). |
+| `requires fringe.restricted-analytic` | None | `requires` introduces the identifier for [RestrictedAnalytic](../spec/languages/restricted-analytic.md). |
 | `region born = t >= 0` | Choose `born` and reuse `t`. | `region` starts a definition. |
 | `region everywhere = true` | Choose `everywhere`. | `true` includes every grade. |
 | `columns born` | Refer to `born`. | `columns` assigns regions to columns in order. |
@@ -54,7 +54,7 @@ For the irrational example, write a first bit equal to 1 when the column is acti
 
 ## Use restricted analytic functions
 
-The [worked example](../guide/subanalytic.md) derives the dimensions and map ranks for these [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md) regions.
+The [worked example](../guide/subanalytic.md) derives the dimensions and map ranks for these [RestrictedAnalytic](../spec/languages/restricted-analytic.md) regions.
 
 | File | What to check |
 | --- | --- |

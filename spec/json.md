@@ -1,12 +1,12 @@
 # GeometricFringe JSON companion
 
-The JSON companion represents a [Fringe presentation](fringe-1.md#1-mathematical-meaning) with polynomial regions. It records parameter order through the positions of exponents in each monomial. For `parameters x y`, the vector `[2, 0]` denotes $x^2y^0=x^2$. The JSON file retains the two positions and omits the names `x` and `y`.
+The JSON companion represents a [Fringe presentation](fringe.md#1-mathematical-meaning) with polynomial regions. It records parameter order through the positions of exponents in each monomial. For `parameters x y`, the vector `[2, 0]` denotes $x^2y^0=x^2$. The JSON file retains the two positions and omits the names `x` and `y`.
 
-Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with [two-columns.json](../examples/interop/two-columns.json). The [schema](geometric-fringe.schema.json) fixes the keys `regions`, `ups` and `downs`. Inside `regions`, the keys `U`, `everywhere` and `early` are the names chosen in the Fringe file. The arrays `ups` and `downs` refer to those names. A complete reader also enforces the constraints below and the [geometry rules](fringe-1.md#5-validity-and-exact-encoding).
+Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with [two-columns.json](../examples/interop/two-columns.json). The [schema](geometric-fringe.schema.json) fixes the keys `regions`, `ups` and `downs`. Inside `regions`, the keys `U`, `everywhere` and `early` are the names chosen in the Fringe file. The arrays `ups` and `downs` refer to those names. A complete reader also enforces the constraints below and the [geometry rules](fringe.md#5-validity-and-exact-encoding).
 
 ## Region language boundary
 
-This schema and its coefficient arrays are specific to [PolynomialQQ](languages/polynomial-qq-1.md). Version 1 of the JSON schema cannot express a `requires` record. An exporter must report unsupported for [RestrictedAnalytic](languages/restricted-analytic-1.md) or an unknown language. It cannot drop functions or quantifiers, omit a requirement or insert sampled polynomials. A separately justified conversion may first produce a new PolynomialQQ presentation.
+This schema and its coefficient arrays are specific to [PolynomialQQ](languages/polynomial-qq.md). Version 1 of the JSON schema cannot express a `requires` record. An exporter must report unsupported for [RestrictedAnalytic](languages/restricted-analytic.md) or an unknown language. It cannot drop functions or quantifiers, omit a requirement or insert sampled polynomials. A separately justified conversion may first produce a new PolynomialQQ presentation.
 
 ## Document shape
 
@@ -30,7 +30,7 @@ A polynomial is an array of distinct terms `[coefficient, exponents]`. Each coef
 {"ge": [["1/1", [0, 1]], ["-1/1", [2, 0]]]}
 ```
 
-The polynomial here is $y-x^2$. The key `ge` requires $y-x^2\ge0$. A reader checks [order closure](fringe-1.md#5-validity-and-exact-encoding) on the entire region formula in which this comparison occurs.
+The polynomial here is $y-x^2$. The key `ge` requires $y-x^2\ge0$. A reader checks [order closure](fringe.md#5-validity-and-exact-encoding) on the entire region formula in which this comparison occurs.
 
 ## Matrix positions
 
@@ -40,7 +40,7 @@ Number rows and columns from **1** in both JSON and Fringe text. The first array
 {"columns": [[[1, "1/1"], [2, "1/1"]], [[1, "1/1"], [2, "-1/1"]]]}
 ```
 
-To write [sparse Fringe text](fringe-1.md#4-matrices), add the lengths of the column arrays to get the number of nonzero entries. Here the two arrays have two pairs each, so part 4 begins with `matrix sparse 4`. The pair `[1, "1/1"]` in the second column becomes `1 2 1`. The first number gives the row, the second gives the column and the third gives the coefficient.
+To write [sparse Fringe text](fringe.md#4-matrices), add the lengths of the column arrays to get the number of nonzero entries. Here the two arrays have two pairs each, so part 4 begins with `matrix sparse 4`. The pair `[1, "1/1"]` in the second column becomes `1 2 1`. The first number gives the row, the second gives the column and the third gives the coefficient.
 
 ## What survives a conversion
 

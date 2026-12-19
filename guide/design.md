@@ -2,7 +2,7 @@
 
 ## The object to exchange
 
-Why does the [definition of a fringe presentation](../spec/fringe-1.md#the-fringe-presentation) use an image? A column gives a vector at each grade in its region. A row gives one coordinate of those vectors at the grades in its own region. At a grade $p$ (a tuple of parameter values), select the columns and rows whose regions contain $p$. Two linear combinations of these columns give the same vector precisely when they agree in all the selected coordinates.
+Why does the [definition of a fringe presentation](../spec/fringe.md#the-fringe-presentation) use an image? A column gives a vector at each grade in its region. A row gives one coordinate of those vectors at the grades in its own region. At a grade $p$ (a tuple of parameter values), select the columns and rows whose regions contain $p$. Two linear combinations of these columns give the same vector precisely when they agree in all the selected coordinates.
 
 If $A_p$ is the matrix restricted to these rows and columns, the coefficient tuples that represent zero form its kernel. Passing from a coefficient tuple $u$ to $A_pu$ therefore identifies the quotient of the coefficient space by this kernel with the column span of $A_p$. This explains which relations the image enforces. In the [merge example](scc2020.md#a-merge-expressed-twice) two independent vectors become equal when we delete the only coordinate in which they differ.
 
@@ -10,7 +10,7 @@ Ezra Miller defines a fringe presentation in [Data structures for real multipara
 
 ## Analytic regions and tameness
 
-[RestrictedAnalytic](../spec/languages/restricted-analytic-1.md) gives three restricted functions a precise meaning on and off the closed interval $[-1,1]$. It also includes real quantification. Each operation is definable in the real field expanded by restricted analytic functions. The definable sets of that structure are the globally subanalytic sets. See [Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for the restriction convention and the identification.
+[RestrictedAnalytic](../spec/languages/restricted-analytic.md) gives three restricted functions a precise meaning on and off the closed interval $[-1,1]$. It also includes real quantification. Each operation is definable in the real field expanded by restricted analytic functions. The definable sets of that structure are the globally subanalytic sets. See [Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for the restriction convention and the identification.
 
 A [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels) assigns a label to every grade so that finitely many spaces and maps recover the module. For the [exponential band](subanalytic.md) we record membership in the column region and nonmembership in the row region. These two bits suffice. For any finite presentation with $r$ columns and $m$ rows the same construction uses $r+m$ bits, even when the support is unbounded.
 

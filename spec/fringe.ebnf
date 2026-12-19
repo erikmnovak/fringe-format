@@ -32,9 +32,9 @@ sparse       ::= 'matrix' H 'sparse' H natural EOL
 scalar       ::= ('+' | '-')? natural ('/' positive)?
 
 /* The formula production is supplied by the selected language.
-   Default: languages/polynomial-qq-1.ebnf.
+   Default: languages/polynomial-qq.ebnf.
    The record 'requires fringe.restricted-analytic' adds the rules in
-   languages/restricted-analytic-1.ebnf. See languages/README.md. */
+   languages/restricted-analytic.ebnf. See languages/README.md. */
 
 name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */
 natural      ::= [0-9]+

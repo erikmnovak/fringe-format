@@ -4,7 +4,7 @@ A `.fringe` file specifies a persistence module $M$ by a finite **fringe present
 
 | Layer | Normative rules | What it determines |
 | --- | --- | --- |
-| Fringe core | This page and the [core grammar](fringe-1.ebnf) | How the field, order, regions and matrix determine the spaces and maps |
+| Fringe core | This page and the [core grammar](fringe.ebnf) | How the field, order, regions and matrix determine the spaces and maps |
 | Region language | [Registry](languages/README.md), selected grammar and its semantics | Which formulas are legal and the exact sets they denote |
 | Implementation capabilities | [Conformance rules](capabilities.md) | What a reader can parse, evaluate, verify, encode or exchange and how to report a limitation |
 
@@ -97,7 +97,7 @@ At $p$ the map $\Phi$ is represented by $A_p$. For $p\le q$, the source extends 
 
 ## 2. Records
 
-A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The records fall into four parts and must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. After removing comments and blank lines, the first record must be the single word `fringe`. Apply the [grammar](fringe-1.ebnf) to logical records.
+A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The records fall into four parts and must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. After removing comments and blank lines, the first record must be the single word `fringe`. Apply the [grammar](fringe.ebnf) to logical records.
 
 In the Record column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or a *formula*. An ellipsis indicates that a list can continue.
 
@@ -136,7 +136,7 @@ Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCI
 
 A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. This requirement concerns the meaning of a formula, even when a particular reader cannot compute that value. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
-The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe-1.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ](languages/polynomial-qq-1.md). For [RestrictedAnalytic](languages/restricted-analytic-1.md), insert `requires fringe.restricted-analytic` after the parameters. See §6 for unknown or conflicting requirements.
+The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ](languages/polynomial-qq.md). For [RestrictedAnalytic](languages/restricted-analytic.md), insert `requires fringe.restricted-analytic` after the parameters. See §6 for unknown or conflicting requirements.
 
 | Formula | Where it is legal | Set described |
 | --- | --- | --- |
@@ -233,7 +233,7 @@ There are at most $2^{r+m}$ signatures. To list exactly those that occur, one mu
 
 ## 6. Versioning and extensions
 
-The header `fringe` identifies the core defined here. Each `requires` record names one extension by its identifier. For example, `requires fringe.restricted-analytic` selects the [RestrictedAnalytic language](languages/restricted-analytic-1.md). Version numbers belong to the specifications and do not appear in either record.
+The header `fringe` identifies the core defined here. Each `requires` record names one extension by its identifier. For example, `requires fringe.restricted-analytic` selects the [RestrictedAnalytic language](languages/restricted-analytic.md). Version numbers belong to the specifications and do not appear in either record.
 
 An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. Repeating an identifier or selecting two known region languages makes a file invalid. The [registry](languages/README.md) lists the available region languages and their selection rules.
 

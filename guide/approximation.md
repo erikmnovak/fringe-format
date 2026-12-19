@@ -2,7 +2,7 @@
 
 What is the distance between the modules before and after we replace a parabolic arc by two line segments? In [parabola.fringe](../examples/semialgebraic/parabola.fringe) the column region $U$ consists of points $(x,y)$ with $-1\le x\le0$ and $y\ge x^2$, together with the quadrant $x,y\ge0$. In [chords.fringe](../examples/comparison/chords.fringe) the region $V$ replaces the curved boundary by the chords through $(-1,1)$, $(-1/2,1/4)$ and $(0,0)$.
 
-The files use `columns U` and `columns V`, respectively. We chose different [region names](../spec/fringe-1.md#names-and-keywords) to keep track of the two sets. The comparison matches columns by position, so it would give the same result if both files called their column region `U`.
+The files use `columns U` and `columns V`, respectively. We chose different [region names](../spec/fringe.md#names-and-keywords) to keep track of the two sets. The comparison matches columns by position, so it would give the same result if both files called their column region `U`.
 
 Both files have matrix $[1]$ over $\mathbb Q$ and one row whose region is the entire plane. Each grade $p=(x,y)$ in $U$ gives the first module $M$ the space $M_p=\mathbb Q$, since the column of $[1]$ spans $\mathbb Q$. Outside $U$ no column is active, so $M_p=0$. The second module $N$ follows the same rule on $V$. For $p\le q$ coordinatewise, write $M(p\le q)$ for the structure map from $M_p$ to $M_q$, and likewise for $N$. Within either region these maps are identities.
 
@@ -21,7 +21,7 @@ The **diagonal interleaving distance** is the infimum of the $\varepsilon$ for w
 
 ## Why matching regions suffices
 
-Consider any two [fringe presentations](../spec/fringe-1.md#1-mathematical-meaning) on the same ordered parameter space with the same field and matrix. Match the columns by position and do the same for the rows. Write $U_i,D_j$ for the column and row regions of $M$, and $V_i,E_j$ for those of $N$. Write $S+e$ for the set of $p+e$ with $p\in S$, and likewise for $S-e$.
+Consider any two [fringe presentations](../spec/fringe.md#1-mathematical-meaning) on the same ordered parameter space with the same field and matrix. Match the columns by position and do the same for the rows. Write $U_i,D_j$ for the column and row regions of $M$, and $V_i,E_j$ for those of $N$. Write $S+e$ for the set of $p+e$ with $p\in S$, and likewise for $S-e$.
 
 Check these inclusions for every column and row.
 

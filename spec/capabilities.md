@@ -7,13 +7,13 @@ A reader is a program that interprets a `.fringe` file. For each [region languag
 | Operation | A successful implementation establishes |
 | --- | --- |
 | Inspect header | Recognizes the `fringe` identifier and reports any declared requirements. |
-| Parse | Understands the selected grammar. Checks names, binding, field, [matrix dimensions and entry counts](fringe-1.md#4-matrices) and all other structural rules. Preserves enough data to interpret the document. |
-| Verify | Establishes every closure condition and required nonempty intersection in [§5](fringe-1.md#5-validity-and-exact-encoding) over the entire real domain. |
-| Evaluate | At a grade $p$ (the supplied parameter values), determines which regions contain $p$. Returns the requested row and column indices or the [column span](fringe-1.md#the-vector-space-at-a-grade). States how the coordinates are represented. |
-| Compute a map | For $p\le q$ coordinatewise, returns the [structure map](fringe-1.md#the-structure-map-between-grades) $M_p\to M_q$ or a requested quantity such as its rank. Incomparable grades have no structure map. |
-| Encode | Supplies a [finite encoding](fringe-1.md#a-finite-encoding), including the assignment from each grade to a label. Its spaces and maps recover the module. |
+| Parse | Understands the selected grammar. Checks names, binding, field, [matrix dimensions and entry counts](fringe.md#4-matrices) and all other structural rules. Preserves enough data to interpret the document. |
+| Verify | Establishes every closure condition and required nonempty intersection in [§5](fringe.md#5-validity-and-exact-encoding) over the entire real domain. |
+| Evaluate | At a grade $p$ (the supplied parameter values), determines which regions contain $p$. Returns the requested row and column indices or the [column span](fringe.md#the-vector-space-at-a-grade). States how the coordinates are represented. |
+| Compute a map | For $p\le q$ coordinatewise, returns the [structure map](fringe.md#the-structure-map-between-grades) $M_p\to M_q$ or a requested quantity such as its rank. Incomparable grades have no structure map. |
+| Encode | Supplies a [finite encoding](fringe.md#a-finite-encoding), including the assignment from each grade to a label. Its spaces and maps recover the module. |
 | Compare | Decides the stated criterion on the specified domain and shift. Failure of the [region inclusions](../guide/approximation.md#why-matching-regions-suffices) alone does not rule out an interleaving. |
-| Exchange | Preserves the data required by [§7](fringe-1.md#7-interchange-and-conformance), or declares the precise losses of a separate conversion. |
+| Exchange | Preserves the data required by [§7](fringe.md#7-interchange-and-conformance), or declares the precise losses of a separate conversion. |
 
 A reader may offer any subset of these operations. It must state the supported languages, operations and relevant limits. Report success only for operations performed. A local query on an unverified input assumes the presentation is valid. Verification requires checking the conditions over the entire real domain.
 

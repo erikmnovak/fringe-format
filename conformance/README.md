@@ -35,7 +35,7 @@ Open [queries.json](expected/queries.json) and find `basic/interval`. That name 
 
 Each quoted string gives a **grade**, one value per parameter in the order listed in the file. For `parameters x y`, `"-1/4,1/16"` means $x=-1/4$ and $y=1/16$. In `at`, the number after the grade is the dimension of the vector space there. In `maps`, the number after the two grades is the rank of the map from the first to the second, meaning the dimension of its image.
 
-To check how your reader handles [names and keywords](../spec/fringe-1.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers must stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still tells the reader to expect every entry by row.
+To check how your reader handles [names and keywords](../spec/fringe.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers must stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still tells the reader to expect every entry by row.
 
 For examples that declare `requires fringe.restricted-analytic`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
 
@@ -44,7 +44,7 @@ For examples that declare `requires fringe.restricted-analytic`, use [restricted
 [rejections.json](rejections.json) gives the reason for each file in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/). Paths start in this directory. Your error messages can use different wording.
 
 - `parse_invalid` covers mistakes your program can catch while reading the file, such as a repeated index or a dense row with too few entries.
-- `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe-1.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
+- `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
 - `unsupported` covers the [unrecognized extension](unsupported/required-extension.fringe). Compare it with [double-requirement.fringe](analytic-invalid/double-requirement.fringe), which is invalid because it declares the same identifier twice.
 
 In [reference.fringe](invalid/reference.fringe) the line `columns missing` refers to a region the file never defines. In [region-twice.fringe](invalid/region-twice.fringe) the file defines `born` twice. A parser must catch both errors.

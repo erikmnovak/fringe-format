@@ -1,8 +1,8 @@
 # RestrictedAnalytic
 
-RestrictedAnalytic extends [PolynomialQQ](polynomial-qq-1.md) with restricted exponential, sine and cosine functions and with quantification over real variables. A **grade** gives one real value for each parameter in the file. Each formula describes a [globally subanalytic set](#mathematical-scope) consisting of the grades at which the formula is true.
+RestrictedAnalytic extends [PolynomialQQ](polynomial-qq.md) with restricted exponential, sine and cosine functions and with quantification over real variables. A **grade** gives one real value for each parameter in the file. Each formula describes a [globally subanalytic set](#mathematical-scope) consisting of the grades at which the formula is true.
 
-Select it for the whole file by placing `requires fringe.restricted-analytic` immediately after `parameters`. Combine the [core grammar](../fringe-1.ebnf) with the [polynomial productions](polynomial-qq-1.ebnf) and the [additional productions](restricted-analytic-1.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
+Select it for the whole file by placing `requires fringe.restricted-analytic` immediately after `parameters`. Combine the [core grammar](../fringe.ebnf) with the [polynomial productions](polynomial-qq.ebnf) and the [additional productions](restricted-analytic.ebnf). Operators, exact rational literals and precedence retain their existing meaning. A call to a restricted function can occur wherever the base grammar allows a primary expression, including as the argument of another function. Division remains limited to positive integer literals.
 
 ## Restricted functions
 
@@ -28,7 +28,7 @@ For example, `exists(t, t^2 == 2 and t > 0 and t <= x)` is equivalent to `x >= 0
 
 ## A complete file
 
-We chose `x` and `y` as parameter names, `birth` and `cap` as [region names](../fringe-1.md#names-and-keywords), and `t` as the local variable in `exists`. The language defines the meaning of `exists` and `rexp`. The core keyword `dense` specifies that the matrix lists every entry by row.
+We chose `x` and `y` as parameter names, `birth` and `cap` as [region names](../fringe.md#names-and-keywords), and `t` as the local variable in `exists`. The language defines the meaning of `exists` and `rexp`. The core keyword `dense` specifies that the matrix lists every entry by row.
 
 ```text
 # 1. Preamble
@@ -63,7 +63,7 @@ The full structure $\mathbb R_{\mathrm{an}}$ allows all restricted analytic func
 
 ## Verification and exchange
 
-To prove that the column region is upward closed, observe that increasing $x$ or $y$ preserves both inequalities for the same witness $t$. The [worked example](../../guide/subanalytic.md) checks the row and overlap as well. These are the three [core conditions](../fringe-1.md#5-validity-and-exact-encoding).
+To prove that the column region is upward closed, observe that increasing $x$ or $y$ preserves both inequalities for the same witness $t$. The [worked example](../../guide/subanalytic.md) checks the row and overlap as well. These are the three [core conditions](../fringe.md#5-validity-and-exact-encoding).
 
 Use exact arguments for verification. For example, a rigorous upper bound below zero proves that a difference is negative. A bound that includes both zero and nonzero values leaves equality undecided. Report `unsupported` for a missing capability and `unresolved` for an inconclusive attempt under the [capability rules](../capabilities.md).
 

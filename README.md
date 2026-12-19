@@ -2,7 +2,7 @@
 
 A `.fringe` file describes a multiparameter persistence module. It gives a **fringe presentation** consisting of a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
 
-The **[Fringe specification](spec/fringe-1.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes.
+The **[Fringe specification](spec/fringe.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes.
 
 ## The four parts of a Fringe file
 
@@ -15,7 +15,7 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 | 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For sparse form, write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
 
-In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe-1.md#names-and-keywords).
+In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe.md#names-and-keywords).
 
 A `#` starts a comment. You can omit the numbered headings and blank lines. Keep the four parts in order.
 
@@ -113,11 +113,11 @@ Here $p\le q$ and the map is $(a,b)\mapsto a$. It sends both $(1,1)$ and $(1,-1)
 
 ## Language specifications
 
-Every file uses the [Fringe core](spec/fringe-1.md) and one **region language**. The core determines how the matrix and regions define the module. The [core grammar](spec/fringe-1.ebnf) specifies which records appear in the file and in what order. The region language determines which formulas can follow `=` in a `region` record and which grades satisfy each formula.
+Every file uses the [Fringe core](spec/fringe.md) and one **region language**. The core determines how the matrix and regions define the module. The [core grammar](spec/fringe.ebnf) specifies which records appear in the file and in what order. The region language determines which formulas can follow `=` in a `region` record and which grades satisfy each formula.
 
-In `region early = 4*y < 1`, the core identifies `early` as the name of the region. The default language, [PolynomialQQ](spec/languages/polynomial-qq-1.md), interprets `4*y < 1` as the set of points $(x,y)$ with $y<1/4$. Its formulas describe semialgebraic regions over the rationals, including piecewise linear regions.
+In `region early = 4*y < 1`, the core identifies `early` as the name of the region. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), interprets `4*y < 1` as the set of points $(x,y)$ with $y<1/4$. Its formulas describe semialgebraic regions over the rationals, including piecewise linear regions.
 
-A [language extension](spec/fringe-1.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line at the end of the preamble selects this language for every region definition. The excerpt below shows where the first part ends and the second begins.
+A [language extension](spec/fringe.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line at the end of the preamble selects this language for every region definition. The excerpt below shows where the first part ends and the second begins.
 
 ```text
 parameters x y
@@ -150,7 +150,7 @@ The [conformance guide](conformance/README.md) shows how to check your reader’
 
 ## Contributing
 
-To propose a new [region language](spec/languages/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe-1.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
+To propose a new [region language](spec/languages/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
 
 ## License
 

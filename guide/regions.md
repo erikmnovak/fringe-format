@@ -11,7 +11,7 @@ At $p\in U\cap D$ the matrix $[1]$ maps the coefficient field onto itself. Elsew
 
 ![Three supports. A staircase cut off by a square, a diagonal strip with its upper edge excluded, and a region between a hyperbola and a line.](../diagrams/regions.svg)
 
-We use $U$ and $D$ for the two regions in all three pictures. In a file you can [choose their names](../spec/fringe-1.md#names-and-keywords). The staircase file calls them `stair` and `cap`. The lines `columns stair` and `rows cap` assign them to the column and row.
+We use $U$ and $D$ for the two regions in all three pictures. In a file you can [choose their names](../spec/fringe.md#names-and-keywords). The staircase file calls them `stair` and `cap`. The lines `columns stair` and `rows cap` assign them to the column and row.
 
 | File | Column region $U$ | Row region $D$ |
 | --- | --- | --- |
