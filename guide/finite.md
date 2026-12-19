@@ -85,7 +85,7 @@ region E = down(1)
 
 Follow the second column again. It starts at vertex 4, reaches 3 and survives at 2. It maps to zero at 1. The assignment `columns U V` still puts region `V` in the second position. The 4 in `up(4)` identifies the vertex that generates the region. The matrix still has just two columns.
 
-What happens if we increase `vertices 5` to `vertices 20000` and leave everything else alone? Each of the 19,995 additional vertices is isolated. None belongs to any of these four regions, so each carries the zero space. An isolated vertex can also carry a nonzero space. In [indexed-20000.fringe](../examples/finite/indexed-20000.fringe), both `up(20000, 27)` and `down(1, 27)` contain 27 because each lists it as a generator. The sole matrix entry is 1, so the space at 27 has dimension one.
+Changing `vertices 5` to `vertices 20000` adds 19,995 isolated vertices. None belongs to any of the four regions, so each carries the zero space. The [guide to writing large presentations](compact.md#what-does-the-vertex-count-tell-us) shows how to give an isolated vertex a nonzero space.
 
 ## Numbering a grid
 
@@ -124,7 +124,7 @@ Each [family](../spec/fringe.md#families-of-regions) defines six regions. We use
 
 At vertex 2 the first two columns are active and all three rows remain. The columns are $(2,0,0)$ and $(0,3,0)$. Moving to 3 drops row 1 but keeps rows 2 and 3, so the second vector maps to $(3,0)$. Moving to 5 keeps only row 3, so both vectors map to zero. The space at 5 still has dimension one because column 3 supplies $-1/2$ there. There is no map from 2 to 4 since the second coordinate would decrease.
 
-Compare the file above with [the same order written using two chains](../examples/finite/grid-generators.fringe) and [the seven generating pairs and twelve regions](../examples/finite/grid-expanded.fringe). All three files assign the same regions to the same matrix positions, including `U_4` at column 3. The [answer key](../conformance/README.md#checking-compact-presentations) also checks the six regions that no column or row uses.
+Compare the file above with [the same order written using two chains](compact.md#when-only-part-of-the-order-follows-a-pattern) and [the seven generating pairs and twelve regions](../examples/finite/grid-expanded.fringe). All three files assign the same regions to the same matrix positions, including `U_4` at column 3. The [answer key](../conformance/README.md#checking-compact-presentations) also checks the six regions that no column or row uses.
 
 ## Two paths with the same endpoints
 

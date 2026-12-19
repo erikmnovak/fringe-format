@@ -19,7 +19,7 @@ In [empty-lists.fringe](finite/empty-lists.fringe) all three lists are empty. Th
 
 ## Write repeated assignments and structured matrices
 
-Compare the [two chains](../README.md#one-column-and-one-row-per-vertex) first. They use the same field, order and identity matrix of size 20,000. Which diagonal entries remain at vertex 3?
+Compare the [two chains](../guide/compact.md#one-column-and-one-row-per-vertex) first. They use the same field, order and identity matrix of size 20,000. Which diagonal entries remain at vertex 3?
 
 | File | What to check |
 | --- | --- |
@@ -28,7 +28,7 @@ Compare the [two chains](../README.md#one-column-and-one-row-per-vertex) first. 
 | [family-order.fringe](finite/family-order.fringe) | The selection `U[02..3]*2` repeats the two members together. At vertex 2 columns 1, 3 and 5 are active. |
 | [empty-chain.fringe](finite/empty-chain.fringe) | Both families are empty. As in [empty-lists.fringe](finite/empty-lists.fringe), the matrix has size $0\times0$. |
 
-The [matrix forms](../spec/fringe.md#matrices) work on every grading domain. Compare the entries in the declared field, including any zeros.
+The [guide to choosing a matrix form](../guide/compact.md#choosing-a-matrix-form) applies to every grading domain. Compare the entries in the declared field, including any zeros.
 
 | File | What to check |
 | --- | --- |

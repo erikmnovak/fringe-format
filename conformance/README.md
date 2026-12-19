@@ -60,7 +60,7 @@ Reject a [name collision](finite-invalid/family-collision.fringe), [unequal rang
 
 ### Checking the two large chains
 
-For [chain-20000.fringe](../examples/finite/chain-20000.fringe) and [constant-20000.fringe](../examples/finite/constant-20000.fringe), [chains.json](answer-keys/chains.json) gives uniform results for all vertices and comparisons. Use this key in place of `finite.json` for these two files. Both orders are $1<2<\cdots<20000$, with $199{,}990{,}000$ strict comparisons.
+For [chain-20000.fringe](../examples/finite/chain-20000.fringe) and [constant-20000.fringe](../examples/finite/constant-20000.fringe), [chains.json](answer-keys/chains.json) gives uniform results for all vertices and comparisons. Use this key in place of `finite.json` for these [two presentations](../guide/compact.md#one-column-and-one-row-per-vertex). Both orders are $1<2<\cdots<20000$, with $199{,}990{,}000$ strict comparisons.
 
 | Key | What to compare |
 | --- | --- |
@@ -84,7 +84,9 @@ Keep `vertices 20000` in [chain-20000.fringe](../examples/finite/chain-20000.fri
 
 For a coordinate of size $n$, there are $n(n+1)/2$ choices of two values in weakly increasing order. Multiply these counts over the coordinates and subtract the 20,000 equal pairs. At every vertex $p$ only diagonal entry $(p,p)$ survives, since $i\le p\le i$ forces $i=p$. Thus every strict map still has rank zero. Check incomparability separately. For example, in the first grid there is no map from 200 to 201.
 
-To test multiplicities, define `U`, `V`, `W`, `D` and `E` as `true` in place of the two families. Write `columns U*5000 V*10000 W*5000` and `rows D*15000 E*5000`. The matrix still has 20,000 rows and columns. At position 15,000 the column uses `V` and the row uses `D`. At position 15,001 they use `W` and `E`.\n\nTo test a selection that skips a range, replace the last three records in the original chain file with `columns U[1..5000] U[10001..20000]`, `rows D[1..15000]` and `matrix sparse 0`. Both lists have length 15,000. Column 5,001 uses `U_10001` and row 5,001 uses `D_5001`. Keeping `matrix identity` would give a nonzero entry there, but the two regions are disjoint.
+To test multiplicities, define `U`, `V`, `W`, `D` and `E` as `true` in place of the two families. Write `columns U*5000 V*10000 W*5000` and `rows D*15000 E*5000`. The matrix still has 20,000 rows and columns. At position 15,000 the column uses `V` and the row uses `D`. At position 15,001 they use `W` and `E`.
+
+To test a selection that skips a range, replace the last three records in the original chain file with `columns U[1..5000] U[10001..20000]`, `rows D[1..15000]` and `matrix sparse 0`. Both lists have length 15,000. Column 5,001 uses `U_10001` and row 5,001 uses `D_5001`. Keeping `matrix identity` would give a nonzero entry there, but the two regions are disjoint.
 
 ## Invalid files and unknown extensions
 

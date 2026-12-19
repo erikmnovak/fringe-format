@@ -41,8 +41,8 @@ A `#` starts a comment. You can omit the numbered headings and blank lines as lo
 | --- | --- |
 | 1. Preamble | Specify [where the module is defined](#how-to-interpret-a-fringe-file) and choose a field for the matrix. Here the header `fringe` and `parameters t` give the real line, and `field Q` makes the entries rational. |
 | 2. Region definitions | Name each region and give the condition for belonging to it. For example, `region born = t >= 0` gives the name `born` to the set of all $t\ge0$. |
-| 3. Column and row assignments | Assign one region to each column and one to each row, in order. Number both lists from 1, even if a [list spans several lines](#writing-long-lists-of-names). Their lengths determine the size of $A$. |
-| 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. You can also specify [identity, diagonal and constant matrices](spec/fringe.md#matrices) directly. |
+| 3. Column and row assignments | After `columns` and `rows`, assign the regions in matrix order. The two lists determine the shape of $A$. Number each list from 1, even when it [spans several lines](guide/compact.md#writing-long-lists-of-names). |
+| 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. You can also specify [identity, diagonal and constant matrices](guide/compact.md#choosing-a-matrix-form) directly. |
 
 The words `region`, `columns` and `dense` have [fixed meanings in these positions](spec/fringe.md#names-and-keywords). We chose the name `born`. To rename it to `U`, change its definition in part 2 to `region U = t >= 0` and its assignment in part 3 to `columns U`. The column still uses the same region. Changing only the assignment would leave `U` undefined.
 
@@ -119,30 +119,6 @@ Why [declare the lattice](guide/flange.md#why-declare-the-lattice) if we can alr
 On the finite chain each pair puts its first vertex below its second. The region `up(inside)` contains `inside` and `after`, while `down(inside)` contains `before` and `inside`. Only `inside` belongs to both.
 
 Send $t<0$ to `before`, $0\le t<2$ to `inside` and $t\ge2$ to `after`. This assignment preserves order on either line and matches the active columns and rows. The finite file gives the spaces and maps at the three vertices. To [recover them at the original grades](guide/finite.md#an-interval-and-three-vertices), we also need the assignment and its domain.
-
-### How do we declare 20,000 vertices?
-
-We named all three vertices of the chain. In [indexed-20000.fringe](examples/finite/indexed-20000.fringe) we write **`vertices 20000`** to declare 20,000 vertices at once, then refer to just four of them.
-
-```text
-fringe finite
-field Q
-vertices 20000
-relations 2
-  20000 7
-  7 1
-
-region U = up(20000, 27)
-region D = down(1, 27)
-
-columns U
-rows D
-
-matrix dense
-  1
-```
-
-The [indices](spec/domains/finite.md#vertex-names-and-indices) run from 1 through 20,000. The pairs in the file put `20000` below `7` and `7` below `1`. All three vertices are at or above `20000` and at or below `1`, so they belong to both regions. Both definitions also include the isolated vertex `27`. Thus the space is $\mathbb Q$ at these four vertices and zero at the other 19,996. What if we want [a separate column and row for every vertex](#one-column-and-one-row-per-vertex)?
 
 ### A free coordinate on the integer lattice
 
@@ -317,7 +293,7 @@ matrix dense
   0 4 4
 ```
 
-In the sparse file only part 4 changes. The `5` counts the nonzero entries. Each line that follows gives the **row, column and value**, with both indices starting at 1.
+In the sparse file only part 4 changes. The `5` counts the nonzero entries, so exactly five records must follow. Each gives the **row, column and value**, with both indices starting at 1.
 
 ```text
 matrix sparse 5
@@ -330,62 +306,9 @@ matrix sparse 5
 
 The line `1 3 3` puts 3 in row 1, column 3. Reversing the indices would ask for row 3 in a matrix with only two rows. No line lists row 2, column 1, so its entry is zero. Both files declare `field Fp 5`, so the $-1$ in row 2, column 2 equals $4$ in the dense file.
 
-Both forms therefore give exactly the same matrix over $\mathbb F_5$, so every space and map agrees. The file ends after the required entries. Here the dense form needs two rows of three entries each and the sparse form needs five triples. Missing or extra data make the file invalid.
+The two files give the same matrix over $\mathbb F_5$, so every space and map agrees.
 
-### Writing long lists of names
-
-How do we write a long list of region names? Put parentheses around the list and start a new line wherever you would put a space between names. Here is part 3 of [the same sparse presentation](examples/algebra/three-births-multiline.fringe).
-
-```text
-columns (
-  A B   # Columns 1 and 2
-  C     # Column 3
-)
-rows (
-  L
-  R
-)
-```
-
-Numbering continues across lines. Column 3 still uses `C` and row 1 uses `L`, so the triple `1 3 3` refers to the same entry.
-
-The [same rule](spec/fringe.md#lists-of-names) applies to `parameters` and to a [list of vertex names](examples/finite/branches-multiline.fringe). If the vertices are numbered, write the count directly, as in `vertices 20000`.
-
-### One column and one row per vertex
-
-Suppose we want a copy of $\mathbb Q$ at each vertex of a chain. Every map from an earlier vertex to a later one should be zero. In [chain-20000.fringe](examples/finite/chain-20000.fringe) each vertex gets its own column and row.
-
-```text
-fringe finite
-field Q
-vertices 20000
-relations chain
-
-region U[i in vertices] = up(i)
-region D[i in vertices] = down(i)
-
-columns U[*]
-rows D[*]
-
-matrix identity
-```
-
-The line `relations chain` orders the vertices from 1 through 20,000. For each vertex $i$, the [two families](spec/fringe.md#families-of-regions) give the column region $p\ge i$ and the row region $p\le i$. The star in `U[*]` selects all 20,000 column regions in index order. The same rule gives 20,000 rows, so `matrix identity` specifies the identity of size 20,000.
-
-At vertex 3 we keep columns 1 through 3 and rows 3 through 20,000. The only 1 that remains is in position $(3,3)$ of the original matrix. Going to vertex 4 drops row 3, so the map sends that vector to zero. At any vertex $p$, only entry $(p,p)$ survives. Moving to any $q>p$ drops row $p$.
-
-What if we keep the chain and the matrix but give **every** column and row the whole chain as its region? In [constant-20000.fringe](examples/finite/constant-20000.fringe) we replace parts 2 and 3 with
-
-```text
-region everywhere = true
-
-columns everywhere*20000
-rows everywhere*20000
-```
-
-The suffix `*20000` [repeats the assignment](spec/fringe.md#column-and-row-assignments) 20,000 times. Now the entire matrix remains at every vertex, so each space is $\mathbb Q^{20000}$ and every map is the identity. In both files the matrix is the identity. The assignments determine which of its entries survive at each vertex.
-
-For a [product of chains](guide/finite.md#numbering-a-grid), the same family definitions use the coordinatewise order. We can also [select just a range of members](examples/finite/grid.fringe).
+What if the matrix is the identity of size 20,000? Even the sparse form would require 20,000 triples. We can [specify the entire matrix in one line](guide/compact.md#one-column-and-one-row-per-vertex).
 
 ## Guides
 
@@ -396,6 +319,7 @@ The [specification overview](spec/README.md) pairs each specification with its g
 | How do a real interval and a chain of three vertices correspond? | [An interval and three vertices](guide/finite.md#an-interval-and-three-vertices) |
 | How do I write a flange and follow a vector on the integer lattice? | [Free coordinates and projections](guide/flange.md) |
 | How do I write a presentation on a finite poset? | [Vertices, regions and paths](guide/finite.md) |
+| How can I specify many vertices, rows or columns at once? | [Writing large presentations](guide/compact.md) |
 | How do I write an upset or a downset in the plane? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |
