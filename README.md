@@ -2,7 +2,7 @@
 
 Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is a standalone file format for writing them down.
 
-A `.fringe` file describes a persistence module using a matrix and a **region** of parameter space for each row and each column. To find the vector space at a point, we keep exactly the rows and columns whose regions contain that point. Each remaining column gives a vector with one coordinate per remaining row. The space consists of all linear combinations of these vectors.
+A `.fringe` file describes a persistence module using a matrix and a **region** of parameter space for each row and each column. To find the vector space at a point, we keep exactly the rows and columns whose regions contain that point. Each column of the resulting matrix is a vector. The space consists of all linear combinations of these vectors.
 
 In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). In that example, we use the matrix $[1]$ over $\mathbb Q$. Since both the row region and the column region contain the entire curve, the same column supplies the vector $1$ at every point along it.
 
