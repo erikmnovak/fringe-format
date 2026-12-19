@@ -1,7 +1,7 @@
 /* Fringe core grammar. See fringe.md for the specification.
    Apply the record rules in section 2 before tokenizing.
    EOL is a logical record terminator, including the last record at EOF.
-   H is required horizontal space. Inside a formula optional horizontal
+   H is required horizontal space. In expressions, optional horizontal
    space is implicit between tokens. Take longest tokens. In a scalar,
    identifier or digit sequence no internal space is allowed.
    Single quotes mark literal text. In 'region' H name, the author
@@ -9,18 +9,13 @@
    Postfix ?, * and + mean optional, zero or more, and one or more.
    Section 4 gives the validity conditions and section 6 covers extensions. */
 
-/* Consume one complete document. The header selects the domain.
-   Import finite from finite.ebnf. Both forms use the same field,
-   column and row lists, and matrix records below. */
-document     ::= real | finite
-real         ::= 'fringe' EOL field parameters requirement?
-                 region* columns rows (dense | sparse)
-
+/* Read the whole first record. The selected grading domain supplies
+   grades_and_regions (parts 1 and 2) and uses field and definition below.
+   See README.md for the domain and language grammars to combine.
+   Parts 3 and 4 are the same for every grading domain. */
+document     ::= grades_and_regions columns rows (dense | sparse)
 field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
-parameters   ::= 'parameters' (H name)+ EOL
-requirement  ::= 'requires' H label ('.' label)+ EOL
-label        ::= [a-z] [a-z0-9-]*
-region       ::= 'region' H name H? '=' H? formula EOL
+definition   ::= 'region' H name H? '=' H?
 columns      ::= 'columns' (H name)* EOL
 rows         ::= 'rows' (H name)* EOL
 
@@ -31,12 +26,6 @@ dense        ::= 'matrix' H 'dense' EOL (scalar (H scalar)* EOL)*
 sparse       ::= 'matrix' H 'sparse' H natural EOL
                  (positive H positive H scalar EOL)*
 scalar       ::= ('+' | '-')? natural ('/' positive)?
-
-/* In real, the optional requirement selects one region language.
-   Only the formula production and its subsidiary rules come from it.
-   Default: languages/polynomial-qq.ebnf.
-   The record 'requires fringe.restricted-analytic' selects the extension
-   in languages/restricted-analytic.ebnf. See README.md for examples. */
 
 name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */
 natural      ::= [0-9]+

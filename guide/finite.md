@@ -17,11 +17,11 @@ relations 4
 
 The **grades** are the five named vertices. Each pair is an arrow from the smaller vertex to the larger one. We have $b\le e$ because the arrows `b c` and `c e` give a path. We also have $b\le b$, even without an arrow. No path goes from `d` to `e` or back. They are **incomparable**, so there is no structure map between them.
 
-The order depends on the paths. Moving `e` to the front of the vertex list or adding `b e` as a fifth pair would leave every comparison unchanged. Adding `e b` would [create a cycle](../spec/finite.md#2-the-order-on-the-vertices).
+The order depends on the paths. Moving `e` to the front of the vertex list or adding `b e` as a fifth pair would leave every comparison unchanged. Adding `e b` would [create a cycle](../spec/domains/finite.md#2-the-order-on-the-vertices).
 
 ## Which vertices belong to each region?
 
-Start at the vertex in parentheses. For `up` follow arrows forward. For `down` follow them backward. Keep the starting vertex in both cases.
+The [finite region language](../spec/languages/finite.md) uses the order given by the [finite grading domain](../spec/domains/finite.md). Start at the vertex in parentheses. For `up` follow arrows forward. For `down` follow them backward. Keep the starting vertex in both cases.
 
 | Definition | Vertices | Matrix position |
 | --- | --- | --- |
@@ -113,6 +113,51 @@ The matrix is the identity over $\mathbb F_2$. At `s` only column 1 is active. B
 
 Each arrow has rank one, yet the composite along either path has rank zero. Knowing the ranks of the arrows alone would not tell us this. The [answer key](../conformance/README.md#checking-a-finite-poset) includes the direct comparison from `s` to `t`.
 
+## An interval and three vertices
+
+On the real line, [interval.fringe](../examples/basic/interval.fringe) has one column on $t\ge0$ and one row on $t<2$. We can describe the three possible combinations of active rows and columns by three vertices. Here is the complete [finite file](../examples/finite/interval.fringe).
+
+```text
+# 1. Preamble
+fringe finite
+field Q
+vertices before inside after
+relations 2
+  before inside
+  inside after
+
+# 2. Region definitions
+region born = up(inside)
+region alive = down(inside)
+
+# 3. Column and row assignments
+columns born
+rows alive
+
+# 4. Matrix entries
+matrix dense
+  1
+```
+
+The preamble makes `before` less than `inside` and `inside` less than `after`. The column is active at `inside` and `after`, and the row at `before` and `inside`. Both are active only at `inside`.
+
+| Real grade $t$ | Vertex $\pi(t)$ | Active column | Active row | Space |
+| --- | --- | --- | --- | --- |
+| $t<0$ | `before` | None | `alive` | Zero |
+| $0\le t<2$ | `inside` | `born` | `alive` | $\mathbb Q$ |
+| $t\ge2$ | `after` | `born` | None | Zero |
+
+Let $M$ denote the module on the real line and $N$ the module on the three vertices. The table defines an order-preserving map $\pi$ from the line to this chain. At $t$ and $\pi(t)$ the active submatrices agree. For $s\le t$ the same row coordinates survive both projections, so the maps agree as well.
+
+```math
+M_t=N_{\pi(t)},\qquad
+M(s\le t)=N(\pi(s)\le\pi(t)).
+```
+
+For instance, 0 and 1 both go to `inside`. The map from 0 to 1 is the identity at that vertex. The map from 1 to 2 uses the comparison from `inside` to `after` and sends the vector 1 to zero.
+
+This construction is the **pullback** of $N$ along $\pi$. The finite file specifies $N$. The assignment $\pi$ supplies the cut points and decides which side includes each endpoint. Sending $t=2$ to `inside` instead would give the closed interval $[0,2]$ with the very same finite file.
+
 ## Which modules can a finite file describe?
 
 Let $M$ be a persistence module on a finite poset $P$ over a field $k$ allowed by Fringe. If every space $M_x$ has finite dimension, we can write a presentation for $M$. Choose a basis in each space.
@@ -141,4 +186,4 @@ The summand for $x=p$ contributes the identity, so $\alpha_p$ is surjective. The
 
 For $p\le q$, keeping just the coordinates for $y\ge q$ sends $\beta_p(v)$ to $\beta_q(M(p\le q)v)$ by composition of the original maps. These copies therefore give back the original module up to isomorphism. The construction can use more rows and columns than necessary. The five spaces in [branches.fringe](../examples/finite/branches.fringe) have dimensions $1,1,2,1,1$, so this procedure uses six rows and six columns where the example needs only two of each.
 
-[Finite specification](../spec/finite.md) · [Finite examples](../examples/README.md#finite-posets) · [All guides](../README.md#guides)
+[Finite domain](../spec/domains/finite.md) · [Finite region language](../spec/languages/finite.md) · [Finite examples](../examples/README.md#finite-posets) · [All guides](../README.md#guides)

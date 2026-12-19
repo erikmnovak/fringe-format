@@ -1,6 +1,6 @@
 # RestrictedAnalytic
 
-The **[RestrictedAnalytic grammar (EBNF)](restricted-analytic.ebnf)** extends [PolynomialQQ](polynomial-qq.md). In a file with the header `fringe`, [select it](../README.md#selecting-a-language) by writing `requires fringe.restricted-analytic` after `parameters`. The declaration belongs to the [presentation](../fringe.md#7-interchange-and-conformance) even when every formula is polynomial.
+The **[RestrictedAnalytic grammar (EBNF)](restricted-analytic.ebnf)** extends [PolynomialQQ](polynomial-qq.md) on the [real grading domain](../domains/real.md). In a file with the header `fringe`, [select it](../README.md#selecting-a-language) by writing `requires fringe.restricted-analytic` after `parameters`. The declaration belongs to the [presentation](../fringe.md#7-interchange-and-conformance) even when every formula is polynomial.
 
 ## 1. Mathematical scope
 
@@ -12,7 +12,7 @@ The full structure $\mathbb R_{\mathrm{an}}$ allows all restricted analytic func
 
 ## 2. Syntax
 
-Start with the [PolynomialQQ grammar](polynomial-qq.ebnf). RestrictedAnalytic extends the rule `primary` to admit a function call wherever a number, variable or parenthesized term can occur. It extends `condition` to admit `exists` and adds the rule `function` for the three function names. The resulting `formula` rule fits the [same core record](../README.md#where-the-grammars-meet) as in PolynomialQQ.
+Start with the [PolynomialQQ grammar](polynomial-qq.ebnf). RestrictedAnalytic extends the rule `primary` to admit a function call wherever a number, variable or parenthesized term can occur. It extends `condition` to admit `exists` and adds the rule `function` for the three function names. The resulting `formula` rule supplies the expression in the [real domain grammar](../domains/real.ebnf), just as in PolynomialQQ.
 
 The calls `rexp(t)`, `rsin(t)` and `rcos(t)` each take one term. Calls can be nested. The [polynomial syntax](polynomial-qq.md#2-syntax) for operators, exact rational literals and precedence still applies. Division remains limited to positive integer literals.
 

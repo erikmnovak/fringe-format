@@ -1,13 +1,18 @@
 # Fringe
 
-A `.fringe` file describes a persistence module over real parameters or a finite partially ordered set (poset). Its **fringe presentation** gives a matrix over a field and a set of grades, called a **region**, for each column and row. At a grade, keep just the rows and columns whose regions contain it. The resulting columns span the vector space at that grade.
+A `.fringe` file describes a persistence module by a **fringe presentation**. It gives a matrix over a field and a set of grades, called a **region**, for each column and row. At a grade, keep just the rows and columns whose regions contain it. The resulting columns span the vector space at that grade.
 
-| What are the grades? | Header | Complete example |
-| --- | --- | --- |
-| Points in $\mathbb R^n$, ordered coordinatewise | `fringe` | [An interval on the real line](#the-four-parts-of-a-fringe-file) |
-| Vertices with names or indices, ordered by the relations in the file | `fringe finite` | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
+This construction works over any partially ordered set (poset). The **[Fringe core](spec/fringe.md)** explains how the matrix and regions determine the spaces and maps. To write a file, we need to describe the poset and its regions.
 
-The **[core specification](spec/fringe.md)** defines valid files and the linear maps between spaces. The **[finite poset specification](spec/finite.md)** gives the rules for vertices and relations. The **[example collection](examples/README.md)** gives complete files and explains what to check in each one.
+- The **grading domain** specifies the grades and their order. The first line of the preamble selects the domain.
+- A **region language** describes subsets of those grades. Each domain has a default language.
+
+| Header | Grading domain | Default region language | Complete example |
+| --- | --- | --- | --- |
+| `fringe` | [Real tuples](spec/domains/real.md) ordered coordinatewise | [PolynomialQQ](spec/languages/polynomial-qq.md) | [An interval on the real line](#the-four-parts-of-a-fringe-file) |
+| `fringe finite` | [Vertices](spec/domains/finite.md) ordered by directed paths and equality | [Finite](spec/languages/finite.md) | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
+
+The real domain also admits [RestrictedAnalytic](#grading-domains-and-region-languages). The [specification overview](spec/README.md) pairs each specification with its grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
 
 ## The four parts of a Fringe file
 
@@ -16,7 +21,7 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 | Part | What you write |
 | --- | --- |
 | 1. Preamble | Choose the header and the coefficient field. For `fringe`, name the real parameters in order. For `fringe finite`, give the vertex names or a count, then list the relations. |
-| 2. Region definitions | Name each region and give a [formula in real parameters](#language-specifications) or a [set of vertices](spec/finite.md#3-regions). |
+| 2. Region definitions | Give each region a name and an expression in the [selected language](spec/README.md#selecting-a-language). |
 | 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
 
@@ -47,7 +52,7 @@ To rename `born` to `U`, change its definition in part 2 to `region U = t >= 0` 
 
 ## How a matrix specifies the spaces
 
-The header determines how we compare grades. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$. On a finite poset, the [paths between vertices](#two-ways-out-of-a-vertex) determine the order.
+The grading domain tells us how to compare grades. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$. On a finite poset, the [paths between vertices](#two-ways-out-of-a-vertex) determine the order.
 
 A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as we move up in the order. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
 
@@ -140,7 +145,7 @@ matrix dense
 
 The pairs put vertex `20000` below `7` and `7` below `1`. Only the paths determine which distinct vertices are comparable. Vertex `27` occurs in neither pair, so it is isolated. Yet both regions include it as a generator. The matrix entry 1 therefore contributes at all four vertices, and the remaining 19,996 carry the zero space.
 
-The [finite poset guide](guide/finite.md#which-vertices-do-the-numbers-identify) follows the vector from `b` again after numbering the five vertices. The [finite specification](spec/finite.md#vertex-names-and-indices) gives the rules for choosing names or indices.
+The [finite poset guide](guide/finite.md#which-vertices-do-the-numbers-identify) follows the vector from `b` again after numbering the five vertices. The [finite grading domain](spec/domains/finite.md#vertex-names-and-indices) gives the rules for choosing names or indices.
 
 ## How two vectors become equal
 
@@ -219,13 +224,31 @@ The line `1 3 3` puts 3 in row 1, column 3. Reversing the indices would ask for 
 
 The file finishes after the required entries. Here the dense form needs two rows of three entries each and the sparse form needs five triples. Missing or extra data make the file invalid.
 
-## Language specifications
+## Grading domains and region languages
 
-The **[specification overview](spec/README.md)** pairs each specification with its grammar. With `fringe finite`, the [finite grammar](spec/finite.ebnf) allows `up`, `down`, `true` and `false` after `=`. With `fringe`, one **region language** supplies all the formulas in the file.
+What changes when we write the column `born` in another way? The assignment `columns born` always puts that region on the first column. To decide when the column is active, read the preamble and the expression that defines `born`.
 
-The region language determines which formulas can follow `=` and which real grades satisfy them. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions.
+![From the shared assignment columns born, the real domain leads to PolynomialQQ or RestrictedAnalytic expressions in t. The finite domain leads to an upset generated by a vertex.](diagrams/domains.svg)
 
-[Extensions](spec/fringe.md#6-versioning-and-extensions) change the formulas available under the header `fringe`. The four parts of the file stay the same. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. A single `requires` line at the end of the preamble selects this language for every region definition.
+The two real expressions assume `parameters t`. The column becomes active at $0$ in the PolynomialQQ example and at $e^{-1}$ in the RestrictedAnalytic example. In the finite example it becomes active at the vertex `inside`.
+
+Compare [the real interval](examples/basic/interval.fringe) with [a chain of three vertices](examples/finite/interval.fringe). Both files use `field Q`, `columns born`, `rows alive` and the matrix $[1]$.
+
+| What does the file specify? | Real domain | Finite domain |
+| --- | --- | --- |
+| Grades | `parameters t` | `vertices before inside after` |
+| Order | Usual order of real numbers | The pairs `before inside` and `inside after` |
+| Column | `region born = t >= 0` | `region born = up(inside)` |
+| Row | `region alive = t < 2` | `region alive = down(inside)` |
+| Where is the space nonzero? | $0\le t<2$ | Only at `inside` |
+
+Send $t<0$ to `before`, $0\le t<2$ to `inside` and $t\ge2$ to `after`. This assignment preserves order. It carries the question “Is the column active at $t$?” to the same question at the corresponding vertex, and likewise for the row. Thus the finite file and this assignment recover [all the spaces and maps on the real line](guide/finite.md#an-interval-and-three-vertices).
+
+### Changing the language on a fixed domain
+
+The [real grading domain](spec/domains/real.md) admits two region languages. [PolynomialQQ](spec/languages/polynomial-qq.md) describes semialgebraic regions over the rationals, including piecewise linear regions. [RestrictedAnalytic](spec/languages/restricted-analytic.md) also allows restricted exponential, sine and cosine functions and quantification over real variables. Both use the same order on $\mathbb R^n$.
+
+To select RestrictedAnalytic, add one `requires` record after `parameters`. In the next example the language lets us describe the points above an exponential arc.
 
 ```text
 parameters x y
@@ -242,6 +265,7 @@ A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the a
 
 | Question | Guide |
 | --- | --- |
+| How do a real interval and a chain of three vertices correspond? | [An interval and three vertices](guide/finite.md#an-interval-and-three-vertices) |
 | How do I write a presentation on a finite poset? | [Vertices, regions and paths](guide/finite.md) |
 | How do I write an upset or a downset in the plane? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
@@ -254,7 +278,7 @@ The [conformance guide](conformance/README.md) pairs valid files with expected r
 
 ## Contributing
 
-To propose a new [region language](spec/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
+To propose a [grading domain](spec/README.md#defining-another-grading-domain), a [region language](spec/README.md#defining-another-language) or a change to the [Fringe core](spec/fringe.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
 
 ## License
 

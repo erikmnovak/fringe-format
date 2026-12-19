@@ -1,6 +1,6 @@
 /* RestrictedAnalytic grammar. See restricted-analytic.md for the specification.
-   Start with polynomial-qq.ebnf. Replace primary and condition with the
-   two rules below and add function.
+   Supply formula to ../domains/real.ebnf. Start with polynomial-qq.ebnf.
+   Replace primary and condition with the two rules below and add function.
    All references including nested calls use these resulting rules.
    Function names and 'exists' are contextual before '('.
    The comma is a single token. */

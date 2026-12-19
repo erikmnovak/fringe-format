@@ -1,6 +1,6 @@
 # PolynomialQQ
 
-The **[PolynomialQQ grammar (EBNF)](polynomial-qq.ebnf)** supplies the `formula` rule in the [Fringe core grammar](../fringe.ebnf). PolynomialQQ is the [default region language](../README.md#selecting-a-language) for the header `fringe`. It needs no language declaration.
+The **[PolynomialQQ grammar (EBNF)](polynomial-qq.ebnf)** supplies `formula` to the [real domain grammar](../domains/real.ebnf). PolynomialQQ is the default language of the [real grading domain](../domains/real.md). Use the header `fringe` and omit `requires`.
 
 ## 1. Mathematical scope
 

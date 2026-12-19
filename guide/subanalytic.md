@@ -14,7 +14,7 @@ S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}.
 
 ## Describe the birth in two ways
 
-The [RestrictedAnalytic language](../spec/languages/restricted-analytic.md#restricted-functions) supplies `exists` and `rexp`. We choose `t` as the name of the variable bound by `exists`. It refers to the witness only inside this formula. The parameters of the file are `x` and `y`. Throughout $0\le t\le1$, `rexp(-t)` equals $e^{-t}$.
+On the [real grading domain](../spec/domains/real.md), the [RestrictedAnalytic language](../spec/languages/restricted-analytic.md#restricted-functions) supplies `exists` and `rexp`. We choose `t` as the name of the variable bound by `exists`. It refers to the witness only inside this formula. The parameters of the file are `x` and `y`. Throughout $0\le t\le1$, `rexp(-t)` equals $e^{-t}$.
 
 ```text
 region birth = exists(t, (

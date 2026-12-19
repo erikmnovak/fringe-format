@@ -6,7 +6,7 @@ Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [thr
 
 ## Read a space and a map
 
-A **grade** $p$ is a point in real coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+A **grade** $p$ is an element of the poset specified by the [grading domain](../spec/README.md#grading-domains). In these examples it is a point in real coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
 Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
 
@@ -20,10 +20,11 @@ Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces
 
 ## Finite posets
 
-Each of these files begins with `fringe finite`. The [vertex declaration](../spec/finite.md#vertex-names-and-indices) gives a list of names or a count. Read each pair from the lower vertex to the upper one, even when the indices decrease. Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
+Each of these files uses the header `fringe finite` and the [finite region language](../spec/languages/finite.md). The [vertex declaration](../spec/domains/finite.md#vertex-names-and-indices) gives a list of names or a count. Read each pair from the lower vertex to the upper one, even when the indices decrease. Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
 
 | File | What to check |
 | --- | --- |
+| [interval.fringe](finite/interval.fringe) | Use [three vertices](../guide/finite.md#an-interval-and-three-vertices) to describe the active rows and columns of the [real interval](basic/interval.fringe). Only `inside` has dimension one. |
 | [branches.fringe](finite/branches.fringe) | Both maps out of `c` have rank one. From `b`, the map to `d` has rank one and the map to `e` has rank zero. |
 | [branches-sparse.fringe](finite/branches-sparse.fringe) | The same presentation. Six pair records give the same order as the four in the dense file. The extra arguments of `up(b,c,b)` leave the set unchanged. |
 | [branches-indexed.fringe](finite/branches-indexed.fringe) | [Number the five vertices in reverse order](../guide/finite.md#which-vertices-do-the-numbers-identify). The map from 4 to 2 has rank one and the map from 4 to 1 has rank zero. |

@@ -4,10 +4,13 @@ The `.fringe` files in [examples/](../examples/README.md) are valid inputs for y
 
 The `.fringe` files under `conformance/` contain deliberate errors or name an unknown extension. [rejections.json](rejections.json) explains each case.
 
-| First record | Checks |
-| --- | --- |
-| `fringe` | [Real grades](#checking-dimensions-and-map-ranks) and [projections](#checking-a-structure-map) |
-| `fringe finite` | [Vertices, comparisons, regions and projections](#checking-a-finite-poset) |
+Select the checks for the [grading domain and region language](../spec/README.md#selecting-a-language) of the file. Both domains use the [same matrix rules](../spec/fringe.md#matrices) and [coordinate projections](#checking-a-structure-map).
+
+| Grading domain | Region language | Expected results |
+| --- | --- | --- |
+| [Real](../spec/domains/real.md) | [PolynomialQQ](../spec/languages/polynomial-qq.md) | [Dimensions and map ranks](answer-keys/queries.json) |
+| [Real](../spec/domains/real.md) | [RestrictedAnalytic](../spec/languages/restricted-analytic.md) | [Dimensions and map ranks](answer-keys/restricted-analytic.json) |
+| [Finite](../spec/domains/finite.md) | [Finite](../spec/languages/finite.md) | [Regions, dimensions, ranks and projections](answer-keys/finite.json) |
 
 ## Try these four files
 
@@ -27,7 +30,7 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 - `parse_invalid` covers errors in the structure of a file. For example, [reference.fringe](invalid/reference.fringe) uses a region called `missing` without defining it. [region-twice.fringe](invalid/region-twice.fringe) defines `born` twice.
 - `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#4-validity-conditions) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
 - `finite_parse_invalid` covers malformed records, undeclared names and indices outside the declared range. In [unknown-generator.fringe](finite-invalid/unknown-generator.fringe), `U` is a region name where a vertex name is required. In [generator-too-large.fringe](finite-invalid/generator-too-large.fringe) the unused definition `up(1, 3)` includes 3, but `vertices 2` declares only 1 and 2.
-- `finite_order_invalid` covers [cycles](finite-invalid/cycle.fringe), [loops](finite-invalid/loop.fringe) and failures of [closure or overlap](../spec/finite.md#4-validity-and-overlap).
+- `finite_order_invalid` covers [cycles](finite-invalid/cycle.fringe), [loops](finite-invalid/loop.fringe) and failures of [closure or overlap](../spec/languages/finite.md#4-validity-and-overlap).
 - `unsupported` groups the files that require `org.example.restricted`. For example, in [unknown-formula.fringe](unsupported/unknown-formula.fringe) the extension determines what `positive(t)` means. The core alone cannot settle whether this formula is valid.
 
 The [preamble](../spec/fringe.md#invalid-declarations-and-unknown-extensions) for real parameters permits at most one `requires` record. [One unfamiliar identifier](unsupported/required-extension.fringe) satisfies this rule. A second declaration makes the file invalid, whether it [names a different language](invalid/two-languages.fringe), [repeats the unfamiliar identifier](invalid/repeated-unknown.fringe) or [repeats RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
@@ -48,6 +51,10 @@ There are four pairs in `branches.fringe` and eight strict comparisons. In parti
 At `c` both columns are active. The projection to `d` keeps the first coordinate and gives `[[1],[1]]`. The projection to `e` keeps the second and gives `[[1],[0]]`. Both have rank one. Checking only their ranks would miss a reader that interchanged the rows.
 
 In [diamond.fringe](../examples/finite/diamond.fringe), compare the direct map from `s` to `t` with the two composites through `left` and `right`. Each composite must send the first column to zero. In [isolated.fringe](../examples/finite/isolated.fringe) the vertex `r` occurs in no pair. Its identity keeps the values $4$ and $2$ of columns 2 and 3 over $\mathbb F_5$.
+
+### Checking the same matrix on two domains
+
+Compare [basic/interval.fringe](../examples/basic/interval.fringe) with [finite/interval.fringe](../examples/finite/interval.fringe). Use the [assignment to three vertices](../guide/finite.md#an-interval-and-three-vertices). The grades 0 and 1 both correspond to `inside`, so the map between them must keep the column `[1]`. The grade 2 corresponds to `after`. The map from 1 to 2 must drop the only row, giving `[[]]` in `projected_columns`. The first projection tests the identity at `inside`. The second tests a strict comparison.
 
 ### Checking vertex indices
 

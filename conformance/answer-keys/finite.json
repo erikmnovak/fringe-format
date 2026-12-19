@@ -1,4 +1,19 @@
 {
+  "finite/interval": {
+    "regions": {"born":["inside","after"], "alive":["before","inside"]},
+    "at": [["before",0], ["inside",1], ["after",0]],
+    "maps": [["before","inside",0], ["inside","after",0], ["before","after",0]],
+    "projections": [
+      {
+        "from":"inside", "to":"inside", "columns":[1], "source_rows":[1], "target_rows":[1],
+        "projection":[1], "projected_columns":[[1]]
+      },
+      {
+        "from":"inside", "to":"after", "columns":[1], "source_rows":[1], "target_rows":[],
+        "projection":[], "projected_columns":[[]]
+      }
+    ]
+  },
   "finite/branches": {
     "regions": {"U":["a","c","d","e"], "V":["b","c","d","e"], "D":["a","b","c","d"], "E":["a","b","c","e"]},
     "at": [["a",1], ["b",1], ["c",2], ["d",1], ["e",1]],

@@ -1,0 +1,19 @@
+# 1. Preamble
+fringe finite
+field Q
+vertices before inside after
+relations 2
+  before inside
+  inside after
+
+# 2. Region definitions
+region born = up(inside)
+region alive = down(inside)
+
+# 3. Column and row assignments
+columns born
+rows alive
+
+# 4. Matrix entries
+matrix dense
+  1
