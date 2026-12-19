@@ -27,4 +27,6 @@ The equivalent targets are `make core`, `make test` and `make diagrams`. Inspect
 - Distinguish a clarification from an incompatible change. Existing valid core files must retain their meaning. Use a new major header when this cannot hold. Propose optional capabilities through the [extension mechanism](spec/fringe-1.md#6-versioning-and-extensions).
 - Explain how an older reader behaves, what it can preserve and what requires explicit support. Record the decision in [CHANGELOG.md](CHANGELOG.md).
 
+For a new region language, use the [registry checklist](spec/languages/README.md#defining-another-language). Document the grammar and exact mathematical meaning even if no solver exists. State what readers can check in the [capability table](reference/README.md#supported-languages). Supply expected results derived independently of any implementation. Keep structural tests separate from tests requiring semantic support.
+
 A change to an implementation alone does not change the format. Keep test fixtures deterministic and usable by readers written in other languages. Do not include private paths, credentials or data without redistribution rights. Contributions to this repository use the [MIT license](LICENSE).

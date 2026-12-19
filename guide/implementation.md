@@ -2,6 +2,12 @@
 
 A useful first milestone is an implementation that reads a document, exposes its mathematical data and passes the conformance tests. Computing a finite encoding is a separate operation. No API in a downstream package is prescribed here.
 
+## Decide what the reader supports
+
+Follow the [capability rules](../spec/capabilities.md) separately for each [region language](../spec/languages/README.md). A parser can retain a formula with its binder scopes and language version before a solver exists for that language. An implementation should dispatch by the header, never by testing whether an expression resembles a supported subset.
+
+For example, a future importer might parse [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) and retain the quantified predicate, but lack an evaluator for restricted analytic functions. It can return a parsed document and report unsupported when asked to compute a stalk. An importer supporting only the default grammar can stop at the requirement itself. Either behavior leaves the source intact.
+
 ## From source to queries
 
 | Stage | Result | Failure that must remain visible |
@@ -29,7 +35,7 @@ Membership by itself does not decide existence. In particular, sampling rational
 | --- | --- |
 | Native text and its sparse rewrite | Same ordered regions, exact field elements, named coordinates, row and column multiplicities |
 | A PL region | Match the exact PL semantics wherever the target backend supports the same boundaries and arithmetic. Otherwise retain the formula or report the limitation. |
-| A curved region | Keep the polynomial predicate. Offer a PL replacement only as a separate artifact with stated scope and evidence. |
+| A curved region | Keep the original predicate and its language version. Offer a PL replacement only as a separate artifact with stated scope and evidence. |
 | Finite fringe on a poset | Construct the finite masks and the same matrix on feasible labels. Retain the classifier back to the source space. |
 | Gridded or lattice restriction | Compose the classifier with the specified map from sites to grades. Record the sites, axes and endpoint convention. |
 | Restriction along a line | For $p(t)=a+tv$ with $v\ge0$, substitute in the predicates. Retain endpoint inclusion and exact algebraic breakpoints when present. |

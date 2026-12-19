@@ -6,7 +6,7 @@ from itertools import product
 import shutil
 import subprocess
 
-from .regions import SIGNS, Unsupported, limit, require
+from .regions import SIGNS, Unresolved, limit, require
 
 
 def number(q):
@@ -40,10 +40,10 @@ def _library(script):
     try:
         path = find_library("z3")
         if not path:
-            raise Unsupported("install Z3 to decide real feasibility")
+            raise Unresolved("install Z3 to decide real feasibility")
         z3 = ct.CDLL(path)
     except OSError as e:
-        raise Unsupported("cannot load libz3") from e
+        raise Unresolved("cannot load libz3") from e
 
     def fn(name, result, *args):
         f = getattr(z3, "Z3_" + name)
@@ -87,7 +87,7 @@ def solve(variables, questions):
             result = subprocess.run([exe, "-in"], input=script, capture_output=True,
                                     text=True, timeout=60, check=True).stdout
         except (OSError, subprocess.SubprocessError) as e:
-            raise Unsupported("solver failed or timed out") from e
+            raise Unresolved("solver failed or timed out") from e
     else:
         result = _library(script)
     answers = result.split()
@@ -101,6 +101,7 @@ def variables(doc, prefix):
 
 
 def validate(doc):
+    doc.require_polynomial("geometric verification")
     x, y = variables(doc, "x"), variables(doc, "y")
     le = combine("and", [f"(<= {a} {b})" for a, b in zip(x, y)])
     checks = Batch()
@@ -143,6 +144,9 @@ def patterns(doc):
 def compare(source, target, epsilon):
     """Check the matched-regions criterion. False does not refute other interleavings."""
     require(isinstance(epsilon, (int, Fraction)) and epsilon >= 0, "invalid shift")
+    # Check both capabilities before starting a potentially expensive proof.
+    source.require_polynomial("comparison")
+    target.require_polynomial("comparison")
     validate(source)
     validate(target)
     require(source.parameters == target.parameters and source.prime == target.prime

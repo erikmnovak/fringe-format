@@ -5,7 +5,7 @@ import sys
 from .fringe import read
 from .claim import check_claim
 from .interchange import from_json, load_json, to_json
-from .regions import scalar, Invalid, Unsupported
+from .regions import scalar, Invalid, Unsupported, Unresolved
 from .verify import validate, patterns, compare
 
 
@@ -57,7 +57,9 @@ def main():
         sys.stdout.write(d.text(sparse=not args.dense))
         return 0
     if op == "parse":
-        result = {"status": "parsed", "parameters": d.parameters, "rows": len(d.rows),
+        result = {"status": "parsed", "core_version": 1,
+                  "language": d.language, "language_version": 1,
+                  "parameters": d.parameters, "rows": len(d.rows),
                   "columns": len(d.columns), "nonzeros": len(d.entries)}
     elif op == "to-json":
         result = to_json(d)
@@ -83,6 +85,9 @@ if __name__ == "__main__":
         sys.exit(main())
     except Invalid as exc:
         sys.exit(f"invalid: {exc}")
-    except (OSError, Unsupported, RecursionError) as exc:
+    except Unsupported as exc:
+        print(f"unsupported: {exc}", file=sys.stderr)
+        sys.exit(3)
+    except (OSError, Unresolved, RecursionError) as exc:
         print(f"unresolved: {exc}", file=sys.stderr)
         sys.exit(3)

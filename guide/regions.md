@@ -44,3 +44,7 @@ The parameters range over the reals even when the matrix uses `field Fp 2`. In [
 In [split-overlap.fringe](../examples/pl/split-overlap.fringe) the column is the union of the two quadrants above $(0,2)$ and $(2,0)$. Intersecting it with $x+y\le3$ leaves two disjoint triangles. The single entry 7 acts on both. A fringe entry has one value on its entire overlap, even across disconnected pieces.
 
 For multiple columns and rows, the image may have smaller dimension than either active list. Continue with [spaces and maps](maps.md).
+
+## Beyond polynomials
+
+The order tests above apply to any region language. [A birth along an exponential arc](subanalytic.md) uses a local real variable to describe an entire continuum of possible birth grades. The witness for a smaller grade also works at a larger one. This proves upward closure directly.

@@ -1,0 +1,11 @@
+fringe 1
+field Q
+parameters x y
+requires fringe.restricted-analytic 1
+region birth = y >= exp(-x)
+region all = true
+columns birth
+rows all
+matrix dense
+  1
+end

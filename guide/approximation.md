@@ -17,6 +17,8 @@ The first command reports `true`. The second reports `false` and exits with stat
 
 ## Why matching regions suffices
 
+The argument below only uses orders, inclusions and the common matrix. It also applies across region languages. The current [reference verifier](../reference/README.md#supported-languages) checks this criterion for pairs of PolynomialQQ documents. A comparison involving restricted analytic functions needs separate evidence for the inclusions.
+
 Let $M$ and $N$ have the same parameter order, field, shape and matrix. Match their columns and rows by position. Write $U_i,D_j$ for the column and row regions of $M$, and $V_i,E_j$ for those of $N$. For $\varepsilon\ge0$ put $e=\varepsilon\mathbf{1}$. Translating $S$ by $e$ gives the set of $p+e$ for $p\in S$.
 
 Check these inclusions for every column and row.

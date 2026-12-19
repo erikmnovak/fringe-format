@@ -4,7 +4,7 @@ import re
 from fractions import Fraction
 
 from .fringe import Fringe, check_prime
-from .regions import SIGNS, Invalid, clean, limit, name, require, scalar
+from .regions import SIGNS, Invalid, clean, limit, name, require, scalar, support
 
 
 def unique(items):
@@ -91,6 +91,7 @@ def decode_formula(obj, n, depth=0):
 
 
 def to_json(doc):
+    doc.require_polynomial("JSON export")
     cols = [[] for _ in doc.columns]
     for (r, c), value in sorted(doc.entries.items()):
         cols[c-1].append([r-1, value if doc.prime else rational(value)])
@@ -105,8 +106,8 @@ def from_json(obj):
     keys(obj, "kind", "schema_version", "n", "order", "region_language",
          "coeff_field", "regions", "ups", "downs", "phi")
     require(obj["kind"] == "GeometricFringe" and obj["order"] == "product", "wrong kind or order")
-    limit(type(obj["schema_version"]) is int and obj["schema_version"] == 1
-          and obj["region_language"] == "PolynomialQQ", "unknown version or language")
+    support(type(obj["schema_version"]) is int and obj["schema_version"] == 1
+            and obj["region_language"] == "PolynomialQQ", "unknown version or language")
     n = obj["n"]
     require(type(n) is int and n >= 1, "invalid dimension")
     limit(n <= 64, "more than 64 parameters")

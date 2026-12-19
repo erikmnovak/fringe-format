@@ -1,4 +1,4 @@
-"""Exact polynomial predicates. The input language has no executable expressions."""
+"""Syntax for both region languages and exact PolynomialQQ operations."""
 from fractions import Fraction
 import re
 
@@ -8,7 +8,11 @@ class Invalid(ValueError):
 
 
 class Unsupported(ValueError):
-    """Unknown semantics or a limit of this implementation."""
+    """An unknown meaning or an operation that is not implemented."""
+
+
+class Unresolved(ValueError):
+    """The attempted operation exceeded a limit or could not reach a decision."""
 
 
 def require(condition, message):
@@ -18,12 +22,17 @@ def require(condition, message):
 
 def limit(condition, message):
     if not condition:
+        raise Unresolved(message)
+
+
+def support(condition, message):
+    if not condition:
         raise Unsupported(message)
 
 
 IDENT = re.compile(r"[a-zA-Z_][a-zA-Z_0-9]*")
 KEYWORDS = {"true", "false", "not", "and", "or"}
-TOKEN = re.compile(r"[A-Za-z_][A-Za-z_0-9]*|[0-9]+|>=|<=|==|[()*/+^<>-]")
+TOKEN = re.compile(r"[A-Za-z_][A-Za-z_0-9]*|[0-9]+|>=|<=|==|[(),*/+^<>-]")
 COMPARISONS = {"<": "lt", "<=": "le", "==": "eq", ">=": "ge", ">": "gt"}
 SIGNS = {v: k for k, v in COMPARISONS.items()}
 OPS = {"or": 1, "and": 2, **dict.fromkeys(COMPARISONS, 4),
@@ -77,19 +86,27 @@ def mul(a, b):
     return clean(out)
 
 
-def polynomial(obj):
-    require(isinstance(obj, dict), "expected a polynomial")
+# In syntax mode retain the source formula and check only the two sorts.
+# These markers never enter the polynomial representation or an evaluator.
+REAL, BOOLEAN = object(), object()
+
+
+def term(obj):
+    require(obj is REAL or isinstance(obj, dict), "expected a real term")
     return obj
 
 
 def predicate(obj):
-    require(isinstance(obj, (tuple, bool)), "expected a Boolean formula")
+    require(obj is BOOLEAN or isinstance(obj, (tuple, bool)), "expected a Boolean formula")
     return obj
 
 
 class Parser:
-    def __init__(self, source, parameters):
+    def __init__(self, source, parameters, *, restricted=False):
         self.parameters = parameters
+        self.restricted = restricted
+        self.source = source
+        self.bound = set()
         self.zero = (0,) * len(parameters)
         self.tokens = []
         pos = 0
@@ -114,7 +131,26 @@ class Parser:
     def parse(self):
         obj = self.expr(1, 0)
         require(not self.tokens[self.index], f"unexpected token {self.tokens[self.index]!r}")
-        return predicate(obj)
+        predicate(obj)
+        return self.source if self.restricted else obj
+
+    def call(self, token, depth):
+        self.take()  # opening parenthesis
+        if token == "exists":
+            variable = name(self.take())
+            require(variable not in self.parameters and variable not in self.bound,
+                    f"cannot shadow {variable}")
+            require(self.take() == ",", "expected comma after bound name")
+            self.bound.add(variable)
+            predicate(self.expr(1, depth+1))
+            self.bound.remove(variable)
+            result = BOOLEAN
+        else:
+            require(token in ("rexp", "rsin", "rcos"), f"unknown function {token!r}")
+            term(self.expr(1, depth+1))
+            result = REAL
+        require(self.take() == ")", "expected closing parenthesis")
+        return result
 
     def expr(self, minimum, depth):
         limit(depth <= 96, "expression nesting limit")
@@ -123,47 +159,62 @@ class Parser:
             left = self.expr(1, depth+1)
             require(self.take() == ")", "missing closing parenthesis")
         elif token in ("true", "false"):
-            left = token == "true"
+            left = BOOLEAN if self.restricted else token == "true"
         elif token == "not":
-            left = ("not", predicate(self.expr(3, depth+1)))
+            child = predicate(self.expr(3, depth+1))
+            left = BOOLEAN if self.restricted else ("not", child)
         elif token in ("+", "-"):
-            a = polynomial(self.expr(7, depth+1))
-            left = a if token == "+" else add({}, a, -1)
+            a = term(self.expr(7, depth+1))
+            left = a if token == "+" or self.restricted else add({}, a, -1)
         elif token.isdigit():
-            left = clean({self.zero: Fraction(natural(token))})
+            n = natural(token)
+            left = REAL if self.restricted else clean({self.zero: Fraction(n)})
+        elif self.restricted and self.tokens[self.index] == "(":
+            left = self.call(token, depth)
         else:
-            require(token in self.parameters, f"unknown parameter {token!r}")
-            left = {tuple(int(p == token) for p in self.parameters): Fraction(1)}
+            require(token in self.parameters or token in self.bound, f"unknown parameter {token!r}")
+            left = REAL if self.restricted else {
+                tuple(int(p == token) for p in self.parameters): Fraction(1)}
 
         while OPS.get(self.tokens[self.index], 0) >= minimum:
             op = self.take()
             if op in ("/", "^"):
-                polynomial(left)
+                term(left)
                 n = natural(self.take())
                 if op == "/":
                     require(n > 0, "division by zero")
                     require(self.tokens[self.index] != "^", "parenthesize a quotient before raising to a power")
-                    left = clean({i: x/n for i, x in left.items()})
+                    if not self.restricted:
+                        left = clean({i: x/n for i, x in left.items()})
                 else:
                     limit(n <= 128, "power exceeds 128")
-                    base, left = left, {self.zero: Fraction(1)}
-                    for _ in range(n):
-                        left = mul(left, base)
+                    if not self.restricted:
+                        base, left = left, {self.zero: Fraction(1)}
+                        for _ in range(n):
+                            left = mul(left, base)
                     require(self.tokens[self.index] != "^", "parenthesize nested powers")
                 continue
             right = self.expr(OPS[op]+1, depth+1)
             if op in ("and", "or"):
                 predicate(left)
                 predicate(right)
+                if self.restricted:
+                    left = BOOLEAN
+                    continue
                 # Flatten runs to keep iterative conjunctions shallow.
                 parts = left[1:] if isinstance(left, tuple) and left[0] == op else (left,)
                 left = (op, *parts, right)
+                continue
+            term(left)
+            term(right)
+            if self.restricted:
+                left = BOOLEAN if op in COMPARISONS else REAL
             elif op in COMPARISONS:
-                left = (COMPARISONS[op], add(polynomial(left), polynomial(right), -1))
+                left = (COMPARISONS[op], add(left, right, -1))
             elif op == "*":
-                left = mul(polynomial(left), polynomial(right))
+                left = mul(left, right)
             else:
-                left = add(polynomial(left), polynomial(right), 1 if op == "+" else -1)
+                left = add(left, right, 1 if op == "+" else -1)
         return left
 
 

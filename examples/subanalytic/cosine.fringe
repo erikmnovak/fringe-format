@@ -1,0 +1,13 @@
+fringe 1
+field Fp 2
+parameters x y
+requires fringe.restricted-analytic 1
+
+region birth = x >= 0 and (x > 1 or y >= rcos(x))
+region all = true
+
+columns birth
+rows all
+matrix sparse
+  1 1 1
+end

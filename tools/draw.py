@@ -1,6 +1,6 @@
 """Regenerate the figures with Python 3.10+ and no third party packages."""
 from html import escape
-from math import sqrt
+from math import exp, sqrt
 from pathlib import Path
 
 DEST = Path(__file__).resolve().parents[1] / "diagrams"
@@ -267,6 +267,53 @@ def chords():
     f.write("chords")
 
 
+def subanalytic():
+    f = Figure(1000, 432, "One class above an exponential arc",
+               "The teal band lies above exp(-x) in the closed unit square. "
+               "At p a point of the arc witnesses membership. The class maps "
+               "to the corner q and dies on the way to r outside the cap.")
+    f.text(27, 39, "The support inside the cap", 21, INK, 700)
+    f.line(526, 26, 526, 407, GRID, 2)
+    # Coordinates map (x,y) to (75+288x, 380-288y).
+    arc = "M"+" L".join(f"{75+i} {380-288*exp(-i/288):.4f}" for i in range(289))
+    f.path(arc+" V92 Z", fill=SEA)
+    for t, label in [(0, "0"), (0.5, "½"), (1, "1")]:
+        x, y = 75+288*t, 380-288*t
+        f.line(x, 63, x, 380, GRID if t else AXIS)
+        f.line(75, y, 490, y, GRID if t else AXIS)
+        f.center(x, 406, label, 16, MUTED)
+        f.text(58, y+5, label, 16, MUTED, 400, "end")
+    f.text(485, 370, "x", 17, INK, 700)
+    f.text(53, 67, "y", 17, INK, 700)
+    f.path("M75 92 H363 V274.051", TEAL, 3)
+    f.path(arc, TEAL, 3)
+    f.dot(75, 92, TEAL)
+    f.dot(363, 380-288*exp(-1), TEAL)
+    f.text(117, 263, "y = exp(−x)", 16, TEAL, 700)
+    f.text(215, 136, "dim 1", 17, TEAL, 700)
+    f.center(196, 334, "dim 0", 17, MUTED, 700)
+    f.text(398, 204, "dim 0", 17, MUTED, 700)
+    f.arrow(225, 184, 356, 97, BLUE, 2.3)
+    f.arrow(371, 92, 450, 92, INK, 2.3)
+    f.line(219, 188, 219, 380-288*exp(-0.5), BLUE, 2)
+    f.dot(219, 380-288*exp(-0.5), TEAL, 4)
+    for x, y, s, color in [(219, 188, "p", BLUE), (363, 92, "q", BLUE),
+                            (459, 92, "r", INK)]:
+        f.dot(x, y, color, 6)
+        f.center(x, y-14, s, 19, color, 700)
+    f.text(558, 39, "One witness, two maps", 21, INK, 700)
+    for i, (label, line1, line2, fill, color) in enumerate([
+        ("p = (1/2, 2/3)", "Choose t = 1/2 on the arc.", "Its height is below 2/3.", SEA, TEAL),
+        ("q = (1, 1)", "The same witness still works.", "The map from p has rank 1.", SKY, BLUE),
+        ("r = (4/3, 1)", "The row ends at x = 1.", "The map from q has rank 0.", GOLD, ORANGE)]):
+        y = 64+118*i
+        f.rect(557, y, 416, 105, fill, 8)
+        f.text(575, y+29, label, 18, color, 700)
+        f.text(575, y+59, line1, 17, INK)
+        f.text(575, y+85, line2, 17, INK)
+    f.write("subanalytic")
+
+
 if __name__ == "__main__":
     DEST.mkdir(exist_ok=True)
     two_columns()
@@ -274,3 +321,4 @@ if __name__ == "__main__":
     replacement()
     merge()
     chords()
+    subanalytic()

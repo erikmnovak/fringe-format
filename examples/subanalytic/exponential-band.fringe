@@ -1,0 +1,16 @@
+fringe 1
+field Q
+parameters x y
+requires fringe.restricted-analytic 1
+
+region birth = x >= 0 and (
+    (x <= 1 and y >= rexp(-x)) or
+    (x >= 1 and y >= rexp(-1))
+)
+region cap = x <= 1 and y <= 1
+
+columns birth
+rows cap
+matrix dense
+  1
+end

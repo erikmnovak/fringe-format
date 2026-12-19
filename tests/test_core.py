@@ -7,12 +7,14 @@ import unittest
 
 from reference.fringe import read, read_text, read_bytes, rank
 from reference.interchange import from_json, load_json, to_json
-from reference.regions import Invalid, Unsupported
+from reference.verify import compare, patterns, validate
+from reference.regions import Invalid, Unsupported, Unresolved
 
 ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples"
 CONF = ROOT / "conformance"
 EXPECTED = load_json(CONF / "expected/queries.json")
+ANALYTIC = load_json(CONF / "expected/restricted-analytic.json")
 REJECT = load_json(CONF / "rejections.json")
 
 
@@ -27,7 +29,8 @@ def example(name):
 class Corpus(unittest.TestCase):
     def test_examples_and_rejections_are_indexed(self):
         files = {f.relative_to(EX).with_suffix("").as_posix() for f in EX.rglob("*.fringe")}
-        self.assertEqual(files, set(EXPECTED))
+        self.assertTrue(set(EXPECTED).isdisjoint(ANALYTIC))
+        self.assertEqual(files, set(EXPECTED) | set(ANALYTIC))
         paths = {f.relative_to(CONF).as_posix() for f in CONF.rglob("*.fringe")}
         self.assertEqual(paths, set().union(*REJECT.values()))
         self.assertEqual(len(paths), sum(map(len, REJECT.values())))
@@ -110,6 +113,99 @@ class Corpus(unittest.TestCase):
                 d.at(bad)
 
 
+class RegionLanguages(unittest.TestCase):
+    def test_native_round_trip_preserves_language_and_scopes(self):
+        for key in ANALYTIC:
+            d = example(key)
+            self.assertEqual(d.language, "RestrictedAnalytic")
+            self.assertEqual(d.entries, {(1, 1): 1})
+            self.assertEqual(d.columns, ("birth",))
+            self.assertEqual(d.rows, ("all",) if key.endswith("/cosine") else ("cap",))
+            self.assertEqual(d.parameters, ("x", "y"))
+            for sparse in [True, False]:
+                text = d.text(sparse)
+                self.assertEqual(text.count("requires fringe.restricted-analytic 1"), 1)
+                self.assertEqual(read_text(text), d)
+        self.assertIn("exists(t,", example("subanalytic/projected-arc").regions["birth"])
+        for key in EXPECTED:
+            self.assertEqual(example(key).language, "PolynomialQQ")
+            self.assertNotIn("requires fringe.", example(key).text())
+
+    def test_no_accidental_computation_or_lossy_exchange(self):
+        for key in ANALYTIC:
+            d = example(key)
+            for operation in [lambda: d.at((0, 1)), lambda: d.between((0, 1), (1, 1)),
+                              lambda: validate(d), lambda: patterns(d), lambda: to_json(d),
+                              lambda: compare(d, d, 0)]:
+                with self.subTest(file=key), self.assertRaisesRegex(Unsupported, "RestrictedAnalytic"):
+                    operation()
+        polynomial = example("basic/interval")
+        with self.assertRaisesRegex(Unsupported, "RestrictedAnalytic"):
+            compare(polynomial, example("subanalytic/cosine"), 0)
+        data = to_json(polynomial)
+        with self.assertRaises(Unsupported):
+            from_json({**data, "region_language": "RestrictedAnalytic"})
+        for key in REJECT["analytic_geometry_invalid"]:
+            d = read(CONF / key)
+            with self.assertRaises(Unsupported):
+                validate(d)
+
+    def test_binders_functions_and_sorts(self):
+        def parse(form):
+            return read_text("fringe 1\nfield Q\nparameters x rexp exists\n"
+                             "requires fringe.restricted-analytic 1\n"
+                             f"region R = {form}\ncolumns R\nrows\nmatrix sparse\nend")
+        for formula in [
+            "exists(t, exists(s, s == t and x >= rcos(s)))",
+            "exists(t, t > 1) and not exists(t, t < t)",
+            "rexp + exists > rexp(-x) + rsin(x/2)",
+            "rcos(rexp(-2))^2 == 1",
+            "not (rsin(-x) < 0 or exists(t, t^2 == 2 and t <= x))",
+        ]:
+            self.assertEqual(parse(formula).regions["R"], formula)
+        for formula in [
+            "exists(t, exists(t, t > x))", "exists(t, t^2)", "exists(x, true)",
+            "exists(t, t > x) == 1", "exists(t x > 1)", "rcos(true) == 0",
+            "rexp(x) and true", "y > 0", "rsin()", "exp(0) == 1", "rexp(x)/0 < 0",
+            "exists(t, t >= 0) or t < 0", "x < rsin(x) < 1", "true(x)",
+        ]:
+            with self.subTest(formula=formula), self.assertRaises(Invalid):
+                parse(formula)
+        # The declared language takes precedence even for a purely polynomial formula.
+        with self.assertRaises(Unsupported):
+            validate(parse("x >= 0"))
+
+    def test_analytic_expectations_against_proved_boundary_values(self):
+        # These rational cuts follow from the inequalities proved in the guide.
+        # No general evaluation of analytic expressions is performed here.
+        band = ANALYTIC["subanalytic/projected-arc"]
+        self.assertEqual(band, ANALYTIC["subanalytic/exponential-band"])
+        def dimension(name, s):
+            x, y = point(s)
+            if name == "subanalytic/cosine":
+                if x < 0 or x > 1:
+                    return int(x > 1)
+                self.assertIn(y, (0, 1))
+                return int(y == 1)  # 0 < cos x <= 1
+            if not 0 <= x <= 1 or y > 1:
+                return 0
+            if x == 0:
+                return int(y == 1)
+            if x == 1:
+                self.assertTrue(y <= F(1, 3) or y >= F(1, 2))
+                return int(y >= F(1, 2))  # 2 < e < 3
+            self.assertEqual((x, y), (F(1, 2), F(2, 3)))
+            return 1  # exp(1/2) > 3/2
+        for key, case in ANALYTIC.items():
+            for p, dim in case["at"]:
+                self.assertEqual(dimension(key, p), dim)
+            for p, q, rank in case["maps"]:
+                self.assertTrue(all(a <= b for a, b in zip(point(p), point(q))))
+                self.assertEqual(dimension(key, p)*dimension(key, q), rank)
+            expected = ["00", "10"] if key.endswith("cosine") else ["00", "01", "10", "11"]
+            self.assertEqual(case["patterns"], expected)
+
+
 class Syntax(unittest.TestCase):
     def test_physical_records(self):
         data = ("# π\nfringe 1\nfield Q\nparameters\tt\nregion t=(\n"
@@ -141,7 +237,7 @@ class Syntax(unittest.TestCase):
                      "t >= (1", "t +", "true == true", "not 2", "t = 1"]:
             with self.subTest(expr=expr), self.assertRaises(Invalid):
                 test(expr)
-        with self.assertRaises(Unsupported):
+        with self.assertRaises(Unresolved):
             test("t^129 > 0")
 
     def test_empty_shapes_and_false_support(self):

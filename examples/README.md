@@ -1,6 +1,6 @@
 # Example collection
 
-Every `.fringe` file in this directory is a complete, valid presentation. Start with [interval.fringe](basic/interval.fringe), then try replacing its regions or adding a second column. The [expected results](../conformance/expected/queries.json) give exact grades, dimensions and map ranks for each file. Commands below run from the repository root.
+Every `.fringe` file in this directory is a complete, valid presentation. Start with [interval.fringe](basic/interval.fringe), then try replacing its regions or adding a second column. The [polynomial expectations](../conformance/expected/queries.json) and [analytic expectations](../conformance/expected/restricted-analytic.json) give exact grades, dimensions and map ranks. Commands below run from the repository root.
 
 ## Read a space and a map
 
@@ -34,6 +34,21 @@ python3 -m reference patterns examples/semialgebraic/irrational.fringe
 ```
 
 The middle pattern `10` in the output records the single real point where both the column and row are active.
+
+## Use restricted analytic functions
+
+These files use [RestrictedAnalytic 1](../spec/languages/restricted-analytic-1.md). The [worked proof](../guide/subanalytic.md) explains the expected answers. The standalone reader checks their syntax and can rewrite them. Numerical and symbolic evaluation of these files are outside its capabilities.
+
+| File | What to check |
+| --- | --- |
+| [projected-arc.fringe](subanalytic/projected-arc.fringe) | A real witness describes a birth along an exponential arc. The local variable leaves the grade dimension unchanged. |
+| [exponential-band.fringe](subanalytic/exponential-band.fringe) | An equivalent formula uses two pieces and no auxiliary variable. |
+| [cosine.fringe](subanalytic/cosine.fringe) | The cosine boundary includes its right endpoint. The matrix uses the field with two elements. |
+
+```sh
+python3 -m reference parse examples/subanalytic/projected-arc.fringe
+python3 -m reference format examples/subanalytic/cosine.fringe --dense
+```
 
 ## Vary the algebra
 

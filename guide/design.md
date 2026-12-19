@@ -20,18 +20,18 @@ A single sparse matrix is easy to exchange. Its interpretation is easy to lose. 
 
 These are design precedents. Each language has its own grammar. The [JSON companion](../spec/json.md) follows the data model of [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) with stricter rules for numbers, keys and polynomial data.
 
-## A possible extension for subanalytic regions
+## Analytic regions and tameness
 
-The extension point is the region language. The algebra of active positions only needs order closure and membership. Exact global validation and enumeration also need logical decisions. Keeping these operations separate allows an implementation to state precisely which claims it can establish.
+[RestrictedAnalytic 1](../spec/languages/restricted-analytic-1.md) gives three restricted functions a precise meaning on and off the closed interval $[-1,1]$. It also includes real quantification. Each operation is definable in the real field expanded by restricted analytic functions. The definable sets of that structure are the globally subanalytic sets. See [Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for the restriction convention and the identification.
 
-For example, a future proposal could study a fixed collection of restricted analytic functions on specified compact boxes, with an exact interpretation outside each box. The proposal would have to settle at least the following questions.
+The [exponential band](subanalytic.md) is a compact example. It has a particular finite fringe presentation. Once an author supplies a finite list of upsets, downsets and coefficients, the signature construction needs no compactness hypothesis. Existence of a suitable presentation starting from a differently specified module is a separate mathematical question.
 
-- Which functions, coefficients and domains can a finite file name? How are values at box boundaries defined?
-- What is the meaning of equality, comparison and Boolean combinations? Which sets result after substitution and translation?
-- How can a reader check order closure, nonempty overlap, and the feasibility of a signature or a proposed approximation bound?
-- What evidence may a reader accept if it cannot decide such a question directly? What must remain unresolved?
-- Which examples expose a disagreement between exact arithmetic and numerical evaluation near a boundary?
+In [Miller, Definition 2.15 and Theorem 6.12](https://arxiv.org/pdf/2008.00063), the general class of sets has closure hypotheses for the relevant finiteness results. The subanalytic assertion of the theorem assumes compact support and excludes item 9. A format for writing a particular presentation need not settle those hypotheses for an entire class of modules.
 
-A mathematical description of a class of sets alone supplies no algorithm for those tasks. A generic function callback, a plot or an instruction to evaluate code would leave independent readers without a common semantics. The [required extension rule](../spec/fringe-1.md#6-versioning-and-extensions) lets a core reader stop before that happens. Fringe 1 assigns no subanalytic extension and makes no assumption that one will be adopted.
+## What a new language adds
+
+The [registry](../spec/languages/README.md) specifies how to add another class of regions without changing the core. A fixed vocabulary can express an exact set without supplying an algorithm for every question about it. This is why [parsing, membership and global verification](../spec/capabilities.md) are separate capabilities.
+
+There are only countably many finite text files. Even the intervals $[a,a+1]$ give uncountably many distinct supports as $a$ varies over the reals. A general framework can admit additional languages while each file still needs a finite, unambiguous description. Arbitrary callbacks and plots do not give independent readers that guarantee.
 
 For a proposed change, see [contributing](../CONTRIBUTING.md).

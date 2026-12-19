@@ -1,0 +1,12 @@
+/* PolynomialQQ 1. Import name, natural and positive from fringe-1.ebnf.
+   Maximal tokens, with optional horizontal space between tokens. */
+formula      ::= conjunction ('or' conjunction)*
+conjunction  ::= condition ('and' condition)*
+condition    ::= 'not' condition | 'true' | 'false' | '(' formula ')'
+               | sum comparison sum
+comparison   ::= '<' | '<=' | '==' | '>=' | '>'
+sum          ::= product (('+' | '-') product)*
+product      ::= signed (('*' signed) | ('/' positive))*
+signed       ::= ('+' | '-')* power
+power        ::= primary ('^' natural)?
+primary      ::= natural | name | '(' sum ')'

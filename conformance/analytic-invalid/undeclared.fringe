@@ -1,0 +1,10 @@
+fringe 1
+field Q
+parameters x y
+region birth = y >= rexp(-x)
+region all = true
+columns birth
+rows all
+matrix dense
+  1
+end

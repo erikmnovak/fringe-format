@@ -18,7 +18,13 @@
     "invalid/duplicate-entry.fringe": "duplicate sparse index",
     "invalid/sparse-zero.fringe": "zero modulo three",
     "invalid/field-fraction.fringe": "fraction in a prime field",
-    "invalid/zero-denominator.fringe": "zero denominator"
+    "invalid/zero-denominator.fringe": "zero denominator",
+    "analytic-invalid/undeclared.fringe": "restricted function without the required language",
+    "analytic-invalid/unrestricted.fringe": "unrestricted exp is not a function in this language",
+    "analytic-invalid/escaped-variable.fringe": "bound variable used outside its scope",
+    "analytic-invalid/shadow.fringe": "bound variable shadows a parameter",
+    "analytic-invalid/arity.fringe": "two arguments to a unary function",
+    "analytic-invalid/double-requirement.fringe": "same language required twice"
   },
   "geometry_invalid": {
     "invalid/not-up.fringe": "the column contains -1 but omits 0",
@@ -28,6 +34,10 @@
   },
   "unsupported": {
     "unsupported/future-version.fringe": "unrecognized major version",
-    "unsupported/required-extension.fringe": "unknown required semantics"
+    "unsupported/required-extension.fringe": "unknown required semantics",
+    "unsupported/future-language.fringe": "unrecognized version of a known region language"
+  },
+  "analytic_geometry_invalid": {
+    "analytic-invalid/not-up.fringe": "(1,-1/2) belongs but (2,-1/2) does not, since rsin(2) is zero"
   }
 }

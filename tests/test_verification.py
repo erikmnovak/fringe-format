@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 from reference.claim import check_claim
 from reference.fringe import read, read_text
 from reference.interchange import load_json, to_json
-from reference.regions import Invalid, Unsupported
+from reference.regions import Invalid, Unsupported, Unresolved
 from reference.verify import compare, patterns, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,10 +46,10 @@ class Verification(unittest.TestCase):
         d = read(EX / "basic/interval.fringe")
         with patch("reference.verify.shutil.which", return_value=None):
             with patch("reference.verify.find_library", return_value=None):
-                with self.assertRaises(Unsupported):
+                with self.assertRaises(Unresolved):
                     validate(d)
             with patch("reference.verify._library", return_value="unknown unknown unknown"):
-                with self.assertRaises(Unsupported):
+                with self.assertRaises(Unresolved):
                     validate(d)
 
     def test_chord_bound_and_file_binding(self):

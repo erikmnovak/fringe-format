@@ -20,16 +20,10 @@ dense        ::= 'matrix' H 'dense' EOL (scalar (H scalar)* EOL)*
 sparse       ::= 'matrix' H 'sparse' EOL (positive H positive H scalar EOL)*
 scalar       ::= ('+' | '-')? natural ('/' positive)?
 
-formula      ::= conjunction ('or' conjunction)*
-conjunction  ::= condition ('and' condition)*
-condition    ::= 'not' condition | 'true' | 'false' | '(' formula ')'
-               | sum comparison sum
-comparison   ::= '<' | '<=' | '==' | '>=' | '>'
-sum          ::= product (('+' | '-') product)*
-product      ::= signed (('*' signed) | ('/' positive))*
-signed       ::= ('+' | '-')* power
-power        ::= primary ('^' natural)?
-primary      ::= natural | name | '(' sum ')'
+/* The formula production is supplied by the selected language.
+   Default: languages/polynomial-qq-1.ebnf.
+   With requires fringe.restricted-analytic 1: extend those rules using
+   languages/restricted-analytic-1.ebnf. See languages/README.md. */
 
 name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */
 natural      ::= [0-9]+

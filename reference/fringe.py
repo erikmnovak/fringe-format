@@ -5,8 +5,13 @@ from pathlib import Path
 import re
 from math import isqrt
 
-from .regions import (Invalid, Unsupported, Parser, evaluate, limit, name,
-                      natural, render, require, scalar)
+from .regions import (Invalid, Unsupported, Unresolved, Parser, evaluate, limit, name,
+                      natural, render, require, scalar, support)
+
+
+DEFAULT = "PolynomialQQ"
+ANALYTIC = "RestrictedAnalytic"
+ANALYTIC_ID = "fringe.restricted-analytic"
 
 
 def check_prime(p):
@@ -43,12 +48,17 @@ def records(text):
 class Fringe:
     prime: int  # zero represents Q
     parameters: tuple
-    regions: dict
+    regions: dict  # normalized polynomials or syntax-checked analytic formulas
     columns: tuple
     rows: tuple
     entries: dict  # one-based (row, column) -> nonzero coefficient
+    language: str = DEFAULT
+
+    def require_polynomial(self, operation):
+        support(self.language == DEFAULT, f"{operation} unavailable for {self.language} 1")
 
     def mask(self, point):
+        self.require_polynomial("evaluation")
         require(len(point) == len(self.parameters), "wrong number of coordinates")
         require(all(type(x) in (int, Fraction) for x in point), "use exact coordinates")
         active = {k for k, f in self.regions.items() if evaluate(f, point)}
@@ -76,8 +86,12 @@ class Fringe:
     def text(self, sparse=True):
         field = f"Fp {self.prime}" if self.prime else "Q"
         lines = ["fringe 1", "field " + field, "parameters " + " ".join(self.parameters)]
+        support(self.language in (DEFAULT, ANALYTIC), "cannot write unknown region language")
+        if self.language == ANALYTIC:
+            lines.append(f"requires {ANALYTIC_ID} 1")
         for k, f in self.regions.items():
-            lines.append(f"region {k} = {render(f, self.parameters)}")
+            formula = f if self.language == ANALYTIC else render(f, self.parameters)
+            lines.append(f"region {k} = {formula}")
         lines.extend((" ".join(("columns", *self.columns)), " ".join(("rows", *self.rows))))
         if sparse or not self.columns:
             lines.append("matrix sparse")
@@ -137,16 +151,21 @@ def read_text(text):
         limit(len(params) <= 64, "more than 64 parameters")
         regions = {}
         row = next_record()
-        if row[0] == "requires":
+        language = DEFAULT
+        while row[0] == "requires":
             require(len(row) == 3 and re.fullmatch(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+", row[1])
                     and re.fullmatch("[1-9][0-9]*", row[2]), "malformed requires record")
-            raise Unsupported(f"unknown required extension {row[1]} version {row[2]}")
+            support(row[1:] == [ANALYTIC_ID, "1"],
+                    f"unknown required extension {row[1]} version {row[2]}")
+            require(language == DEFAULT, f"repeated requirement {row[1]}")
+            language = ANALYTIC
+            row = next_record()
         while row[0] == "region":
             match = re.fullmatch(r"region ([A-Za-z_][A-Za-z_0-9]*) *= *(.*)", " ".join(row))
             require(match, "expected region name = formula")
             key, source = match.groups()
             require(name(key) not in regions, f"duplicate region {key}")
-            regions[key] = Parser(source, params).parse()
+            regions[key] = Parser(source, params, restricted=language == ANALYTIC).parse()
             row = next_record()
 
         def references(tokens, keyword):
@@ -183,8 +202,8 @@ def read_text(text):
         extra = next(stream, None)
         if extra:
             raise Invalid(f"content after end at line {extra[0]}")
-        return Fringe(prime, params, regions, cols, rows, entries)
-    except (Invalid, Unsupported) as exc:
+        return Fringe(prime, params, regions, cols, rows, entries, language)
+    except (Invalid, Unsupported, Unresolved) as exc:
         raise type(exc)(f"line {line}: {exc}") from exc
 
 

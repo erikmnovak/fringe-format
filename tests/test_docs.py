@@ -83,6 +83,20 @@ class Documentation(unittest.TestCase):
                         if args[0] in ("compare", "claim"):
                             self.assertEqual(data["matched_regions"], not expected)
 
+    def test_supported_syntax_and_unsupported_semantics(self):
+        file = "examples/subanalytic/projected-arc.fringe"
+        result = run_cli(["parse", file])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["language"], "RestrictedAnalytic")
+        for action in (["check", file], ["to-json", file], ["at", file, "0,1"]):
+            refusal = run_cli(action)
+            self.assertEqual(refusal.returncode, 3)
+            self.assertFalse(refusal.stdout)
+            self.assertTrue(refusal.stderr.startswith("unsupported:"))
+        limited = run_cli(["at", "examples/basic/interval.fringe", "1"*257])
+        self.assertEqual(limited.returncode, 3)
+        self.assertTrue(limited.stderr.startswith("unresolved:"))
+
     def test_cli_errors(self):
         for args, code in [
             (["check", "conformance/invalid/not-up.fringe"], 1),
