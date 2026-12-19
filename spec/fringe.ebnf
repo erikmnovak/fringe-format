@@ -1,4 +1,5 @@
-/* Fringe core grammar, version 1. Apply the record rules of section 2 before tokenizing.
+/* Fringe core grammar, version 1. See fringe.md for the specification.
+   Apply the record rules in section 2 before tokenizing.
    EOL is a logical record terminator, including the last record at EOF.
    H is required horizontal space. Inside a formula optional horizontal
    space is implicit between tokens. Take longest tokens. In a scalar,
@@ -6,7 +7,7 @@
    Single quotes mark literal text. In 'region' H name, the author
    chooses the name. In 'matrix' H 'dense', both words are literal.
    Postfix ?, * and + mean optional, zero or more, and one or more.
-   See sections 2 to 6 for value, shape, scope and validity constraints. */
+   Section 4 gives the validity conditions and section 6 covers extensions. */
 
 /* The four lines group the preamble, region definitions, column and row
    assignments, and matrix entries. Consume the entire document. */
@@ -23,7 +24,7 @@ region       ::= 'region' H name H? '=' H? formula EOL
 columns      ::= 'columns' (H name)* EOL
 rows         ::= 'rows' (H name)* EOL
 
-/* Section 4 fixes the repetition counts. Dense form has one record per
+/* Section 2 fixes the repetition counts. Dense form has one record per
    row and one scalar per column. In sparse form the unsigned integer
    after 'sparse' gives the exact number of nonzero entries that follow. */
 dense        ::= 'matrix' H 'dense' EOL (scalar (H scalar)* EOL)*
@@ -33,8 +34,8 @@ scalar       ::= ('+' | '-')? natural ('/' positive)?
 
 /* The formula production is supplied by the selected language.
    Default: languages/polynomial-qq.ebnf.
-   The record 'requires fringe.restricted-analytic' adds the rules in
-   languages/restricted-analytic.ebnf. See languages/README.md. */
+   The record 'requires fringe.restricted-analytic' selects the extension
+   in languages/restricted-analytic.ebnf. See README.md for examples. */
 
 name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */
 natural      ::= [0-9]+

@@ -1,8 +1,9 @@
-/* RestrictedAnalytic. Start with polynomial-qq.ebnf. Replace only
-   primary and condition by the two productions below, and add function.
+/* RestrictedAnalytic grammar. See restricted-analytic.md for the specification.
+   Start with polynomial-qq.ebnf. Replace primary and condition with the
+   two rules below and add function.
    All references including nested calls use these resulting rules.
    Function names and 'exists' are contextual before '('.
-   The comma is a single token. See restricted-analytic.md for scope. */
+   The comma is a single token. */
 
 primary      ::= natural | name | '(' sum ')' | function '(' sum ')'
 function     ::= 'rexp' | 'rsin' | 'rcos'

@@ -20,7 +20,7 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 [rejections.json](rejections.json) groups the files in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/) by what they illustrate. The names below are keys in that file. Paths start in this directory.
 
 - `parse_invalid` covers errors in the structure of a file. For example, [reference.fringe](invalid/reference.fringe) uses a region called `missing` without defining it. [region-twice.fringe](invalid/region-twice.fringe) defines `born` twice.
-- `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#5-validity) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
+- `geometry_invalid` and `analytic_geometry_invalid` cover legal formulas that violate the [conditions on the regions](../spec/fringe.md#4-validity-conditions) in their assigned roles. In [not-up.fringe](invalid/not-up.fringe), the column region `t^2 >= 1` contains $-1$ and omits $0$, so it fails upward closure. The [analytic example](analytic-invalid/not-up.fringe) violates the same condition using a restricted sine.
 - `unsupported` groups the files that require `org.example.restricted`. For example, in [unknown-formula.fringe](unsupported/unknown-formula.fringe) the extension determines what `positive(t)` means. The core alone cannot settle whether this formula is valid.
 
 Compare [one declaration](unsupported/required-extension.fringe) with [two declarations](invalid/repeated-unknown.fringe) of the same unfamiliar identifier. The second file violates the [preamble rules](../spec/fringe.md#invalid-declarations-and-unknown-extensions) because it repeats an identifier. The same rule applies to [two declarations of RestrictedAnalytic](analytic-invalid/double-requirement.fringe).
@@ -82,7 +82,7 @@ If your program uses other bases, convert its results to the specified row coord
 
 ## Checking a file after writing it
 
-Read a file, write it in the other matrix storage form when [the dimensions permit it](../spec/fringe.md#4-matrices), then read the result. Compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance) with the original, including unused definitions and the order and repetitions in both lists. Check each matrix entry in its field. A writer can change `-1` to `4` over $\mathbb F_5$ because both represent the same element.
+Read a file, write it in the other matrix storage form when [the dimensions permit it](../spec/fringe.md#matrices), then read the result. Compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance) with the original, including unused definitions and the order and repetitions in both lists. Check each matrix entry in its field. A writer can change `-1` to `4` over $\mathbb F_5$ because both represent the same element.
 
 Use [projections.json](answer-keys/projections.json) to check the coefficients in the following files before and after writing. Integer coordinates appear as numbers, nonintegral rational coordinates as fraction strings, and elements of $\mathbb F_p$ as integers from $0$ to $p-1$.
 

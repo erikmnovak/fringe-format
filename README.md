@@ -2,7 +2,7 @@
 
 A `.fringe` file describes a multiparameter persistence module. It gives a **fringe presentation** consisting of a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
 
-The **[Fringe specification](spec/fringe.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes. The **[example collection](examples/README.md)** contains complete `.fringe` files and explains what to check in each one.
+The **[Fringe core specification](spec/fringe.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes. The **[example collection](examples/README.md)** contains complete `.fringe` files and explains what to check in each one.
 
 ## The four parts of a Fringe file
 
@@ -64,7 +64,7 @@ The structure map from $s$ to $t$ keeps the coordinate when $0\le s\le t<2$, so 
 
 ## Which regions can the matrix use?
 
-The interval illustrates the [three conditions on the regions](spec/fringe.md#5-validity).
+The interval illustrates the [three conditions on the regions](spec/fringe.md#4-validity-conditions).
 
 1. Each column region must be an **upset**. If a column is active at $p$, it stays active at every $q\ge p$. Once $t\ge0$, increasing $t$ keeps the column active.
 2. Each row region must be a **downset**. If a row is active at $q$, it was active at every $p\le q$. Whenever $t<2$, decreasing $t$ keeps the row active.
@@ -123,9 +123,9 @@ Here $p\le q$ and the map is $(a,b)\mapsto a$. It sends both $(1,1)$ and $(1,-1)
 
 ## Language specifications
 
-Every file uses the [Fringe core](spec/fringe.md) and one **region language**. The core determines how the matrix and regions define the module. The [core grammar](spec/fringe.ebnf) specifies which records appear in the file and in what order. The region language determines which formulas can follow `=` in a `region` record and which grades satisfy each formula.
+Every file uses the [Fringe core](spec/fringe.md) and one **region language**. The **[specification overview](spec/README.md)** pairs each specification with its grammar and shows how the two grammars work together in a `region` record.
 
-In `region early = 4*y < 1`, the core identifies `early` as the name of the region. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), interprets `4*y < 1` as the set of points $(x,y)$ with $y<1/4$. Its formulas describe semialgebraic regions over the rationals, including piecewise linear regions.
+The core defines how to assign regions to the rows and columns of a matrix. The region language determines which formulas can follow `=` and which grades satisfy them. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions.
 
 A [language extension](spec/fringe.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line at the end of the preamble selects this language for every region definition. The excerpt below shows where the first part ends and the second begins.
 
@@ -139,8 +139,6 @@ region birth = exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)
 We chose `birth` as the name of the region and `t` as the variable local to `exists`. The language supplies `exists` and `rexp`. Only `x` and `y` are parameters.
 
 A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc with $0\le t\le1$ satisfies both $t\le x$ and $e^{-t}\le y$. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
-
-The [region language registry](spec/languages/README.md) lists the grammars and explains how to [define another language](spec/languages/README.md#defining-another-language).
 
 ## Guides
 
@@ -157,7 +155,7 @@ The [conformance guide](conformance/README.md) pairs valid files with expected r
 
 ## Contributing
 
-To propose a new [region language](spec/languages/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
+To propose a new [region language](spec/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
 
 ## License
 
