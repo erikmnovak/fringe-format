@@ -10,7 +10,7 @@ Comparisons of affine polynomials give linear constraints. Combining them with `
 
 ## 2. Syntax
 
-In `region early = 4*y < 1`, the author chooses `early` as the [region name](../fringe.md#names-and-keywords). The formula `4*y < 1` uses the parameter `y` declared by `parameters x y`. The line `rows everywhere early` assigns this region to row 2 in the [example with two columns](../../README.md#how-two-vectors-become-equal).
+In `region early = 4*y < 1`, the author chooses `early` as the [region name](../fringe.md#names-and-keywords). The formula `4*y < 1` uses the parameter `y` declared by `parameters x y`. The line `rows everywhere early` assigns this region to row 2 in the [example with two columns](../../guide/maps.md#two-columns-above-a-parabola).
 
 Build formulas from `true`, `false` and comparisons using `<`, `<=`, `==`, `>=` or `>`. Combine them with `not`, `and` and `or`. Each comparison has exactly one comparison symbol. To express the closed interval $[0,1]$, write `0 <= x and x <= 1`.
 

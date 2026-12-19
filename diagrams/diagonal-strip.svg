@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="423" viewBox="0 0 1000 423" role="img" aria-labelledby="title desc">
+<title id="title">The strip where the column and row are both active</title>
+<desc id="desc">From left to right, x + y is at least 0, less than 2, and in the interval from 0 inclusive to 2 exclusive. The dots at (−1, 1), (0, 0) and (1, −1) are three incomparable minimal grades of the strip.</desc>
+<rect width="1000" height="423" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<path d="M333 23 L333 371" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<path d="M667 23 L667 371" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="167" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#086b64">Column region</text>
+<text x="167" y="65" text-anchor="middle" font-size="20" font-weight="400" fill="#142947">x + y ≥ 0</text>
+<path d="M46 151 L234.8 339.8 L293.8 339.8 L293.8 92 L46 92 Z" fill="#c9eee7" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M81.4 339.8 L81.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M46 304.4 L293.8 304.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="81.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="36" y="310.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="140.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">0</text>
+<text x="36" y="251.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">0</text>
+<path d="M199.4 339.8 L199.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M46 186.4 L293.8 186.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="199.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">1</text>
+<text x="36" y="192.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">1</text>
+<path d="M258.4 339.8 L258.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M46 127.4 L293.8 127.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="258.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">2</text>
+<text x="36" y="133.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">2</text>
+<path d="M46 245.4 L297.3 245.4" fill="none" stroke="#788fa1" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M301.8 245.4 l-9 -4.5 l-0 9 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M140.4 339.8 L140.4 88.5" fill="none" stroke="#788fa1" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M140.4 84 l-4.5 9 l9 0 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="311.8" y="251.4" text-anchor="middle" font-size="18" font-weight="600" fill="#142947">x</text>
+<text x="157.4" y="93" text-anchor="middle" font-size="18" font-weight="600" fill="#142947">y</text>
+<path d="M46 151 L234.8 339.8" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<text x="500" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#3644a5">Row region</text>
+<text x="500" y="65" text-anchor="middle" font-size="20" font-weight="400" fill="#142947">x + y &lt; 2</text>
+<path d="M379 339.8 L626.8 339.8 L626.8 280.8 L438 92 L379 92 Z" fill="#dce1ff" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M414.4 339.8 L414.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M379 304.4 L626.8 304.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="414.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="369" y="310.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="473.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">0</text>
+<text x="369" y="251.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">0</text>
+<path d="M532.4 339.8 L532.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M379 186.4 L626.8 186.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="532.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">1</text>
+<text x="369" y="192.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">1</text>
+<path d="M591.4 339.8 L591.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M379 127.4 L626.8 127.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="591.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">2</text>
+<text x="369" y="133.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">2</text>
+<path d="M379 245.4 L630.3 245.4" fill="none" stroke="#788fa1" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M634.8 245.4 l-9 -4.5 l-0 9 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M473.4 339.8 L473.4 88.5" fill="none" stroke="#788fa1" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M473.4 84 l-4.5 9 l9 0 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="644.8" y="251.4" text-anchor="middle" font-size="18" font-weight="600" fill="#142947">x</text>
+<text x="490.4" y="93" text-anchor="middle" font-size="18" font-weight="600" fill="#142947">y</text>
+<path d="M626.8 280.8 L438 92" fill="none" stroke="#3644a5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="833" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#a34410">Intersection</text>
+<text x="833" y="65" text-anchor="middle" font-size="20" font-weight="400" fill="#142947">0 ≤ x + y &lt; 2</text>
+<path d="M712 151 L900.8 339.8 L959.8 339.8 L959.8 280.8 L771 92 L712 92 Z" fill="#fde6ca" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M747.4 339.8 L747.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M712 304.4 L959.8 304.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="747.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="702" y="310.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">−1</text>
+<text x="806.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">0</text>
+<text x="702" y="251.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">0</text>
+<path d="M865.4 339.8 L865.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M712 186.4 L959.8 186.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="865.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">1</text>
+<text x="702" y="192.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">1</text>
+<path d="M924.4 339.8 L924.4 92" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M712 127.4 L959.8 127.4" fill="none" stroke="#becdda" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="924.4" y="360.8" text-anchor="middle" font-size="17" font-weight="400" fill="#465d72">2</text>
+<text x="702" y="133.4" text-anchor="end" font-size="17" font-weight="400" fill="#465d72">2</text>
+<path d="M712 245.4 L963.3 245.4" fill="none" stroke="#788fa1" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M967.8 245.4 l-9 -4.5 l-0 9 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M806.4 339.8 L806.4 88.5" fill="none" stroke="#788fa1" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M806.4 84 l-4.5 9 l9 0 Z" fill="#788fa1" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="977.8" y="251.4" text-anchor="middle" font-size="18" font-weight="600" fill="#142947">x</text>
+<text x="823.4" y="93" text-anchor="middle" font-size="18" font-weight="600" fill="#142947">y</text>
+<path d="M712 151 L900.8 339.8" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<path d="M959.8 280.8 L771 92" fill="none" stroke="#3644a5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<circle cx="747.4" cy="186.4" r="6.4" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="806.4" cy="245.4" r="6.4" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="865.4" cy="304.4" r="6.4" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<path d="M54 396 L98 396" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<text x="109" y="402" text-anchor="start" font-size="18" font-weight="400" fill="#142947">Included boundary</text>
+<path d="M363 396 L407 396" fill="none" stroke="#3644a5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="418" y="402" text-anchor="start" font-size="18" font-weight="400" fill="#142947">Excluded boundary</text>
+<circle cx="677" cy="396" r="6.4" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<text x="695" y="402" text-anchor="start" font-size="18" font-weight="400" fill="#142947">Examples of minimal grades</text>
+</g>
+</svg>

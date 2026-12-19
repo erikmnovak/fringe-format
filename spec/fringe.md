@@ -47,7 +47,9 @@ The [zero example](../examples/basic/zero.fringe) has no region definitions. The
 
 ### Names and keywords
 
-In `region early = 4*y < 1`, the keyword `region` starts a definition. The author chooses `early` as a name for the set and uses the parameter `y` declared by `parameters x y`. In `rows everywhere early`, the second name refers back to that definition. Renaming `early` in the definition and all its references changes the [presentation](#7-interchange-and-conformance) while leaving the module unchanged.
+In [interval.fringe](../examples/basic/interval.fringe), `region born = t >= 0` starts with the keyword `region`. The author chose `born` as a name for the set and used the parameter `t` declared by `parameters t`. The line `columns born` refers back to that definition.
+
+To rename `born` to `U`, write `region U = t >= 0` and `columns U`. Changing only the assignment would leave `U` undefined. Changing both lines preserves the module, since the column still uses the same set of grades. The files differ as [presentations](#7-interchange-and-conformance) because the region names are part of the data.
 
 Some words are **keywords** only in particular positions. After `matrix` choose `dense`, `sparse`, `identity`, `diagonal` or `constant`. Where the grammar calls for a name, all five words are legal. For example, after `region dense = true`, the line `rows dense` uses the region named `dense` while `matrix dense` still specifies how to read the entries.
 
@@ -217,7 +219,7 @@ Equivalently, $M_p$ is the span of the columns of $A_p$ in the ambient space $k^
 \dim M_p=\mathrm{rank}_k(A[J_p,I_p]).
 ```
 
-If either list is empty, $M_p$ is the zero space. An active column gives the zero vector exactly when all its entries in $J_p$ vanish. Reading $A_p$ in file order, each column increases the rank by one exactly when its vector lies outside the span of the preceding columns. See the [two examples of rank one](../README.md#which-columns-contribute-to-the-dimension).
+If either list is empty, $M_p$ is the zero space. An active column gives the zero vector exactly when all its entries in $J_p$ vanish. Reading $A_p$ in file order, each column increases the rank by one exactly when its vector lies outside the span of the preceding columns. See the [two examples of rank one](../guide/maps.md#which-columns-contribute-to-the-dimension).
 
 ### Support of the module
 

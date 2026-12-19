@@ -1,0 +1,14 @@
+fringe
+field Q
+parameters x y
+
+region born = x + y >= 0
+region alive = x + y < 2
+region early = x + y < 1
+
+columns born born
+rows alive early
+
+matrix dense
+  1  1
+  1 -1

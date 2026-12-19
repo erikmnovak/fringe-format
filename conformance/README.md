@@ -227,6 +227,21 @@ In [no-columns.fringe](../examples/algebra/no-columns.fringe) the column list is
 
 If your program uses other bases, convert its results to the specified row coordinates. Use the same change of basis at a grade for every incoming and outgoing map.
 
+### Following the two columns across the strip
+
+In [diagonal.fringe](../examples/pl/diagonal.fringe), $(0,0)$ and $(1,-1)$ have the same coordinate sum, but neither is below the other. Check the two maps **to** $(1,0)$, one from each grade. Both send $1$ to $1$.
+
+In [diagonal-two-columns.fringe](../examples/pl/diagonal-two-columns.fringe), follow the two columns along $p=(0,0)\le q=(1,0)\le r=(2,0)$. Both stay active throughout. Compare the [projected columns](answer-keys/projections.json) with the [ranks](answer-keys/queries.json).
+
+| Map | `source_rows` | `target_rows` | `projected_columns` | Rank |
+| --- | --- | --- | --- | --- |
+| $p\to p$ | `[1,2]` | `[1,2]` | `[[1,1],[1,-1]]` | 2 |
+| $p\to q$ | `[1,2]` | `[1]` | `[[1],[1]]` | 1 |
+| $q\to r$ | `[1]` | `[]` | `[[],[]]` | 0 |
+| $p\to r$ | `[1,2]` | `[]` | `[[],[]]` | 0 |
+
+At $q$ the two images coincide. Keep both in the list. At $r$ neither row remains, so each column has zero coordinates. Projecting through $q$ and projecting directly to $r$ must both give `[[],[]]`. A result of `[[0],[0]]` would give the same rank but would retain a row.
+
 ### Checking a column when its row is inactive
 
 In [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) and [exponential-band.fringe](../examples/subanalytic/exponential-band.fringe), the only row requires $x\le1$. At $x=2$ the space is therefore zero for every $y$. The column still has its own [membership condition](../guide/subanalytic.md#describe-the-birth-in-two-ways), $y\ge e^{-1}$.

@@ -2,327 +2,175 @@
 
 Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is a standalone file format for writing them down.
 
-A `.fringe` file describes a persistence module using a matrix and a **region** of parameter space for each row and each column. To find the vector space at a point, we keep exactly the rows and columns whose regions contain that point. Each column of the resulting matrix is a vector. The space consists of all linear combinations of these vectors.
+A **persistence module** over a field assigns a vector space $M_p$ to each point $p$ of a partially ordered set (a **poset**) and a linear map $M_p\to M_q$ to each pair $p\le q$. We call the points **grades** and the maps **structure maps**. The map from a grade to itself is the identity. For $p\le q\le r$, going through $q$ gives the same map as going directly from $p$ to $r$.
 
-In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). In that example, we use the matrix $[1]$ over $\mathbb Q$. Since both the row region and the column region contain the entire curve, the same column supplies the vector $1$ at every point along it.
+A fringe presentation describes the module by a matrix over that field and a **region** for each column and each row. Each region specifies the grades where we keep its column or row. The matrix and its regions determine every space and map of the module. Even when the parameters vary continuously, we can describe the module exactly without sampling it on a grid.
 
-The matrix and its regions determine [all the vector spaces and linear maps](guide/maps.md) of the module, even when the parameters vary continuously. We can therefore describe the module exactly without sampling it on a grid.
-
-Let’s read one file twice. First we’ll look at its [structure](#the-four-parts-of-a-fringe-file) to see what goes in each of the four parts. Then we’ll use the [Fringe core, grading domain and region language](#how-to-interpret-a-fringe-file) to interpret those same lines and [recover the spaces and maps](#how-a-matrix-specifies-the-spaces).
+Let’s read one file twice. First we’ll see [how the file is organized](#the-four-parts-of-a-fringe-file). Then we’ll [interpret the same lines](#how-to-interpret-a-fringe-file) and use them to [compute the spaces and maps](#how-a-presentation-determines-a-persistence-module).
 
 ## The four parts of a Fringe file
 
-The file [interval.fringe](examples/basic/interval.fringe) describes a single bar $[0,2)$. We want a copy of $\mathbb Q$ at each point of the interval and the zero space elsewhere. Within the interval, every map should send $1$ to $1$.
-
-Our [fringe presentation](spec/fringe.md#1-mathematical-scope) uses the same matrix $[1]$ as in the example with the curve. Here we call the real parameter `t`. We assign the region **`born`** ($t\ge0$) to the column and **`alive`** ($t<2$) to the row. We keep the entry $1$ exactly where the two regions overlap, on $[0,2)$.
+Our first `.fringe` file, [interval.fringe](examples/basic/interval.fringe), describes the interval module for $[0,2)$. We want the space to be $\mathbb Q$ throughout the interval and zero elsewhere. Between any two grades in the interval, the map from the smaller grade to the larger should send $1$ to $1$.
 
 ```text
 # 1. Preamble
 fringe
-field Q                # Q selects the rational numbers.
-parameters t           # Name the parameter t.
+field Q
+parameters t
 
 # 2. Region definitions
-region born = t >= 0   # Name this region born.
-region alive = t < 2   # Name this region alive.
+region born = t >= 0
+region alive = t < 2
 
 # 3. Column and row assignments
-columns born           # Use born for the column.
-rows alive             # Use alive for the row.
+columns born
+rows alive
 
 # 4. Matrix entries
-matrix dense           # dense is a keyword. List every entry by row.
+matrix dense
   1
 ```
 
-A `#` starts a comment. You can omit the numbered headings and blank lines as long as you keep the four parts in order. We write $A$ for the matrix, which has no name in the file.
+A `#` starts a comment that runs to the end of the line. We can omit the numbered headings and blank lines, keeping the four parts in order.
 
-| Part | What you write |
-| --- | --- |
-| 1. Preamble | Specify [where the module is defined](#how-to-interpret-a-fringe-file) and choose a field for the matrix. Here the header `fringe` and `parameters t` give the real line, and `field Q` makes the entries rational. |
-| 2. Region definitions | Name each region and give the condition for belonging to it. For example, `region born = t >= 0` gives the name `born` to the set of all $t\ge0$. |
-| 3. Column and row assignments | After `columns` and `rows`, assign the regions in matrix order. The two lists determine the shape of $A$. Number each list from 1, even when it [spans several lines](guide/compact.md#writing-long-lists-of-names). |
-| 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. You can also specify [identity, diagonal and constant matrices](guide/compact.md#choosing-a-matrix-form) directly. |
-
-The words `region`, `columns` and `dense` have [fixed meanings in these positions](spec/fringe.md#names-and-keywords). We chose the name `born`. To rename it to `U`, change its definition in part 2 to `region U = t >= 0` and its assignment in part 3 to `columns U`. The column still uses the same region. Changing only the assignment would leave `U` undefined.
+1. The **preamble** specifies the grades, their order and the field.
+2. The **region definitions** give names to sets of grades. Here we chose the names `born` and `alive`.
+3. The **[assignments](spec/fringe.md#column-and-row-assignments)** list the regions in column order and then in row order. Here each list has one name, so the matrix has one column and one row.
+4. The **matrix entries** give the coefficients. Here `matrix dense` tells us to read all the entries one row at a time.
 
 ## How to interpret a Fringe file
 
-Should we keep column 1 of `interval.fringe` at $t=3/2$? The four parts tell us where to find the relevant lines. Three sets of rules tell us how to read them.
+At $t=3/2$, should we keep the column and the row of `interval.fringe`? The four parts tell us where to find the relevant lines. Three sets of rules tell us how to interpret them.
 
-The **[Fringe core](spec/fringe.md)** tells us how a matrix and its regions define a module on any partially ordered set (poset). For instance, `columns born` in part 3 assigns the region named `born` to column 1. We keep that column at exactly the points in `born`.
+| Part of the specification | Question | In `interval.fringe` |
+| --- | --- | --- |
+| [Grading domain](spec/README.md#grading-domains) | What are the grades and how do we compare them? | `fringe` and `parameters t` give the real line with its usual order. The choice `field Q` makes the matrix entries rational. The parameter can take any real value. |
+| [Region language](spec/README.md#selecting-a-language) | Which grades belong to each region? | [PolynomialQQ](spec/languages/polynomial-qq.md), the default for real parameters, reads `t >= 0` as $t\ge0$ and `t < 2` as $t<2$. Both hold at $3/2$. |
+| [Fringe core](spec/fringe.md) | Which regions do we use for the column and the row? | `columns born` assigns `born` to the column. `rows alive` assigns `alive` to the row. |
 
-The **[grading domain](spec/README.md#grading-domains)** specifies the points of the poset, called **grades**, and their order. The header in part 1 selects the domain. Here `fringe` and `parameters t` give us the real line with its usual order, so $3/2$ is a grade. Even though `field Q` makes the matrix entries rational, $t$ ranges over all real numbers.
+The core tells us how to recover the spaces and maps on any poset. We start by keeping a column or row at a grade exactly when its region contains that grade. We say it is **active** there. Since $3/2$ belongs to both `born` and `alive`, we keep both the column and the row.
 
-The **[region language](spec/README.md#selecting-a-language)** tells us how to read the expression after `=` in part 2. Each domain has a default language. Here we use [PolynomialQQ](spec/languages/polynomial-qq.md), the default for real parameters. In `region born = t >= 0`, the expression `t >= 0` describes the nonnegative real numbers. Since $3/2\ge0$, we keep column 1.
+## How a presentation determines a persistence module
 
-![Column 1 uses born in all four cases. On the real line the lower bound is 0 or exp(−1), on the integer line it is 0, and on the finite poset the region includes inside and every vertex above it.](diagrams/domains.svg)
+### The vector space at a grade
 
-Follow `columns born` across the diagram. Both languages on the real line accept `t >= 0`. With [RestrictedAnalytic](#changing-the-language-on-a-fixed-domain) we can also write `t >= rexp(-1)`, which moves the lower endpoint to $e^{-1}$. On the [other two domains](#grading-domains-and-region-languages) the grades themselves change. We test whether a point of the [integer lattice](#a-free-coordinate-on-the-integer-lattice) or a vertex of a [finite poset](#two-ways-out-of-a-vertex) belongs to `born`.
+At a grade $p$, keep the active rows and columns of the matrix $A$ in their original order. Call the resulting matrix $A_p$. Read each column of $A_p$ as a vector. Its entries are its coordinates, indexed by the rows we kept. All linear combinations of these vectors form the **column span** of $A_p$. This is the space $M_p$, so its dimension is the rank of $A_p$.
 
-## How a matrix specifies the spaces
+At $t=3/2$ we get $A_{3/2}=[1]$. The rational multiples of $1$ give all of $\mathbb Q$. Why is the space zero on either side of the interval? Before $0$ we lack the column. At $2$ we lose the row.
 
-At $t=3/2$ in `interval.fringe`, we also keep the row because $3/2<2$. Part 4 gives us the entry $1$. Its rational multiples form $\mathbb Q$, exactly the space we wanted. What happens at $t=2$, where we keep the column but lose the row?
-
-A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as we move up in the order. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
-
-A column or row of $A$ is **active** at $p$ if its region contains $p$. Keep just the active rows and columns, in their original order, to obtain the matrix $A_p$. Read down each column to get a vector.
-
-The product $A_pu$ is a linear combination of these columns, with coefficients given by the entries of $u$. As $u$ varies, the possible outputs form the **column span** of $A_p$, also called its **image**. This is the space $M_p$.
-
-At $t=2$ the only column has no entries, so it represents the zero vector. At $t=-1$ we have a row but no column. The only linear combination of an empty set of vectors is the empty sum, which is zero.
-
-| Grade | Column active? | Row active? | Space $M_t$ |
+| Grade | Column active? | Row active? | Space |
 | --- | --- | --- | --- |
-| $t<0$ | No | Yes | Zero, since the empty sum is zero |
-| $0\le t<2$ | Yes | Yes | $\mathbb Q$, since multiplication by 1 gives every rational number |
-| $t\ge2$ | Yes | No | Zero, since the output has no coordinates |
+| $t<0$ | No | Yes | Zero. With no columns the only linear combination is the empty sum. |
+| $0\le t<2$ | Yes | Yes | $\mathbb Q$. The vector $1$ spans the space. |
+| $t\ge2$ | Yes | No | Zero. The column has no entries and represents the zero vector. |
 
-### Which regions can the matrix use?
-
-In the interval, once the column appears it stays, and once the row disappears it never returns. The [Fringe core](spec/fringe.md#4-validity-conditions) makes these requirements precise for any poset and specifies when we may use a nonzero entry.
-
-1. Each column region must be an **upset**. If a column is active at $p$, it stays active at every $q\ge p$. Once $t\ge0$, increasing $t$ keeps the column active.
-2. Each row region must be a **downset**. If a row is active at $q$, it was active at every $p\le q$. Whenever $t<2$, decreasing $t$ keeps the row active.
-3. For each **nonzero entry**, its row and column must be active together at some grade. The entry $1$ occurs in the active matrix throughout $[0,2)$.
-
-What if we replace `region alive = t < 2` with `region alive = t < 0`? Both regions still satisfy their order conditions, but no grade satisfies both $t\ge0$ and $t<0$. The [resulting file](conformance/invalid/empty-overlap.fringe) is invalid because its entry $1$ never occurs in an active matrix. Replacing the entry by $0$ gives a valid presentation of the zero module.
+Every nonzero entry in a Fringe file must occur in $A_p$ for at least one grade $p$. In this file the two regions [overlap](guide/regions.md#when-do-the-regions-have-to-overlap) throughout $[0,2)$.
 
 ### How the rows determine the maps
 
-Take two grades $p\le q$. To [follow a vector](guide/maps.md) from $M_p$ to $M_q$, keep just the coordinates whose rows are active at $q$. For instance, if both rows of a matrix are active at $p$ and only the first is active at $q$, the map sends $(a,b)$ to $a$. Why does the result always belong to $M_q$?
+In the interval, the map from $s$ to $t$ keeps the only coordinate whenever $0\le s\le t<2$, so it is the identity. The map from $3/2$ to $2$ deletes that coordinate and sends every vector to zero.
 
-By the [order conditions](guide/regions.md), every row active at $q$ was active at $p$, and every column active at $p$ stays active at $q$. Keeping the rows active at $q$ therefore sends each column of $A_p$ to the column of $A_q$ with the same index in the original matrix. This projection sends a linear combination of columns to the same combination of their images.
+In general, to send a vector from $M_p$ to $M_q$ for $p\le q$, **keep the coordinates whose rows are active at $q$**. Why does this projection give a vector in $M_q$? Two [conditions on the regions](spec/fringe.md#4-validity-conditions) make the rule work.
 
-In the interval file, the map from $s$ to $t$ keeps the only coordinate when $0\le s\le t<2$, so it is the identity. The map from $3/2$ to $2$ deletes that coordinate and sends every vector to zero. Changing `t < 2` to `t <= 2` includes the right endpoint and makes this map the identity as well.
+- Each column region is an **upset**. Every column active at $p$ stays active at $q$. For instance, increasing $t$ preserves $t\ge0$.
+- Each row region is a **downset**. Every row active at $q$ was already active at $p$. Decreasing $t$ preserves $t<2$.
 
-## Examples with one row and one column
+Thus deleting coordinates sends each column of $A_p$ to the column of $A_q$ with the same original index. It sends a linear combination of columns to the same combination of their images. At $p=q$ we delete nothing. For $p\le q\le r$, projecting twice keeps exactly the rows we would keep by projecting directly to $r$.
 
-Keep `field Q` and the matrix $[1]$. Wherever the two regions overlap, the space is $\mathbb Q$. At every other grade it is zero. How much can we change by varying just the preamble and the region definitions?
+## From one parameter to two
 
-### Grading domains and region languages
-
-Compare [the real interval](examples/basic/interval.fringe), [its restriction to the integers](examples/lattice/interval.fringe) and [a chain of three vertices](examples/finite/interval.fringe). Parts 3 and 4 are identical in all three files. Each uses `columns born`, `rows alive` and the matrix $[1]$.
-
-| What does the file specify? | Real line | Integer line | Finite chain |
-| --- | --- | --- | --- |
-| Header | [`fringe`](spec/domains/real.md) | [`fringe lattice`](spec/domains/lattice.md) | [`fringe finite`](spec/domains/finite.md) |
-| Grades | `parameters t` | `parameters t` | `vertices before inside after` |
-| Order | Usual order on $\mathbb R$ | Usual order on $\mathbb Z$ | The pairs `before inside` and `inside after` |
-| Default language | [PolynomialQQ](spec/languages/polynomial-qq.md) | [Flange](spec/languages/flange.md) | [Finite](spec/languages/finite.md) |
-| Expression for `born` | `t >= 0` | `flat(0)` | `up(inside)` |
-| Expression for `alive` | `t < 2` | `injective(1)` | `down(inside)` |
-| Where is the space nonzero? | $0\le t<2$ | $t=0$ or $t=1$ | Only at `inside` |
-
-Why [declare the lattice](guide/flange.md#why-declare-the-lattice) if we can already write `t >= 0` and `t < 2`? At $3/2$ the real interval gave us $\mathbb Q$. Changing the row condition to `t <= 1` would give us the zero space there. On the integer line there is no grade $3/2$ at all. The last integer below $2$ is $1$, so `injective(1)` gives exactly the row we need.
-
-On the finite chain each pair puts its first vertex below its second. The region `up(inside)` contains `inside` and `after`, while `down(inside)` contains `before` and `inside`. Only `inside` belongs to both.
-
-Send $t<0$ to `before`, $0\le t<2$ to `inside` and $t\ge2$ to `after`. This assignment preserves order on either line and matches the active columns and rows. The finite file gives the spaces and maps at the three vertices. To [recover them at the original grades](guide/finite.md#an-interval-and-three-vertices), we also need the assignment and its domain.
-
-### A free coordinate on the integer lattice
-
-The integer interval used a lower bound for the column and an upper bound for the row. What if we want the space to be $\mathbb Q$ at $x=0,1,2$ for **every** integer $y$ and zero everywhere else? In [strip.fringe](examples/lattice/strip.fringe) a star in the second position leaves $y$ free.
+What happens if we replace $t$ by $x+y$ in the interval? In [diagonal.fringe](examples/pl/diagonal.fringe) we change just three lines. The assignments and the matrix $[1]$ stay the same.
 
 ```text
-# 1. Preamble
-fringe lattice
-field Q
 parameters x y
 
-# 2. Region definitions
-region F = flat(0, *)
-region E = injective(2, *)
-
-# 3. Column and row assignments
-columns F
-rows E
-
-# 4. Matrix entries
-matrix dense
-  1
+region born = x + y >= 0
+region alive = x + y < 2
 ```
 
-With `fringe lattice` and `parameters x y`, a grade is a pair of integers. We compare grades **coordinatewise**, so $p\le q$ means that each coordinate of $p$ is at most the corresponding coordinate of $q$.
+A grade is now a point $(x,y)$ in the real plane. We compare grades **coordinatewise**. We have $(x,y)\le(u,v)$ when $x\le u$ and $y\le v$. Increasing either coordinate preserves $x+y\ge0$, and decreasing either preserves $x+y<2$.
 
-We chose the names `F` and `E`. The [Flange language](spec/languages/flange.md) supplies `flat` and `injective`. Here `flat(0, *)` means $x\ge0$ and `injective(2, *)` means $x\le2$. A **flange presentation** uses a flat for each column and an injective for each row.
+![The column region includes the line x + y = 0. The row region excludes x + y = 2. Their intersection is the strip between the two lines, with three points marked on the included edge.](diagrams/diagonal-strip.svg)
 
-![Filled dots show the column region, the row region and their intersection. At every integer height the shared positions are 0, 1 and 2.](diagrams/strip.svg)
+The space is $\mathbb Q$ on the strip $0\le x+y<2$ and zero elsewhere. As in the interval, every map between comparable grades in the strip is the identity. The sum tells us whether a grade belongs to the strip. To decide whether the module assigns a map from one grade to another, we still need both coordinates.
 
-At $(0,-1)$ and $(2,1)$ the active matrix is $[1]$, and the map between them keeps the coordinate. One more step to $(3,1)$ removes the row and sends 1 to zero. Why use a star instead of a very small lower bound? For any integer bound on $y$ there is a lower grade in the strip that the column would miss.
+### How many generators does the strip need?
 
-### Changing the language on a fixed domain
+On the real line, the vector $1$ at $t=0$ generates the whole interval module. Its image spans the space at every grade in the interval. On the strip, the three marked grades $(-1,1)$, $(0,0)$ and $(1,-1)$ all have sum zero. No two are comparable, so there is no structure map from one to another.
 
-How can we write the example from the introduction, with a birth at every point of a curve? Take the arc $(t,e^{-t})$ for $0\le t\le1$. The column region must contain every point of the arc and every point above it in the coordinatewise order.
+To **generate** a persistence module, we choose vectors at individual grades. At each grade $p$, the vectors chosen there and the images of those chosen below $p$ must together span $M_p$.
 
-On the [real plane](spec/domains/real.md) both languages use the same grades $(x,y)$ and the same order. [PolynomialQQ](spec/languages/polynomial-qq.md) uses polynomial comparisons with rational coefficients. These can describe a parabola, but [cannot describe this exponential boundary](guide/subanalytic.md#why-polynomial-regions-cannot-describe-the-band). [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and quantification over real variables.
+Take any $p$ on the line $x+y=0$. At any grade strictly below $p$, at least one coordinate is smaller and neither is larger. The sum is negative, so that grade lies outside the strip and its space is zero. This makes $p$ a **minimal grade** of the strip. To span $\mathbb Q$ at $p$ we need a generator at $p$ itself. This holds at every point of the line.
 
-In [projected-arc.fringe](examples/subanalytic/projected-arc.fringe) the line `requires fringe.restricted-analytic` in part 1 lets us use `exists` and `rexp` in part 2.
+The single column in the file supplies the vector $1$ at all these points. These vectors generate the whole module. For any $(x,y)$ in the strip, we have $(x,-x)\le(x,y)$, and the map from $(x,-x)$ to $(x,y)$ sends $1$ to $1$.
 
-```text
-# 1. Preamble
-fringe
-field Q
-parameters x y
-requires fringe.restricted-analytic
+## When two independent vectors have the same image
 
-# 2. Region definitions
-region birth = exists(t, (
-    0 <= t and t <= 1 and
-    t <= x and rexp(-t) <= y
-))
-region cap = x <= 1 and y <= 1
+In the strip, the maps from $(0,0)$ and $(1,-1)$ to $(1,0)$ both send $1$ to $1$. Can two independent vectors **at the same grade** also have the same nonzero image?
 
-# 3. Column and row assignments
-columns birth   # We named the column region birth.
-rows cap        # We named the row region cap.
-
-# 4. Matrix entries
-matrix dense
-  1
-```
-
-Here `x` and `y` are the parameters. The variable `t` is local to `exists`. Since $0\le t\le1$, `rexp(-t)` equals $e^{-t}$. A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc satisfies both $t\le x$ and $e^{-t}\le y$.
-
-Every point of the arc also belongs to `cap` because $t\le1$ and $e^{-t}\le1$. Thus the column gives $1$ at each point on the arc. As $t$ increases, the first coordinate increases and the second decreases, so no two distinct points of the arc are comparable. A grade strictly below a point of the arc therefore lies outside `birth` and carries the zero space. This is why [each point needs its own generator](guide/subanalytic.md#why-does-one-column-suffice-for-infinitely-many-births).
-
-## Examples with several columns
-
-In the interval example, losing the only row sent every vector to zero. With two rows, we can lose one coordinate and keep the other. What happens to two vectors that differ only in the coordinate we lose?
-
-### How two vectors become equal
-
-In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as [region names](spec/fringe.md#names-and-keywords). The keyword `true` makes the region named `everywhere` the entire plane.
+In [diagonal-two-columns.fringe](examples/pl/diagonal-two-columns.fringe) we add a second column with the same region `born`. We want the two columns to agree once $x+y$ reaches $1$, so we add a second row that disappears there. We give the columns equal entries in the first row and different entries in the second.
 
 ```text
-# 1. Preamble
-fringe
-field Q
-parameters x y
+region born = x + y >= 0
+region alive = x + y < 2
+region early = x + y < 1
 
-# 2. Region definitions
-region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
-region everywhere = true   # We chose everywhere for the whole plane.
-region early = 4*y < 1     # We chose early for the region y < 1/4.
+columns born born
+rows alive early
 
-# 3. Column and row assignments
-columns U U                # Both columns use the region named U.
-rows everywhere early
-
-# 4. Matrix entries
 matrix dense
   1  1
   1 -1
 ```
 
-How large is $A$? Part 2 defines three regions. In part 3, `columns U U` gives **two columns** because each occurrence of `U` counts separately. The two names in `rows everywhere early` give two rows. Thus $A$ is a $2\times 2$ matrix whose columns differ in the second row.
+In `columns born born` each occurrence of `born` gives a separate column. For $0\le x+y<1$ both rows are active. The columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$ because the determinant is $-2$. For $1\le x+y<2$ only the first row remains, so both columns give $1$ and their span is $\mathbb Q$. Outside the strip the space is zero.
 
-Why these entries? We want the two columns to agree and remain nonzero when only the first row is active. We therefore put $1$ in both entries of that row. With this choice, the columns of $A$ are linearly independent exactly when their second coordinates differ. Over $\mathbb Q$ we choose $1$ and $-1$.
+![The dimension drops from two at p = (0, 0) to one at q = (1, 0) and zero at r = (2, 0). Projection sends the two independent vectors to 1 at q and then to zero at r.](diagrams/diagonal-maps.svg)
 
-At $p=(-1/4,1/16)$ we have $x\ge-1$, $y=x^2\ge0$ and $4y<1$, so both columns and both rows are active. The two columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$ because the determinant is $-2$. At $q=(0,1/4)$ both columns are still active, but $4y=1$ excludes the second row. Each column now consists of the single entry 1, so $M_q=\mathbb Q$.
+Follow the difference of the two vectors from $p=(0,0)$ to $q=(1,0)$. The map $(a,b)\mapsto a$ sends their difference $(0,2)$ to zero even though neither vector maps to zero. The next map, to $r=(2,0)$, deletes the last coordinate and sends their common image to zero.
 
-![The left panel gives the dimension at each point. The matrices on the right show how deleting the second coordinate sends both columns at p to 1 at q.](diagrams/two-columns.svg)
+## What can we change?
 
-Here $p\le q$ and the map is $(a,b)\mapsto a$. It sends both $(1,1)$ and $(1,-1)$ to 1 and their difference $(0,2)$ to zero. Over [the field with two elements](examples/algebra/two-columns-f2.fringe), $-1=1$, so the columns already agree at $p$. The same regions then give dimension one at both grades.
+We used the real coordinates to compare grades and test membership in regions. Once we knew which rows and columns to keep, we computed spans and projections over the field in the file. We can use the same calculation on an integer lattice or a finite poset.
 
-#### Which columns contribute to the dimension?
+### Grading domains and region languages
 
-At $q$ the active matrix is $[1,1]$. A linear combination of its columns with coefficients $u_1$ and $u_2$ gives $u_1+u_2$. For example, the coefficient pairs $(1,0)$ and $(0,1)$ both give $1$. In general, two lists of coefficients $u$ and $v$ represent the same vector precisely when $A_qu=A_qv$.
+Return to the column assignment `columns born`. It always assigns `born` to the first column. The header tells us where the grades come from, and the region language tells us which of them belong to `born`.
 
-At a fixed grade, read the columns in file order. For each column ask three questions.
+![The same column assignment on three domains. The real line admits two languages, the integer lattice uses Flange and a finite poset uses Finite.](diagrams/domains.svg)
 
-| Question | Test |
-| --- | --- |
-| Is it active? | Its region contains the grade. |
-| Does the active column give a nonzero vector? | At least one entry in the active rows is nonzero in the field. |
-| Does it increase the dimension of the span so far? | Its vector lies outside the span of the preceding active columns. |
+On the real line, both PolynomialQQ and [RestrictedAnalytic](guide/subanalytic.md#describe-the-birth-in-two-ways) accept `t >= 0`. The latter also permits `t >= rexp(-1)`, which moves the lower endpoint to $e^{-1}$. The grades and their order stay the same.
 
-In $[1,1]$ both columns are nonzero, but the second repeats the first. Compare [replacement.fringe](examples/basic/replacement.fringe) at $t=1$, where the active matrix is $[0,1]$. Both columns are active there too. The first [gives the zero vector](guide/maps.md#does-a-vector-persist-from-0-to-1), so only the second increases the dimension.
+Changing the domain changes which grades we can ask about. Keep `columns born`, `rows alive` and the matrix $[1]$ in all three files.
 
-### Two ways out of a vertex
+| Grades | `born` | `alive` | Where is the space nonzero? |
+| --- | --- | --- | --- |
+| [Real line](examples/basic/interval.fringe) | `t >= 0` | `t < 2` | $0\le t<2$ |
+| [Integer line](examples/lattice/interval.fringe) | `flat(0)` | `injective(1)` | $t=0$ and $t=1$ |
+| [Chain of three vertices](examples/finite/interval.fringe) | `up(inside)` | `down(inside)` | Only at `inside` |
 
-The [map between points in the plane](#how-two-vectors-become-equal) kept the first row. What if the row we keep depends on the destination? In [branches.fringe](examples/finite/branches.fringe), follow a nonzero vector from `b` through `c` to `d` or `e`. Both destinations have dimension one. Does the vector survive both trips?
+The last integer below $2$ is $1$, so `injective(1)` describes all integers $t<2$. On the [integer lattice](guide/flange.md#why-declare-the-lattice) there is no grade $3/2$.
 
-```text
-# 1. Preamble
-fringe finite
-field Q
-vertices a b c d e
-relations 4
-  a c
-  b c
-  c d
-  c e
+On the [chain](guide/finite.md#an-interval-and-three-vertices) the order is `before` $<$ `inside` $<$ `after`. To recover the original spaces and maps, send $t<0$ to `before`, $0\le t<2$ to `inside` and $t\ge2$ to `after`.
 
-# 2. Region definitions
-region U = up(a)
-region V = up(b)
-region D = down(d)
-region E = down(e)
+### How we write the matrix
 
-# 3. Column and row assignments
-columns U V
-rows D E
+We can also change how we write the file while preserving the entire presentation. In `interval.fringe` replace `matrix dense` and the following `1` with the single line `matrix identity`. The assignments already give the size, so the matrix is still $[1]$.
 
-# 4. Matrix entries
-matrix dense
-  1 1
-  1 0
-```
+For a matrix with many zeros, [sparse form](guide/compact.md#how-to-read-a-sparse-matrix) lists just the nonzero entries. We can also write [diagonal and constant matrices](guide/compact.md#choosing-a-matrix-form) directly or use [patterns in the order and assignments](guide/compact.md) to describe large presentations.
 
-This time we name the five vertices and the four regions. The words `vertices` and `relations` introduce the order. Each of the four pairs puts the smaller vertex first. For example, `b c` and `c e` give $b<c<e$, so there is a map from `b` to `e`. Neither `d` nor `e` lies above the other.
-
-The column region `up(b)` contains `b` and everything above it. The row region `down(d)` contains `d` and everything below it. Thus row 1 survives at `d` and row 2 at `e`. At `c` both rows and both columns are active. We want the columns to agree at `d` and differ at `e`, so we give them the same first coordinate and different second coordinates.
-
-![Arrows lead from a and b through c to d and e. Column 2 is the vector (1,0) at b and c. Keeping row 1 sends it to 1 at d. Keeping row 2 sends it to 0 at e.](diagrams/branches.svg)
-
-At `b` only the second column is active. Its vector $(1,0)$ reaches `c` unchanged. The map to `d` keeps row 1 and sends it to 1. The map to `e` keeps row 2 and sends it to 0. **Which column accounts for the dimension at `e`?** The first column, $(1,1)$ at `c`, still gives 1 there.
-
-The [finite poset guide](guide/finite.md#which-vertices-do-the-numbers-identify) follows the same vector after replacing the vertex names with indices.
-
-### How to read a sparse matrix
-
-Can we change how we write the matrix without changing any of the spaces or maps? The first three parts of [three-births-dense.fringe](examples/algebra/three-births-dense.fringe) and [three-births.fringe](examples/algebra/three-births.fringe) are identical. We named the column regions `A`, `B` and `C` and the row regions `L` and `R`. The dense file ends with the assignments and all six entries.
-
-```text
-columns A B C
-rows L R
-
-matrix dense
-  1 2 3
-  0 4 4
-```
-
-In the sparse file only part 4 changes. The `5` counts the nonzero entries, so exactly five records must follow. Each gives the **row, column and value**, with both indices starting at 1.
-
-```text
-matrix sparse 5
-  1 1 1
-  1 2 2
-  1 3 3
-  2 2 -1
-  2 3 4
-```
-
-The line `1 3 3` puts 3 in row 1, column 3. Reversing the indices would ask for row 3 in a matrix with only two rows. No line lists row 2, column 1, so its entry is zero. Both files declare `field Fp 5`, so the $-1$ in row 2, column 2 equals $4$ in the dense file.
-
-The two files give the same matrix over $\mathbb F_5$, so every space and map agrees.
-
-What if the matrix is the identity of size 20,000? Even the sparse form would require 20,000 triples. We can [specify the entire matrix in one line](guide/compact.md#one-column-and-one-row-per-vertex).
-
-## Guides
+## Guides and specifications
 
 The [specification overview](spec/README.md) pairs each specification with its grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
 
 | Question | Guide |
 | --- | --- |
-| How do a real interval and a chain of three vertices correspond? | [An interval and three vertices](guide/finite.md#an-interval-and-three-vertices) |
-| How do I write a flange and follow a vector on the integer lattice? | [Free coordinates and projections](guide/flange.md) |
-| How do I write a presentation on a finite poset? | [Vertices, regions and paths](guide/finite.md) |
-| How can I specify many vertices, rows or columns at once? | [Writing large presentations](guide/compact.md) |
-| How do I write an upset or a downset in the plane? | [Staircases, strips and curved boundaries](guide/regions.md) |
+| How do I compute a map in a chosen basis? | [Spaces and structure maps](guide/maps.md) |
+| How do I write regions with straight or curved boundaries? | [From a picture to a file](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
-| How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |
+| How do I write a flange on the integer lattice? | [Free coordinates and projections](guide/flange.md) |
+| How do I follow a vector along different paths in a finite poset? | [Vertices, regions and paths](guide/finite.md) |
+| How can I specify many vertices, columns or rows at once? | [Writing large presentations](guide/compact.md) |
 | How do SCC2020 and Fringe differ? | [A merge as a quotient and as an image](guide/scc2020.md) |
 
 ## Conformance

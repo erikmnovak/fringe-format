@@ -30,7 +30,9 @@ The [finite region language](../spec/languages/finite.md) uses the order given b
 | `region D = down(d)` | `a b c d` | Row 1 |
 | `region E = down(e)` | `a b c e` | Row 2 |
 
-The assignments below give the matrix positions in the last column of the table. Giving `U` and `V` in the opposite order would change which column is active at `b`.
+In the [diagonal strip with two columns](../README.md#when-two-independent-vectors-have-the-same-image), the map from $(0,0)$ to $(1,0)$ kept the first row. Here the row we keep depends on the destination. Of the two row regions, only `D` contains `d` and only `E` contains `e`. To make the columns agree at `d` and differ at `e`, give them the same first coordinate and different second coordinates.
+
+Assign `U` to column 1 and `V` to column 2. The vertex `b` belongs to `V` and lies outside `U`, so only column 2 is active there.
 
 ```text
 columns U V
@@ -57,7 +59,7 @@ A_e=\begin{pmatrix}1&0\end{pmatrix}.
 
 ![Five vertices with arrows from a and b to c and from c to d and e. Row 1 at d retains both column values. Row 2 at e loses the contribution from b.](../diagrams/branches.svg)
 
-Both maps out of `c` have rank one. The map to `d` takes $(x,y)$ to $x$ and the map to `e` takes it to $y$. Their kernels are different. The entire line from `b` lies in the second kernel, so the map from `b` to `e` is zero.
+Both maps out of `c` have rank one. The map to `d` takes $(x,y)$ to $x$ and the map to `e` takes it to $y$. Their kernels are different. The second column $(1,0)$ from `b` maps to $1$ at `d` and to $0$ at `e`. The first column $(1,1)$ accounts for the dimension at `e`.
 
 We can also go directly from `b` to each destination. Keep the column active at the start and the row active at the end. The two entries are $A_{12}=1$ for `d` and $A_{22}=0$ for `e`. This gives the same maps as going through `c`. The [rank formula](../spec/fringe.md#the-structure-map-between-grades) works for any comparable pair, including a pair omitted from `relations`.
 
@@ -225,4 +227,4 @@ The summand for $x=p$ contributes the identity, so $\alpha_p$ is surjective. The
 
 For $p\le q$, keeping just the coordinates for $y\ge q$ sends $\beta_p(v)$ to $\beta_q(M(p\le q)v)$ by composition of the original maps. These copies therefore give back the original module up to isomorphism. The construction can use more rows and columns than necessary. The five spaces in [branches.fringe](../examples/finite/branches.fringe) have dimensions $1,1,2,1,1$, so this procedure uses six rows and six columns where the example needs only two of each.
 
-[Finite domain](../spec/domains/finite.md) · [Finite region language](../spec/languages/finite.md) · [Finite examples](../examples/README.md#finite-posets) · [All guides](../README.md#guides)
+[Finite domain](../spec/domains/finite.md) · [Finite region language](../spec/languages/finite.md) · [Finite examples](../examples/README.md#finite-posets) · [All guides](../README.md#guides-and-specifications)

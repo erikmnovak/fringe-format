@@ -141,10 +141,38 @@ Once the assignments give us the shape, the entries determine which [matrix form
 | Every entry is the same scalar | [`matrix constant -2/3`](../examples/lattice/constant-matrix.fringe) sets every entry to $-2/3$. |
 | The matrix is square with ones on the diagonal and zeros elsewhere | [`matrix identity`](../examples/basic/replacement-identity.fringe) needs no further entries. |
 | Only diagonal entries can be nonzero | [`matrix diagonal`](../examples/algebra/diagonal.fringe) takes the diagonal in order, including zeros. A matrix with three rows and four columns needs three scalars. |
-| Few entries are nonzero | [`matrix sparse`](../README.md#how-to-read-a-sparse-matrix) takes their count, then one triple per nonzero entry. |
+| Few entries are nonzero | [`matrix sparse`](#how-to-read-a-sparse-matrix) takes their count, then one triple per nonzero entry. |
 | We want to list every entry | [`matrix dense`](../examples/algebra/three-births-dense.fringe) takes one record per row, including the zeros. |
 
 Replacing `matrix identity` by `matrix constant 1` worked when every region was the whole chain. It would be invalid in [the file with two families](../examples/finite/chain-20000.fringe). Entry $(1,2)$ would be 1, but row 1 ends before column 2 begins. Every nonzero entry needs [a grade in both regions](../spec/fringe.md#4-validity-conditions).
+
+### How to read a sparse matrix
+
+To compare the two ways of listing entries, take a matrix with two rows and three columns. The first three parts of [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe) and [three-births.fringe](../examples/algebra/three-births.fringe) are identical. We named the column regions `A`, `B` and `C` and the row regions `L` and `R`. The dense file ends with the assignments and all six entries.
+
+```text
+columns A B C
+rows L R
+
+matrix dense
+  1 2 3
+  0 4 4
+```
+
+In the sparse file only part 4 changes. The `5` counts the nonzero entries, so exactly five records must follow. Each gives the **row, column and value**, with both indices starting at 1.
+
+```text
+matrix sparse 5
+  1 1 1
+  1 2 2
+  1 3 3
+  2 2 -1
+  2 3 4
+```
+
+The line `1 3 3` puts 3 in row 1, column 3. Reversing the indices would ask for row 3 in a matrix with only two rows. No line lists row 2, column 1, so its entry is zero. Both files declare `field Fp 5`, so the $-1$ in row 2, column 2 equals $4$ in the dense file.
+
+The two files give the same matrix over $\mathbb F_5$ and hence the same spaces and maps. For the [identity matrix of size 20,000](#one-column-and-one-row-per-vertex), sparse form would still need 20,000 triples. The line `matrix identity` specifies all of them at once.
 
 ## Writing long lists of names
 
@@ -163,4 +191,4 @@ rows (
 
 Numbering continues across lines. Column 3 still uses `C` and row 1 uses `L`, so the sparse triple `1 3 3` puts 3 in the same position as in [the file with each list on one line](../examples/algebra/three-births.fringe). The [same convention](../spec/fringe.md#lists-of-names) applies to `parameters` and to a list of vertex names.
 
-[Example collection](../examples/README.md#write-repeated-assignments-and-structured-matrices) · [Check an expansion](../conformance/README.md#checking-compact-presentations) · [All guides](../README.md#guides)
+[Example collection](../examples/README.md#write-repeated-assignments-and-structured-matrices) · [Check an expansion](../conformance/README.md#checking-compact-presentations) · [All guides](../README.md#guides-and-specifications)

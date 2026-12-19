@@ -2,7 +2,7 @@
 
 Each `.fringe` file here is a complete presentation. The numbered comments in [interval.fringe](basic/interval.fringe) mark the [four parts of a file](../README.md#the-four-parts-of-a-fringe-file). The preamble names the parameter `t`, and the region definitions name the sets $t\ge0$ and $t<2$. Assigning the first set to one column and the second to one row leaves just one matrix entry to fill in.
 
-Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [three-births.fringe](algebra/three-births.fringe). Only part 4 changes. The [sparse form](../README.md#how-to-read-a-sparse-matrix) lists five entries of the same $2\times3$ matrix. The omitted entry in row 2, column 1 is zero.
+Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [three-births.fringe](algebra/three-births.fringe). Only part 4 changes. The [sparse form](../guide/compact.md#how-to-read-a-sparse-matrix) lists five entries of the same $2\times3$ matrix. The omitted entry in row 2, column 1 is zero.
 
 ## Split a list across lines
 
@@ -52,11 +52,13 @@ In the [grid calculation](../guide/finite.md#numbering-a-grid), moving from 2 to
 
 A **grade** $p$ is an element of the poset specified by the [grading domain](../spec/README.md#grading-domains). In these examples it is a point with real or integer coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
-Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
+Follow the [interval calculation](../README.md#how-a-presentation-determines-a-persistence-module) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
 
 | File | What to check |
 | --- | --- |
 | [interval.fringe](basic/interval.fringe) | $M_t=\mathbb Q$ for $0\le t<2$ and zero elsewhere. |
+| [diagonal.fringe](pl/diagonal.fringe) | Replacing $t$ by $x+y$ gives the strip $0\le x+y<2$. The vectors $1$ at $(0,0)$ and $(1,-1)$ have the same image at $(1,0)$. |
+| [diagonal-two-columns.fringe](pl/diagonal-two-columns.fringe) | On the same strip, [follow both columns](../conformance/README.md#following-the-two-columns-across-the-strip) from $(0,0)$ through $(1,0)$ to $(2,0)$. The dimensions are $2,1,0$. |
 | [constant.fringe](basic/constant.fringe) | Both regions are the whole plane. Every structure map is the identity. |
 | [zero.fringe](basic/zero.fringe) | The empty lists `columns` and `rows` give a $0\times 0$ matrix. The file finishes with `matrix sparse 0` because there are no entries to list. |
 | [persistent.fringe](basic/persistent.fringe) | Each space is $\mathbb Q$. The map from $0$ to $1$ sends 1 to 1. |

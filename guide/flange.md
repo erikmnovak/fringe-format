@@ -1,6 +1,39 @@
 # Free coordinates and projections
 
-Start at $(0,0)$ in [two-projections.fringe](../examples/lattice/two-projections.fringe). One step to the right and one step up each give a map of rank one. Can a vector survive one step and vanish on the other?
+## A free coordinate on the integer lattice
+
+Suppose we want the space to be $\mathbb Q$ at $x=0,1,2$ for **every** integer $y$ and zero elsewhere. In [strip.fringe](../examples/lattice/strip.fringe) the header `fringe lattice` and `parameters x y` give the integer lattice $\mathbb Z^2$. We compare grades coordinatewise. A step to the right increases $x$, and a step up increases $y$.
+
+```text
+# 1. Preamble
+fringe lattice
+field Q
+parameters x y
+
+# 2. Region definitions
+region F = flat(0, *)
+region E = injective(2, *)
+
+# 3. Column and row assignments
+columns F
+rows E
+
+# 4. Matrix entries
+matrix dense
+  1
+```
+
+In a **flange presentation**, each column uses a flat and each row an injective. The [Flange language](../spec/languages/flange.md) lets us specify a lower bound in each position of `flat` and an upper bound in each position of `injective`. A star leaves that coordinate free. Here `flat(0, *)` requires $x\ge0$ and `injective(2, *)` requires $x\le2$.
+
+![The column contains all lattice points at or to the right of x = 0. The row contains all points at or to the left of x = 2. Their intersection has three points at every integer height.](../diagrams/strip.svg)
+
+Why leave $y$ free in both regions? Any integer lower bound would exclude part of the strip below it. Any upper bound would exclude part of the strip above it.
+
+At $(0,-1)$ and $(2,1)$ the active matrix is $[1]$. The map between these grades sends $1$ to $1$. One more step to $(3,1)$ removes the row and sends $1$ to zero.
+
+## Which coordinate does each step keep?
+
+Now use two rows and leave a different coordinate free in each. Start at $(0,0)$ in [two-projections.fringe](../examples/lattice/two-projections.fringe). One step to the right and one step up each give a map of rank one. Can a vector survive one step and vanish on the other?
 
 ```text
 fringe lattice
@@ -19,11 +52,7 @@ matrix dense
   1 -1
 ```
 
-The header and `parameters x y` give the integer lattice $\mathbb Z^2$. We compare grades coordinatewise. The field $\mathbb F_5$ governs the matrix entries. For instance, $-1$ in the matrix equals $4$, while $-1$ in the region definition lies strictly below $0$.
-
-## Which coordinate does each step keep?
-
-In a **flange presentation**, each column uses a flat and each row an injective. Write a lower bound in each constrained position of `flat` and an upper bound in each constrained position of `injective`. A star leaves that position free.
+The grades are still pairs of integers. The field $\mathbb F_5$ governs the matrix entries. Thus $-1$ in the matrix equals $4$, while $-1$ in the region definition lies strictly below $0$.
 
 We chose `U` for the region where $x\ge-1$ and $y\ge-1$. Writing `columns U U` gives two columns that become active together. We chose `left` for the row where $x\le0$ and `below` for the row where $y\le0$. Each row ignores the coordinate marked `*`.
 
@@ -72,4 +101,4 @@ The [finite language](../spec/languages/finite.md) describes subsets of the decl
 
 What does Flange add beyond the choice of grades? Each expression describes the support of one indecomposable summand. To see the restriction this imposes, consider the upset given by $x\ge0$ or $y\ge0$ on the lattice. It contains $(-1,0)$ and $(0,-1)$ but omits $(-1,-1)$. Every lower bound shared by the first two grades also holds at their coordinatewise minimum $(-1,-1)$. So [a union of this form](../conformance/lattice-invalid/union.fringe) cannot be a single `flat`. Assigning `flat(0, *)` and `flat(*, 0)` to separate columns would give two active columns at the origin.
 
-[Integer lattice](../spec/domains/lattice.md) · [Flange region language](../spec/languages/flange.md) · [Lattice examples](../examples/README.md#integer-lattices) · [All guides](../README.md#guides)
+[Integer lattice](../spec/domains/lattice.md) · [Flange region language](../spec/languages/flange.md) · [Lattice examples](../examples/README.md#integer-lattices) · [All guides](../README.md#guides-and-specifications)

@@ -1,6 +1,8 @@
 # A birth along an exponential arc
 
-Which grades lie on or above a point of the arc $(t,e^{-t})$ for $0\le t\le1$? A grade is a point $(x,y)$, and the order compares both coordinates. We need a value of $t$ for which $t\le x$ and $e^{-t}\le y$. Such a value is a **witness** to membership in the column region.
+In the [diagonal strip](../README.md#from-one-parameter-to-two), the minimal grades lie on a straight line. What if we want a birth at every point of the exponential arc $(t,e^{-t})$ for $0\le t\le1$?
+
+The column must include each grade $(x,y)$ on or above some point of the arc. Since the order compares both coordinates, we need a value of $t$ for which $t\le x$ and $e^{-t}\le y$. Such a value is a **witness** to membership in the column region.
 
 In [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe) we name this region `birth` and the row region `cap`. We define `cap` by $x\le1$ and $y\le1$. The matrix is $[1]$ over $\mathbb Q$. At a grade in both regions the column spans $\mathbb Q$. Elsewhere there is no active column or no active row, so the space is zero.
 
@@ -28,14 +30,32 @@ The region `birth` contains the entire arc, so the single column in the file sup
 
 ## Describe the birth in two ways
 
-On the [real grading domain](../spec/domains/real.md), the [RestrictedAnalytic language](../spec/languages/restricted-analytic.md#restricted-functions) supplies `exists` and `rexp`. We choose `t` as the name of the variable bound by `exists`. It refers to the witness only inside this formula. The parameters of the file are `x` and `y`. Throughout $0\le t\le1$, `rexp(-t)` equals $e^{-t}$.
+On the [real grading domain](../spec/domains/real.md), the line `requires fringe.restricted-analytic` selects [RestrictedAnalytic](../spec/languages/restricted-analytic.md#restricted-functions). This language lets us express the condition on the witness directly.
 
 ```text
+# 1. Preamble
+fringe
+field Q
+parameters x y
+requires fringe.restricted-analytic
+
+# 2. Region definitions
 region birth = exists(t, (
     0 <= t and t <= 1 and
     t <= x and rexp(-t) <= y
 ))
+region cap = x <= 1 and y <= 1
+
+# 3. Column and row assignments
+columns birth   # We named the column region birth.
+rows cap        # We named the row region cap.
+
+# 4. Matrix entries
+matrix dense
+  1
 ```
+
+The parameters are `x` and `y`. The variable `t` refers to the witness only inside `exists`. Since $0\le t\le1$, the argument $-t$ lies in $[-1,1]$ and `rexp(-t)` equals $e^{-t}$.
 
 If a witness works at $(x,y)$, it also works at any greater grade. This proves upward closure. The cap `x <= 1 and y <= 1` is downward closed. The two regions overlap at $(0,1)$, witnessed by $t=0$. This proves every geometric requirement for the presentation.
 
@@ -78,4 +98,4 @@ The real analytic identity theorem extends the equality to all real $x$. Write $
 
 In [cosine.fringe](../examples/subanalytic/cosine.fringe) the column region is empty for $x<0$, requires $y\ge\cos x$ for $0\le x\le1$ and accepts every $y$ for $x>1$. The last case follows from the clause `x > 1`. At $(1,0)$ the column is inactive since $\cos 1>0$, whereas at $(2,0)$ it is active. The matrix acts over $\mathbb F_2$ and the region conditions use real numbers.
 
-[All guides](../README.md#guides) · [Example collection](../examples/README.md)
+[All guides](../README.md#guides-and-specifications) · [Example collection](../examples/README.md)

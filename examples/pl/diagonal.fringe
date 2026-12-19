@@ -2,11 +2,11 @@ fringe
 field Q
 parameters x y
 
-region start = x + y >= 0
-region stop = x + y < 2
+region born = x + y >= 0
+region alive = x + y < 2
 
-columns start
-rows stop
+columns born
+rows alive
 
 matrix dense
   1
