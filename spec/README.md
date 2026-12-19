@@ -1,73 +1,83 @@
 # Fringe specifications and grammars
 
-Which grades have a map between them? The **grading domain** gives their order. Which columns and rows are active at a grade? Their regions answer that question, and the **region language** tells us how to read each expression. The **Fringe core** uses those answers to compute the spaces and maps.
+[File format manual](../FORMAT.md) · [Core](#core) · [Grading domains](#grading-domains) · [Large finite posets](#large-finite-posets) · [Region languages](#selecting-a-language) · [Extensions](#extension-identifiers)
 
-Each specification explains the meaning and validity of the records it covers. Its grammar gives their syntax in **Extended Backus–Naur Form (EBNF)**. For example, the core grammar accepts a positive integer after `field Fp`. The core specification requires a prime, so `field Fp 5` is valid and [`field Fp 15`](../conformance/invalid/composite.fringe) is invalid.
+Every file uses the Fringe core, one grading domain and one region language. The header selects the domain. For real grades, an optional `requires` record after `parameters` selects the language. The default is PolynomialQQ.
 
 ## Core
 
-Every file uses the [core specification](fringe.md) and [core grammar](fringe.ebnf). For any poset $P$, the core assigns an upset to each column and a downset to each row. At a grade $p$ the [active submatrix](fringe.md#the-vector-space-at-a-grade) gives the space. For $p\le q$ the [structure map](fringe.md#the-structure-map-between-grades) keeps the coordinates whose rows are active at $q$.
+The [core specification](fringe.md) and [core grammar](fringe.ebnf) apply to all three headers.
+
+| Look up | Rules |
+| --- | --- |
+| File layout | [Required records and their order](fringe.md#records) · [Numbers, lines and comments](fringe.md#numbers-lines-and-comments) |
+| Names | [Identifiers and reserved words](fringe.md#names-and-keywords) · [Lists across several lines](fringe.md#lists-of-names) |
+| `field` | [Rationals and prime fields](fringe.md#records) · [Permitted matrix entries](fringe.md#matrices) |
+| `region` | [Ordinary definitions](fringe.md#region-expressions) · [Families and generated names](fringe.md#families-of-regions) |
+| `columns` and `rows` | [Assignment order, repetitions and selectors](fringe.md#column-and-row-assignments) |
+| `matrix` | [Dense, sparse, identity, diagonal and constant forms](fringe.md#matrices) · [Row and column orientation](fringe.md#matrix-orientation) |
+| Validity | [Upsets, downsets and overlap for nonzero entries](fringe.md#4-validity-conditions) |
+| Mathematical meaning | [Vector spaces](fringe.md#the-vector-space-at-a-grade) · [Support](fringe.md#support-of-the-module) · [Structure maps](fringe.md#the-structure-map-between-grades) · [Fringe presentation](fringe.md#the-fringe-presentation) |
+| Reading and writing files | [Preserving a presentation](fringe.md#7-interchange-and-conformance) · [Unknown extensions](fringe.md#invalid-declarations-and-unknown-extensions) · [Conformance tests](../conformance/README.md) |
 
 ## Grading domains
 
-Read the **entire first record**. It determines which preamble records follow the field and how they specify the poset.
+The complete header determines which records follow the field declaration.
 
-| Header | Grading domain | Grades and order | Grammar |
+| Header | Domain | Preamble and order | Grammar |
 | --- | --- | --- | --- |
-| `fringe` | [Real](domains/real.md) | Real tuples in the declared coordinate order, compared coordinatewise | [domains/real.ebnf](domains/real.ebnf) |
-| `fringe lattice` | [Integer lattice](domains/lattice.md) | Integer tuples in the declared coordinate order, compared coordinatewise | [domains/lattice.ebnf](domains/lattice.ebnf) |
-| `fringe finite` | [Finite](domains/finite.md) | Vertices with names or indices, compared by equality and directed paths | [domains/finite.ebnf](domains/finite.ebnf) |
+| `fringe` | [Real](domains/real.md) | [Parameters and optional `requires`](domains/real.md#1-records) · [Order on real tuples](domains/real.md#2-the-order-on-grades) | [real.ebnf](domains/real.ebnf) |
+| `fringe lattice` | [Integer lattice](domains/lattice.md) | [Parameters](domains/lattice.md#1-records) · [Order on integer tuples](domains/lattice.md#2-the-order-on-grades) · [Bounds](domains/lattice.md#3-coordinates-and-bounds) | [lattice.ebnf](domains/lattice.ebnf) |
+| `fringe finite` | [Finite poset](domains/finite.md) | [Vertex names or a count](domains/finite.md#vertex-names-and-indices) · [Pairs, paths and cycles](domains/finite.md#2-the-order-on-the-vertices) | [finite.ebnf](domains/finite.ebnf) |
+
+### Large finite posets
+
+In [indexed-20000.fringe](../examples/finite/indexed-20000.fringe), `vertices 20000` declares 20,000 vertices and the matrix has one column and one row. The [chain example](../FORMAT.md#a-chain-of-20000-vertices) uses the same vertex count with 20,000 columns and 20,000 rows.
+
+| Convention | Rule | Example |
+| --- | --- | --- |
+| Order all numbered vertices | [`relations chain` and `relations grid`](domains/finite.md#chains-and-grids) | [Product of chains](../examples/finite/grid.fringe) |
+| Combine explicit pairs and ranges | [Count records before expanding `chain` and `pairs`](domains/finite.md#combining-chains-and-pairs) | [Four records giving seven pairs](../examples/finite/grid-generators.fringe) |
+| Define one region per vertex | [Index set](domains/finite.md#indexing-regions-by-vertices) · [Local index in `up` or `down`](languages/finite.md#families-on-numbered-vertices) | [`region U[i in vertices] = up(i)`](../examples/finite/chain-20000.fringe) |
+| Select or repeat family members | [Expand selectors before repetitions](fringe.md#column-and-row-assignments) | [`U[02..3]*2`](../examples/finite/family-order.fringe) |
+| Repeat a single region | [Multiplicities on every domain](fringe.md#column-and-row-assignments) | [`everywhere*20000`](../examples/finite/constant-20000.fringe) |
 
 ## Selecting a language
 
-Each domain has a default region language. The selection applies to all definitions in the file, even unused ones.
+One language governs every region definition in a file, including unused definitions. Only the real domain allows `requires`.
 
-| Domain | Region language | How to select it | Grammar |
+| Region language | Selection | Expression rules | Grammar |
 | --- | --- | --- | --- |
-| Real | [PolynomialQQ](languages/polynomial-qq.md) | Omit `requires`. | [languages/polynomial-qq.ebnf](languages/polynomial-qq.ebnf) |
-| Real | [RestrictedAnalytic](languages/restricted-analytic.md) | Write `requires fringe.restricted-analytic` immediately after `parameters`. | [languages/restricted-analytic.ebnf](languages/restricted-analytic.ebnf) |
-| Integer lattice | [Flange](languages/flange.md) | The header `fringe lattice` selects it. A `requires` record is invalid. | [languages/flange.ebnf](languages/flange.ebnf) |
-| Finite | [Finite](languages/finite.md) | The header `fringe finite` selects it. A `requires` record is invalid. | [languages/finite.ebnf](languages/finite.ebnf) |
-
-RestrictedAnalytic accepts every PolynomialQQ formula and adds three restricted functions and real quantification. Its grammar specifies the rules to replace in the PolynomialQQ grammar.
+| [PolynomialQQ](languages/polynomial-qq.md) | `fringe` without `requires` | [Rational coefficients, comparisons and precedence](languages/polynomial-qq.md#2-syntax) | [polynomial-qq.ebnf](languages/polynomial-qq.ebnf) |
+| [RestrictedAnalytic](languages/restricted-analytic.md) | `fringe` with `requires fringe.restricted-analytic` immediately after `parameters` | [Restricted functions](languages/restricted-analytic.md#restricted-functions) · [`exists`](languages/restricted-analytic.md#real-quantification) · [Variable scope](languages/restricted-analytic.md#4-validity-conditions) | [restricted-analytic.ebnf](languages/restricted-analytic.ebnf) |
+| [Flange](languages/flange.md) | `fringe lattice` | [`flat`, `injective` and free coordinates](languages/flange.md#2-syntax) · [Overlap of bounds](languages/flange.md#4-validity-and-overlap) | [flange.ebnf](languages/flange.ebnf) |
+| [Finite](languages/finite.md) | `fringe finite` | [`up`, `down` and constants](languages/finite.md#3-mathematical-meaning) · [Overlap by paths](languages/finite.md#4-validity-and-overlap) | [finite.ebnf](languages/finite.ebnf) |
 
 ## Where the grammars meet
 
-Start with `document` in [fringe.ebnf](fringe.ebnf). The domain grammar selected by the header supplies `grades_and_regions`, which covers the preamble and all region definitions. Use exactly one domain grammar. The core supplies `field` and the prefix `region` *name* `=` through the rule `definition`. A domain with a finite index set can also use `family_definition`. The region language supplies the expression that follows. The core then reads `columns`, `rows` and the [matrix](fringe.md#matrices).
+The grammars give the syntax in Extended Backus–Naur Form (EBNF). The specifications also give the conditions for validity. For example, the core grammar accepts a positive integer after `field Fp`. The specification requires a prime, so `field Fp 5` is valid and [`field Fp 15`](../conformance/invalid/composite.fringe) is invalid.
 
-All three domains use the core rules for [lists of names](fringe.md#lists-of-names). The finite domain uses `name_list` for named vertices. The real and lattice domains use `nonempty_list` for parameters. The core uses `assignments` for `columns` and `rows`. All three lists allow parentheses so they can span several lines. Only assignments allow [repetitions and family selections](fringe.md#column-and-row-assignments).
+Start with `document` in [fringe.ebnf](fringe.ebnf). The domain grammar supplies `grades_and_regions` for the preamble and region definitions. It uses the core rules for `field`, names and the part of a definition up to `=`. The region language supplies the expression after `=`. The core finishes the file with `columns`, `rows` and `matrix`.
 
 ### Real parameters
 
-In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), the real domain declares `parameters x y`. The [real grammar](domains/real.ebnf) uses `definition formula EOL` for each region record. With no `requires` record, PolynomialQQ supplies `formula`.
-
-```text
-region early = 4*y < 1
-```
-
-The region contains exactly the points $(x,y)$ with $y<1/4$. Decreasing either coordinate preserves that inequality, as [a row requires](fringe.md#4-validity-conditions). Using `early` for a column would be invalid because $(0,0)$ belongs to the region and the greater point $(0,1/4)$ does not.
+The [real grammar](domains/real.ebnf) uses `definition formula EOL`. In [`region early = 4*y < 1`](../examples/semialgebraic/two-columns.fringe), PolynomialQQ supplies `formula`. For RestrictedAnalytic, start with [PolynomialQQ](languages/polynomial-qq.ebnf) and apply the [replacement rules](languages/restricted-analytic.ebnf) for `primary` and `condition`, with the additional rule `function`.
 
 ### Integer parameters
 
-In [strip.fringe](../examples/lattice/strip.fringe), `parameters x y` again names the two coordinates. The header `fringe lattice` makes them integers. The [lattice grammar](domains/lattice.ebnf) uses `definition flange_set EOL`, and the [Flange grammar](languages/flange.ebnf) supplies `flange_set`.
-
-```text
-region E = injective(2, *)
-```
-
-The first position gives the upper bound $x\le2$. The second leaves $y$ free. Both $(2,-1)$ and $(2,1)$ belong to the region. Decreasing either coordinate keeps a grade in the region, so `E` can label a row.
+The [lattice grammar](domains/lattice.ebnf) uses `definition flange_set EOL`. In [`region E = injective(2, *)`](../examples/lattice/strip.fringe), the [Flange grammar](languages/flange.ebnf) supplies `flange_set`. The [parameter order](domains/lattice.md#3-coordinates-and-bounds) determines which coordinate has upper bound 2.
 
 ### Finite posets
 
-In [diamond.fringe](../examples/finite/diamond.fringe), the finite domain declares `vertices s left right t` and gives the pairs that generate the order. The [finite domain grammar](domains/finite.ebnf) uses `definition named_set EOL` because the vertices have names. With a count such as `vertices 5` it uses `definition indexed_set EOL` for an ordinary definition. The [finite language grammar](languages/finite.ebnf) supplies both expressions.
+The [finite domain grammar](domains/finite.ebnf) chooses one of three expression rules from the [finite language grammar](languages/finite.ebnf).
 
-```text
-region early = down(left, right)
-```
+| Vertex declaration | Definition | Expression rule |
+| --- | --- | --- |
+| `vertices s left right t` | [`region early = down(left, right)`](../examples/finite/diamond.fringe) | `named_set` |
+| `vertices 5` | [`region V = up(4)`](../examples/finite/branches-indexed.fringe) | `indexed_set` |
+| `vertices 6` | [`region U[i in vertices] = up(i)`](../examples/finite/grid.fringe) | `family_set` |
 
-The region contains the two incomparable vertices `left` and `right` and the vertex `s` below them. It excludes `t`, which lies above both. Here following an arrow backward keeps a vertex in the region. This gives the same downward closure that we checked by decreasing coordinates in the other two examples.
-
-In [grid.fringe](../examples/finite/grid.fringe), `vertices 6` also makes the index set `vertices` available. The domain supplies the [order](domains/finite.md#chains-and-grids) and the six indices. The core rule `family_definition` reads `region U[i in vertices] =`. The language rule `family_set` reads `up(i)`, using `i` as a [local vertex index](languages/finite.md#families-on-numbered-vertices). The core expands `columns U[1..2] U[4]` to `columns U_1 U_2 U_4`. This is the same list as in [the explicit file](../examples/finite/grid-expanded.fringe).
+For the last row, the core rule `family_definition` reads `region U[i in vertices] =` and the local index `i` occurs in `up(i)`. The assignment `columns U[1..2] U[4]` expands to `columns U_1 U_2 U_4`, as in the [explicit file](../examples/finite/grid-expanded.fringe).
 
 ### One region in two languages
 

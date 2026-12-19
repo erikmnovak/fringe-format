@@ -2,6 +2,8 @@
 
 Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is a standalone file format for writing them down.
 
+[File format manual](FORMAT.md) · [Specifications and grammars](spec/README.md) · [Examples](examples/README.md) · [Guides](#guides-and-specifications) · [Conformance](conformance/README.md)
+
 A **persistence module** over a field assigns a vector space $M_p$ to each point $p$ of a partially ordered set (a **poset**) and a linear map $M_p\to M_q$ to each pair $p\le q$. We call the points **grades** and the maps **structure maps**. The map from a grade to itself is the identity. For $p\le q\le r$, going through $q$ gives the same map as going directly from $p$ to $r$.
 
 A fringe presentation describes the module by a matrix over that field and a **region** for each column and each row. Each region specifies the grades where we keep its column or row. The matrix and its regions determine every space and map of the module. Even when the parameters vary continuously, we can describe the module exactly without sampling it on a grid.
@@ -161,7 +163,7 @@ For a matrix with many zeros, [sparse form](guide/compact.md#how-to-read-a-spars
 
 ## Guides and specifications
 
-The [specification overview](spec/README.md) pairs each specification with its grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
+The [file format manual](FORMAT.md) describes the records in file order. The [specification index](spec/README.md) links each convention to its rules and grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
 
 | Question | Guide |
 | --- | --- |
