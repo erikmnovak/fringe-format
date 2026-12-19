@@ -6,8 +6,6 @@ A **grade** is a point in parameter space, with one real coordinate for each par
 
 A **persistence module** assigns a vector space $M_p$ over that field to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as the parameters increase. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
 
-[Specification](spec/fringe-1.md) · [Grammar](spec/fringe-1.ebnf) · [Region languages](spec/languages/README.md) · [Examples](examples/README.md) · [Conformance data](conformance/README.md) · [MIT license](LICENSE)
-
 ## How a matrix specifies the spaces
 
 A column or row is **active** at $p$ if its region contains $p$. Keep just the active rows and columns, in their original order, to obtain the matrix $A_p$.
@@ -87,15 +85,23 @@ The grade $(x,y)$ belongs to `birth` exactly when some point on the arc satisfie
 
 ## Guides
 
-| Question | Example |
+| Question | Guide or reference |
 | --- | --- |
+| Where can I find complete `.fringe` files? | [Examples and what to check in each file](examples/README.md) |
+| What makes a `.fringe` file valid? | [Fringe specification](spec/fringe-1.md) |
+| Which records go in a file, and in what order? | [Formal grammar of a Fringe file](spec/fringe-1.ebnf) |
+| Which formulas can I use to define a region? | [Region languages and how to select one](spec/languages/README.md) |
 | How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
+| How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces, maps and finite encodings](guide/maps.md) |
+| Why does Fringe use the image of a matrix? | [When two combinations of columns give the same vector](guide/design.md) |
 | When can I translate a presentation from SCC2020? | [A merge as a quotient and as an image](guide/scc2020.md) |
 | How much does a piecewise linear approximation change the module? | [Two chords and a sharp bound](guide/approximation.md) |
-| What survives conversion to JSON? | [Polynomial data in positional coordinates](spec/json.md) |
-| How do I check a reader? | [Supported operations](spec/capabilities.md) and [expected results](conformance/README.md) |
-| What determines which regions a file can describe? | [Mathematical background](guide/design.md) and [defining a language](spec/languages/README.md#defining-another-language) |
+| What does conversion to JSON preserve? | [Polynomial formulas, matrix entries and parameter order](spec/json.md) |
+| How do I test my `.fringe` reader? | [Conformance checks with valid files and deliberate errors](conformance/README.md) |
+| How does reading a file differ from verifying it? | [What each operation checks and how to report the result](spec/capabilities.md) |
+| How do I define a new region language? | [Requirements for a new language](spec/languages/README.md#defining-another-language) |
+| May I reuse the specification and examples? | [MIT license](LICENSE) |
 
 ## Contributing
 
