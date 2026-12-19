@@ -1,4 +1,4 @@
-fringe 1
+fringe
 field Q
 parameters x y
 # Minimal active sites on [-1,1] x [0,2] at spacing 1/2.

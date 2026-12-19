@@ -6,7 +6,7 @@ A file chooses its region language. A program describes its capabilities **per l
 
 | Operation | A successful implementation establishes |
 | --- | --- |
-| Inspect header | Identifies the core version and the declared requirements. This alone makes no claim about the body. |
+| Inspect header | Recognizes the `fringe` identifier and any declared requirements. This alone makes no claim about the body. |
 | Parse | Understands the selected grammar. Checks names, binding, field, matrix layout and all other structural rules. Preserves enough data to interpret the document. |
 | Verify | Establishes every closure condition and required nonempty intersection in [§5](fringe-1.md#5-validity-and-exact-encoding) over the entire real domain. |
 | Evaluate | Determines exact membership at the requested grade for a stated representation of coordinates. Reports the requested active positions or image. |

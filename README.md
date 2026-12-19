@@ -8,10 +8,10 @@ The boundary of a region can be a staircase, a line, a parabola or an exponentia
 
 ## Start with an interval
 
-Here is the entire file [interval.fringe](examples/basic/interval.fringe).
+Start with the word `fringe` on its own line. Here is the entire file [interval.fringe](examples/basic/interval.fringe).
 
 ```text
-fringe 1
+fringe
 field Q
 parameters t
 
@@ -43,7 +43,7 @@ In [two-columns.fringe](examples/semialgebraic/two-columns.fringe) the same regi
 ![The two columns span a plane at p. At q the early row has disappeared, so both columns project onto the same line.](diagrams/two-columns.svg)
 
 ```text
-fringe 1
+fringe
 field Q
 parameters x y
 
@@ -104,7 +104,5 @@ Fringe uses the product order on real coordinates and matrices over the rational
 | RestrictedAnalytic, optional | A family of globally subanalytic regions, including projections | Parses and rewrites native text. Analytic computation is unsupported. |
 
 This repository defines the format and supplies a small [reference reader](reference/README.md) for checking examples. [TamerOp.jl](https://github.com/erikmnovak/TamerOp.jl) is an intended consumer. It does **not** currently read `.fringe` documents. The specification and test cases set expectations for a future importer.
-
-The header `fringe 1` identifies [core version 1](spec/fringe-1.md#6-versioning-and-extensions). Region languages have their own versions.
 
 The [MIT license](LICENSE) covers the specification, examples, figures, tests and code.

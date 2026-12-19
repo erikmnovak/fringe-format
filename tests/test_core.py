@@ -152,7 +152,7 @@ class RegionLanguages(unittest.TestCase):
 
     def test_binders_functions_and_sorts(self):
         def parse(form):
-            return read_text("fringe 1\nfield Q\nparameters x rexp exists\n"
+            return read_text("fringe\nfield Q\nparameters x rexp exists\n"
                              "requires fringe.restricted-analytic 1\n"
                              f"region R = {form}\ncolumns R\nrows\nmatrix sparse\nend")
         for formula in [
@@ -207,8 +207,33 @@ class RegionLanguages(unittest.TestCase):
 
 
 class Syntax(unittest.TestCase):
+    def test_single_word_header_and_legacy_input(self):
+        for path in EX.rglob("*.fringe"):
+            with self.subTest(file=path):
+                text = path.read_text(encoding="utf-8")
+                header, body = text.split("\n", 1)
+                self.assertEqual(header, "fringe")
+                doc = read_text(text)
+                legacy = read_text("# legacy file\nfringe\t1 # old spelling\n" + body)
+                self.assertEqual(legacy, doc)
+                for sparse in (True, False):
+                    rewritten = legacy.text(sparse)
+                    self.assertEqual(rewritten.splitlines()[0], "fringe")
+                    self.assertEqual(read_text(rewritten), doc)
+
+    def test_header_is_not_a_prefix_match(self):
+        body = "\nfield Q\nparameters t\ncolumns\nrows\nmatrix sparse\nend"
+        for header in ["Fringe", "fringe1", "fringe 0", "fringe 01", "fringe 1 extra",
+                       "fringe field Q", "fringe v1", "fringe 1.0", ""]:
+            with self.subTest(header=header), self.assertRaises(Invalid):
+                read_text(header + body)
+        with self.assertRaises(Unsupported):
+            read_text("fringe 2\nfuture syntax")
+        self.assertEqual(read_text("  # comment\nfringe  # start" + body),
+                         read_text("fringe" + body))
+
     def test_physical_records(self):
-        data = ("# π\nfringe 1\nfield Q\nparameters\tt\nregion t=(\n"
+        data = ("# π\nfringe\nfield Q\nparameters\tt\nregion t=(\n"
                 "   t >= 0 # comment with stray )\n\n)\nregion D=true\n"
                 "columns t\nrows D\nmatrix sparse\n01 1 +4/6\nend")
         a = read_text(data)
@@ -241,7 +266,7 @@ class Syntax(unittest.TestCase):
             test("t^129 > 0")
 
     def test_empty_shapes_and_false_support(self):
-        template = "fringe 1\nfield Q\nparameters t\nregion F=false\n"
+        template = "fringe\nfield Q\nparameters t\nregion F=false\n"
         for mode in ["dense", "sparse"]:
             d = read_text(template + f"columns F\nrows\nmatrix {mode}\nend")
             self.assertEqual(d.at((3,))["dimension"], 0)

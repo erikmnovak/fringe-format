@@ -29,7 +29,7 @@ For example, `exists(t, t^2 == 2 and t > 0 and t <= x)` is equivalent to `x >= 0
 ## A complete file
 
 ```text
-fringe 1
+fringe
 field Q
 parameters x y
 requires fringe.restricted-analytic 1

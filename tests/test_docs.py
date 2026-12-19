@@ -51,7 +51,8 @@ class Documentation(unittest.TestCase):
             for language, body in re.findall(r"```(\w+)\n(.*?)```", text, re.S):
                 if language == "json":
                     json.loads(body)
-                elif body.startswith("fringe 1\n") and body.endswith("end\n"):
+                elif body.startswith(("fringe\n", "fringe ")) and body.endswith("end\n"):
+                    self.assertEqual(body.splitlines()[0], "fringe")
                     read_text(body)
                     self.assertIn(body, files)
                 elif body.startswith("scc2020\n"):

@@ -24,7 +24,7 @@ The equivalent targets are `make core`, `make test` and `make diagrams`. Inspect
 
 - Give a use case and a complete file. For a new rule include an input that should fail and a nearby input that should succeed.
 - Update the specification, grammar, [test data](conformance/README.md), examples and affected explanations together. Derive expected results independently of the reader. Include a boundary and a map test whenever the semantics change.
-- Distinguish a clarification from an incompatible change. Existing valid core files must retain their meaning. Use a new major header when this cannot hold. Propose optional capabilities through the [extension mechanism](spec/fringe-1.md#6-versioning-and-extensions).
+- Distinguish a clarification from an incompatible change. Existing valid core files must retain their meaning. An incompatible core requires a distinct identifier. Propose optional capabilities through the [extension mechanism](spec/fringe-1.md#6-versioning-and-extensions).
 - Explain how an older reader behaves, what it can preserve and what requires explicit support. Record the decision in [CHANGELOG.md](CHANGELOG.md).
 
 For a new region language, use the [registry checklist](spec/languages/README.md#defining-another-language). Document the grammar and exact mathematical meaning even if no solver exists. State what readers can check in the [capability table](reference/README.md#supported-languages). Supply expected results derived independently of any implementation. Keep structural tests separate from tests requiring semantic support.

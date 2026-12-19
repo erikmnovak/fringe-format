@@ -85,7 +85,7 @@ class Fringe:
 
     def text(self, sparse=True):
         field = f"Fp {self.prime}" if self.prime else "Q"
-        lines = ["fringe 1", "field " + field, "parameters " + " ".join(self.parameters)]
+        lines = ["fringe", "field " + field, "parameters " + " ".join(self.parameters)]
         support(self.language in (DEFAULT, ANALYTIC), "cannot write unknown region language")
         if self.language == ANALYTIC:
             lines.append(f"requires {ANALYTIC_ID} 1")
@@ -136,10 +136,11 @@ def read_text(text):
 
     try:
         first = next_record()
-        require(len(first) == 2 and first[0] == "fringe", "expected fringe 1")
-        require(re.fullmatch("[1-9][0-9]*", first[1]), "invalid format version")
-        if first[1] != "1":
-            raise Unsupported("unknown format version " + first[1])
+        require(first[0] == "fringe" and len(first) <= 2, "expected fringe")
+        if len(first) == 2:  # Earlier writers included the core version.
+            require(re.fullmatch("[1-9][0-9]*", first[1]), "invalid format version")
+            if first[1] != "1":
+                raise Unsupported("unknown format version " + first[1])
         field = next_record()
         require(field == ["field", "Q"] or
                 len(field) == 3 and field[:2] == ["field", "Fp"], "expected field Q or field Fp p")

@@ -6,7 +6,7 @@
    Postfix ?, * and + mean optional, zero or more, and one or more.
    See sections 2 to 6 for value, shape, scope and validity constraints. */
 
-document     ::= 'fringe' H '1' EOL field parameters requirement* region*
+document     ::= 'fringe' EOL field parameters requirement* region*
                  columns rows (dense | sparse) 'end' EOL
 field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
 parameters   ::= 'parameters' (H name)+ EOL

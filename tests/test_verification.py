@@ -35,7 +35,7 @@ class Verification(unittest.TestCase):
                 validate(read(CONF / key))
 
     def test_false_and_empty(self):
-        base = ("fringe 1\nfield Q\nparameters t\nregion A=false\n"
+        base = ("fringe\nfield Q\nparameters t\nregion A=false\n"
                 "region B=t^2==1\ncolumns A\nrows A\nmatrix sparse\nend\n")
         # B is an unused, nonmonotone definition. There are no nonzero entries.
         self.assertEqual(patterns(read_text(base)), ["01"])

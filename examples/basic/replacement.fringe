@@ -1,4 +1,4 @@
-fringe 1
+fringe
 # At t = 1 a new class replaces the old one. The dimension stays one.
 field Q
 parameters t
