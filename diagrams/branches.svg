@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="388" viewBox="0 0 1000 388" role="img" aria-labelledby="title desc">
+<title id="title">The two maps out of c</title>
+<desc id="desc">Arrows run from a and b to c, then to d and e. Column 2, which starts at b, has coordinates (1, 0) at c. Keeping row 1 at d sends it to 1. Keeping row 2 at e sends it to 0.</desc>
+<rect width="1000" height="388" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<path d="M354 25 L354 360" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="30" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#142947">Order on the five vertices</text>
+<path d="M99 295 L155.513 215.882" fill="none" stroke="#465d72" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M159 211 l-11.8573 6.27737 l9.7648 6.97486 Z" fill="#465d72" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M253 295 L196.487 215.882" fill="none" stroke="#465d72" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M193 211 l2.09246 13.2522 l9.7648 -6.97486 Z" fill="#465d72" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M159 169 L102.841 101.609" fill="none" stroke="#086b64" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M99 97 l3.07289 13.0598 l9.21866 -7.68221 Z" fill="#086b64" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M193 169 L249.159 101.609" fill="none" stroke="#3644a5" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M253 97 l-12.2915 5.37755 l9.21866 7.68221 Z" fill="#3644a5" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="82" cy="314" r="23" fill="#fbfcfe" stroke="#465d72" stroke-width="2"/>
+<text x="82" y="321" text-anchor="middle" font-size="21" font-weight="700" fill="#465d72">a</text>
+<circle cx="270" cy="314" r="23" fill="#fde6ca" stroke="#a34410" stroke-width="2"/>
+<text x="270" y="321" text-anchor="middle" font-size="21" font-weight="700" fill="#a34410">b</text>
+<circle cx="176" cy="190" r="23" fill="#fbfcfe" stroke="#142947" stroke-width="2"/>
+<text x="176" y="197" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">c</text>
+<circle cx="82" cy="76" r="23" fill="#c9eee7" stroke="#086b64" stroke-width="2"/>
+<text x="82" y="83" text-anchor="middle" font-size="21" font-weight="700" fill="#086b64">d</text>
+<circle cx="270" cy="76" r="23" fill="#dce1ff" stroke="#3644a5" stroke-width="2"/>
+<text x="270" y="83" text-anchor="middle" font-size="21" font-weight="700" fill="#3644a5">e</text>
+<text x="81" y="365" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">Column 1</text>
+<text x="270" y="365" text-anchor="middle" font-size="16" font-weight="700" fill="#a34410">Column 2</text>
+<text x="389" y="40" text-anchor="start" font-size="20" font-weight="700" fill="#142947">At c, both columns are active</text>
+<text x="664" y="83" text-anchor="middle" font-size="17" font-weight="700" fill="#142947">Column 1</text>
+<text x="835" y="83" text-anchor="middle" font-size="17" font-weight="700" fill="#a34410">Column 2</text>
+<rect x="388" y="95" width="576" height="45" fill="#c9eee7" rx="6"/>
+<text x="411" y="124" text-anchor="start" font-size="18" font-weight="700" fill="#086b64">Row 1   (D)</text>
+<text x="664" y="124" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<text x="835" y="124" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<rect x="388" y="148" width="576" height="45" fill="#dce1ff" rx="6"/>
+<text x="411" y="177" text-anchor="start" font-size="18" font-weight="700" fill="#3644a5">Row 2   (E)</text>
+<text x="664" y="177" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<text x="835" y="177" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">0</text>
+<text x="389" y="239" text-anchor="start" font-size="19" font-weight="700" fill="#142947">Follow column 2 from b through c</text>
+<rect x="388" y="258" width="276" height="100" fill="#c9eee7" rx="8"/>
+<text x="526" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#086b64">At d, keep row 1.</text>
+<text x="526" y="332" text-anchor="middle" font-size="23" font-weight="700" fill="#142947">(1, 0)  ↦  1</text>
+<rect x="688" y="258" width="276" height="100" fill="#dce1ff" rx="8"/>
+<text x="826" y="291" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">At e, keep row 2.</text>
+<text x="826" y="332" text-anchor="middle" font-size="23" font-weight="700" fill="#142947">(1, 0)  ↦  0</text>
+</g>
+</svg>

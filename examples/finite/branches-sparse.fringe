@@ -1,0 +1,24 @@
+# The same presentation as branches.fringe.
+fringe finite
+field Q
+vertices e d c b a
+relations 6
+  c e
+  a c
+  b e   # The path through c already gives b < e.
+  b c
+  c d
+  a c   # A repeated pair also counts as a record.
+
+region D = down(d)
+region E = down(c, e)
+region U = up(a)
+region V = up(b,c,b)
+
+columns U V
+rows D E
+
+matrix sparse 3
+  2 1 1
+  1 1 1
+  1 2 1

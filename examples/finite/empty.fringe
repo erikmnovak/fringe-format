@@ -1,0 +1,12 @@
+# The empty poset has no grades.
+fringe finite
+field Q
+vertices
+relations 0
+
+region all = true
+region none = false
+
+columns all
+rows none
+matrix sparse 0

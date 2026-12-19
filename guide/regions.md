@@ -1,6 +1,6 @@
 # From a picture to a file
 
-With two parameters, a **grade** is a point $(x,y)$ in the plane. We have $(x,y)\le(u,v)$ if $x\le u$ and $y\le v$. For instance, $(0,1)$ and $(1,0)$ are incomparable because each has a larger value in one coordinate. A persistence module has no prescribed map between these two grades.
+With two real parameters, a **grade** is a point $(x,y)$ in the plane. We have $(x,y)\le(u,v)$ if $x\le u$ and $y\le v$. For instance, $(0,1)$ and $(1,0)$ are incomparable because each has a larger value in one coordinate. A persistence module has no prescribed map between these two grades.
 
 The **support** of a module $M$ is the set of grades $p$ for which $M_p$ is nonzero. With the matrix $[1]$, we can draw the support directly from the two regions in the file.
 
@@ -62,4 +62,4 @@ What does the second row change? Over $\mathbb Q$ the dimension is two in that p
 
 The same order tests apply to every region language. In [the exponential example](subanalytic.md), the column region consists of all grades $(x,y)$ above some point $(t,e^{-t})$ with $0\le t\le1$. A value of $t$ satisfying both inequalities at one grade still satisfies them when either coordinate increases. This proves upward closure.
 
-[All guides](../README.md#guides) · [Example collection](../examples/README.md)
+[Regions on a finite poset](finite.md#which-vertices-belong-to-each-region) · [All guides](../README.md#guides) · [Example collection](../examples/README.md)

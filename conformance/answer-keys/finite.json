@@ -1,0 +1,99 @@
+{
+  "finite/branches": {
+    "regions": {"U":["a","c","d","e"], "V":["b","c","d","e"], "D":["a","b","c","d"], "E":["a","b","c","e"]},
+    "at": [["a",1], ["b",1], ["c",2], ["d",1], ["e",1]],
+    "maps": [
+      ["a","c",1], ["b","c",1], ["c","d",1], ["c","e",1],
+      ["a","d",1], ["a","e",1], ["b","d",1], ["b","e",0]
+    ],
+    "projections": [
+      {
+        "from":"c", "to":"d", "columns":[1,2], "source_rows":[1,2], "target_rows":[1],
+        "projection":[1], "projected_columns":[[1],[1]]
+      },
+      {
+        "from":"c", "to":"e", "columns":[1,2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[1],[0]]
+      },
+      {
+        "from":"b", "to":"e", "columns":[2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[0]]
+      }
+    ]
+  },
+  "finite/branches-sparse": {
+    "regions": {"U":["a","c","d","e"], "V":["b","c","d","e"], "D":["a","b","c","d"], "E":["a","b","c","e"]},
+    "at": [["a",1], ["b",1], ["c",2], ["d",1], ["e",1]],
+    "maps": [
+      ["a","c",1], ["b","c",1], ["c","d",1], ["c","e",1],
+      ["a","d",1], ["a","e",1], ["b","d",1], ["b","e",0]
+    ],
+    "projections": [
+      {
+        "from":"c", "to":"d", "columns":[1,2], "source_rows":[1,2], "target_rows":[1],
+        "projection":[1], "projected_columns":[[1],[1]]
+      },
+      {
+        "from":"c", "to":"e", "columns":[1,2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[1],[0]]
+      },
+      {
+        "from":"b", "to":"e", "columns":[2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[0]]
+      }
+    ]
+  },
+  "finite/diamond": {
+    "regions": {"all":["s","left","right","t"], "early":["s","left","right"], "late":["left","right","t"]},
+    "at": [["s",1], ["left",2], ["right",2], ["t",1]],
+    "maps": [
+      ["s","left",1], ["s","right",1], ["left","t",1], ["right","t",1], ["s","t",0]
+    ],
+    "projections": [
+      {
+        "from":"s", "to":"left", "columns":[1], "source_rows":[1,2], "target_rows":[1,2],
+        "projection":[1,2], "projected_columns":[[1,0]]
+      },
+      {
+        "from":"right", "to":"t", "columns":[1,2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[0],[1]]
+      },
+      {
+        "from":"s", "to":"t", "columns":[1], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[0]]
+      }
+    ]
+  },
+  "finite/isolated": {
+    "regions": {"line":["p","q"], "point":["r"], "unused":[]},
+    "at": [["p",1], ["q",1], ["r",1]],
+    "maps": [["p","q",1]],
+    "projections": [
+      {
+        "from":"r", "to":"r", "columns":[2,3], "source_rows":[2], "target_rows":[2],
+        "projection":[1], "projected_columns":[[4],[2]]
+      }
+    ]
+  },
+  "finite/antichain": {
+    "regions": {"up":["up","down"], "down":["up","down"], "empty":[], "nowhere":[]},
+    "at": [["up",1], ["down",1]],
+    "maps": [],
+    "projections": [
+      {
+        "from":"up", "to":"up", "columns":[1], "source_rows":[1], "target_rows":[1],
+        "projection":[1], "projected_columns":[["-3/5"]]
+      },
+      {
+        "from":"down", "to":"down", "columns":[1], "source_rows":[1], "target_rows":[1],
+        "projection":[1], "projected_columns":[["-3/5"]]
+      }
+    ]
+  },
+  "finite/empty": {
+    "regions": {"all":[], "none":[]},
+    "at": [],
+    "maps": [],
+    "projections": []
+  }
+}

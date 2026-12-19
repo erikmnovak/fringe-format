@@ -1,0 +1,12 @@
+fringe finite
+field Q
+vertices
+relations 0
+
+region U = true
+region D = true
+
+columns U
+rows D
+matrix dense
+  1

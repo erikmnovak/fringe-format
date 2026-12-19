@@ -1,14 +1,21 @@
 # Fringe core specification
 
-The **[core grammar (EBNF)](fringe.ebnf)** defines the records in a `.fringe` file and their order. Each `region` record contains a formula whose syntax and meaning come from the [selected region language](README.md#selecting-a-language). The [specification overview](README.md) shows how the two grammars fit together.
+The **[core grammar (EBNF)](fringe.ebnf)** defines the records in a `.fringe` file and their order. The header determines how to specify grades and regions. The [specification overview](README.md) pairs the rules for each header with their grammars.
 
 ## 1. Mathematical scope
 
-A `.fringe` file specifies a persistence module $M$ by a finite **fringe presentation**. The file gives a field $k$, an ordered list of real parameters, a matrix $A$ over $k$ and one region in parameter space for each column and each row of $A$. At each point in parameter space the regions select a submatrix. Its column span is the vector space assigned to that point. The [structure maps](#the-structure-map-between-grades) describe how vectors pass between these spaces.
+A `.fringe` file specifies a persistence module $M$ by a finite **fringe presentation**. The file gives a field $k$, a partially ordered set $P$ of grades, a matrix $A$ over $k$ and one region in $P$ for each column and each row of $A$. At each grade the regions select a submatrix. Its column span is the vector space assigned to that grade. The [structure maps](#the-structure-map-between-grades) describe how vectors pass between these spaces.
 
 ### Grades and regions
 
-For $n$ parameters a **grade** $p$ is an element of $\mathbb R^n$ in the declared coordinate order. Write $p\le q$ if $p_\ell\le q_\ell$ for every coordinate $\ell$. A **region** is a subset of this parameter space. All vector spaces and linear maps use the field $k$ declared in the file.
+A **grade** is an element of $P$. A **region** is a subset of $P$. The first record selects one of two orders.
+
+| Header | Grades | When does $p\le q$ hold? |
+| --- | --- | --- |
+| `fringe` | Points of $\mathbb R^n$ in the declared parameter order | $p_\ell\le q_\ell$ for every coordinate $\ell$ |
+| `fringe finite` | Vertices of a [finite poset](finite.md#2-the-order-on-the-vertices) | $p=q$ or a directed path leads from $p$ to $q$ |
+
+All vector spaces and linear maps use the field $k$ declared in the file.
 
 Fringe numbers positions in every ordered list from **1**, including parameters, rows and columns. Let $A$ be the matrix in the file, with $m$ rows and $r$ columns. The file lists the following regions in matrix order.
 
@@ -21,20 +28,24 @@ A column or row is **active** at $p$ if its region contains $p$. Let $I_p$ be th
 
 ### Records
 
-A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The [four parts of the file](../README.md#the-four-parts-of-a-fringe-file) must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. The first record is the single word `fringe`. The [core grammar](fringe.ebnf) applies to the logical records obtained after [removing comments and blank lines and joining continued lines](#numbers-lines-and-comments).
+A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The [four parts of the file](../README.md#the-four-parts-of-a-fringe-file) must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. The [core grammar](fringe.ebnf) applies to the logical records obtained after [removing comments and blank lines and joining continued lines](#numbers-lines-and-comments).
 
-In the Record column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or a *formula*. An ellipsis indicates that a list can continue.
+In the Record column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or an *expression*. An ellipsis indicates that a list can continue.
 
 | Part | Record | Meaning |
 | --- | --- | --- |
-| 1. Preamble | `fringe` | Identifies the format. |
+| 1. Preamble | `fringe` or `fringe finite` | Choose real parameters or a finite poset. |
 | | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
-| | `parameters` *name …* | Choose one or more distinct parameter names in coordinate order. Their number is the dimension of the parameter space. |
-| | `requires` *identifier* | Optional. Select one region language by its [identifier](README.md#selecting-a-language). Omit this record for PolynomialQQ. See [§6](#6-versioning-and-extensions). |
-| 2. Region definitions | `region` *name* `=` *formula* | Name the set of grades satisfying the formula. Give one record per definition. This part can be empty. |
+| | `parameters` *name …* | For `fringe`, choose one or more distinct real parameter names in coordinate order. |
+| | `requires` *identifier* | Optional after `parameters`. Choose a [region language](README.md#selecting-a-language). Omit for PolynomialQQ. See [§6](#6-versioning-and-extensions). |
+| | `vertices` *name …* | For `fringe finite`, name every vertex of the poset once. |
+| | `relations` *N* | After `vertices`, give exactly *N* [strict pairs](finite.md#2-the-order-on-the-vertices), smaller vertex first, one pair per record. |
+| 2. Region definitions | `region` *name* `=` *expression* | Use a [formula in real parameters](#exact-formulas) or a [set of vertices](finite.md#3-regions), according to the header. Give one record per definition. This part can be empty. |
 | 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
 | 4. Matrix entries | `matrix dense` or `matrix sparse` *N* | List all entries by row, or supply the count *N* followed by exactly *N* nonzero entries. See [Matrices](#matrices). |
+
+After the field, `fringe` takes `parameters` and optionally `requires`. The header `fringe finite` takes `vertices` and `relations` instead. See the [complete finite file](finite.md#1-records) for the count and pair records.
 
 The [zero example](../examples/basic/zero.fringe) has no region definitions. The records `columns` and `rows` are still required. Both lists are empty, so the matrix has zero rows and zero columns. Its final record is `matrix sparse 0`.
 
@@ -44,9 +55,9 @@ In `region early = 4*y < 1`, the keyword `region` starts a definition. The autho
 
 Some words are **keywords** only in particular positions. After `matrix` the only choices are `dense` and `sparse`. Where the grammar calls for a name, either word is legal. For example, after `region dense = true`, the line `rows dense` uses the region named `dense` while `matrix dense` still specifies how to read the entries.
 
-The five **reserved words** (`true`, `false`, `and`, `or`, `not`) cannot name a parameter, a region or a bound variable. Names and keywords are case sensitive. A name starts with an ASCII letter or underscore and continues with zero or more ASCII letters, digits or underscores.
+The five **reserved words** (`true`, `false`, `and`, `or`, `not`) cannot name a parameter, a vertex, a region or a bound variable. Names and keywords are case sensitive. A name starts with an ASCII letter or underscore and continues with zero or more ASCII letters, digits or underscores.
 
-Parameter names and region names have separate scopes. The only free variables in a region formula are declared parameters. A language may bind auxiliary variables within a formula. Region definitions cannot refer to other regions, so their order does not matter.
+Region names have a separate scope from parameter or vertex names. In a real formula the only free variables are declared parameters. A language may bind auxiliary variables within a formula. Region definitions cannot refer to other regions, so their order does not matter.
 
 The file may contain zero or more region definitions. Define each region name exactly once. A name may occur any number of times in either list or go unused. Each occurrence specifies a separate column or row, even when the entries agree.
 
@@ -54,11 +65,11 @@ The file may contain zero or more region definitions. Define each region name ex
 
 Unsigned integers use ASCII decimal digits. Leading zeros are allowed.
 
-Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region formula continues onto subsequent physical lines while parentheses remain open. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
+Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region definition continues onto subsequent physical lines while parentheses remain open, including inside `up(` and `down(`. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
 
 ### Exact formulas
 
-A region consists of all grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
+With the header `fringe`, a region consists of all real grades where its formula is true. The language must give each well formed formula a definite truth value at every real grade. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
 In the [core grammar](fringe.ebnf), the `region` rule takes a name followed by `=` and a `formula`. The [selected language](README.md#where-the-grammars-meet) supplies the `formula` rule for the entire document. The default is [PolynomialQQ](languages/polynomial-qq.md). To select [RestrictedAnalytic](languages/restricted-analytic.md), add `requires fringe.restricted-analytic` after the parameters. See [§6](#invalid-declarations-and-unknown-extensions) for unknown languages and repeated declarations.
 
@@ -135,7 +146,7 @@ If either list is empty, $M_p$ is the zero space. An active column gives the zer
 
 ### Support of the module
 
-The **support** of $M$ is the set of grades $p$ where $M_p$ is nonzero. For every region language,
+The **support** of $M$ is the set of grades $p$ where $M_p$ is nonzero. For both headers,
 
 ```math
 \mathrm{supp}(M)=\bigcup_{A_{ji}\ne 0}(U_i\cap D_j).
@@ -178,17 +189,17 @@ In Ezra Miller’s [Data structures for real multiparameter persistence modules]
 
 ## 4. Validity conditions
 
-A document is valid if and only if it follows the rules for [records](#records), [formulas](#exact-formulas), [matrices](#matrices) and [extensions](#6-versioning-and-extensions), and its regions satisfy all three conditions below.
+A document is valid if and only if it follows the [record](#records) and [matrix](#matrices) rules, satisfies the rules for its header and meets all three conditions below. The header `fringe` uses [real formulas](#exact-formulas) and the [language declaration rules](#6-versioning-and-extensions). The header `fringe finite` uses the [finite poset specification](finite.md).
 
 1. **Columns are active on upsets.** For each column $i$, if $p\le q$ and $p\in U_i$, then $q\in U_i$.
 2. **Rows are active on downsets.** For each row $j$, if $p\le q$ and $q\in D_j$, then $p\in D_j$.
-3. **Every nonzero entry has an overlap.** If $A_{ji}\ne0$, some real grade belongs to both $U_i$ and $D_j$.
+3. **Every nonzero entry has an overlap.** If $A_{ji}\ne0$, some grade belongs to both $U_i$ and $D_j$.
 
-These conditions apply to the regions used by the matrix. An unused definition need not be monotone. A region used for both a row and a column must be both an upset and a downset. The empty set and the whole parameter space have both properties. A zero entry imposes no overlap condition.
+These conditions apply to the regions used by the matrix. An unused definition must still follow the syntax for its header, but the column and row conditions do not apply to it. A region used for both a row and a column must be both an upset and a downset. The empty set and the whole poset have both properties. A zero entry imposes no overlap condition.
 
 The formula `t^2 >= 1` is legal, but [using it for a column](../conformance/invalid/not-up.fringe) violates the first condition. Its region contains $-1$ and omits $0$.
 
-The third condition ranges over the reals. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the regions named `right` and `left` [meet at a single grade](languages/polynomial-qq.md#an-overlap-at-a-single-irrational-grade), $\sqrt{2}$. Every rational sample misses the overlap, yet the presentation is valid.
+For `fringe finite`, a [path between generators](finite.md#4-validity-and-overlap) can witness an overlap. For `fringe`, the third condition ranges over the reals. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the regions named `right` and `left` [meet at a single grade](languages/polynomial-qq.md#an-overlap-at-a-single-irrational-grade), $\sqrt{2}$. Every rational sample misses the overlap, yet the presentation is valid.
 
 ## 5. Examples
 
@@ -240,17 +251,19 @@ The omitted entry $A_{21}$ is zero. Over $\mathbb F_5$ the second row is $(0,4,4
 
 ## 6. Versioning and extensions
 
-The header `fringe` identifies the core defined here. **Only the region language can be extended.** A language specifies the syntax and meaning of the formula after `=` in each `region` record. The core fixes all record types, their order and their boundaries.
+The complete headers `fringe` and `fringe finite` select different records for the domain and regions. Both keep the same column and row assignments, matrix rules and interpretation by images. Write `fringe finite` on one line. A separate line containing `finite` cannot select the finite domain.
 
-The preamble permits **at most one** `requires` record, immediately after `parameters`. Omitting it selects [PolynomialQQ](languages/polynomial-qq.md). For example, `requires fringe.restricted-analytic` selects [RestrictedAnalytic](languages/restricted-analytic.md) for the entire file. Version numbers belong to the specifications and do not appear in either the header or the identifier.
+**Only the header `fringe` allows a choice of region language.** A language supplies the formula after `=` in each `region` record. The finite grammar fixes the expressions for vertex sets.
+
+The real preamble permits **at most one** `requires` record, immediately after `parameters`. Omitting it selects [PolynomialQQ](languages/polynomial-qq.md). For example, `requires fringe.restricted-analytic` selects [RestrictedAnalytic](languages/restricted-analytic.md) for the entire file. Version numbers belong to the specifications and do not appear in either the header or the identifier.
 
 An extension identifier consists of at least two labels separated by dots. Each label begins with a lowercase ASCII letter and may continue with lowercase ASCII letters, digits and hyphens. The [specification overview](README.md) lists the available languages and their [identifiers](README.md#extension-identifiers).
 
 ### Invalid declarations and unknown extensions
 
-An unfamiliar identifier alone gives no reason to reject a file as invalid. For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` satisfies the core declaration rule. A program unfamiliar with this language cannot determine the meaning of its formulas by assuming PolynomialQQ.
+After `parameters`, an unfamiliar identifier alone gives no reason to reject a file as invalid. For example, [one occurrence](../conformance/unsupported/required-extension.fringe) of `requires org.example.restricted` satisfies the core declaration rule. A program unfamiliar with this language cannot determine the meaning of its formulas by assuming PolynomialQQ.
 
-The preamble rules apply even when the language is unknown. A second `requires` record makes the file invalid whether the identifiers [match](../conformance/invalid/repeated-unknown.fringe) or [differ](../conformance/invalid/two-languages.fringe).
+The preamble rules apply even when the language is unknown. With `fringe finite`, even one [language declaration](../conformance/finite-invalid/requirement.fringe) is invalid. With `fringe`, a second `requires` record makes the file invalid whether the identifiers [match](../conformance/invalid/repeated-unknown.fringe) or [differ](../conformance/invalid/two-languages.fringe).
 
 ### Changes to the core and extensions
 
@@ -262,7 +275,7 @@ Corrections to examples and clarifications that preserve validity and meaning ke
 
 Two files specify the same **presentation** if and only if they agree on the following data.
 
-1. The field, ordered parameter names and selected region language.
+1. The field and header. For `fringe`, also the ordered parameter names and selected region language. For `fringe finite`, also the [vertex names and order relation](finite.md#5-interchange), including all comparisons implied by paths.
 2. Every region name and the set it denotes, including unused definitions.
 3. The column and row lists, including their order and repetitions.
 4. Every matrix entry as an element of the field.
@@ -273,6 +286,6 @@ In [split-overlap.fringe](../examples/pl/split-overlap.fringe), replacing $7$ wi
 
 ### Implementations
 
-An implementation may support any subset of the region languages and operations described here. For every document it interprets, the meaning of the supported records and formulas is determined by this specification. An implementation cannot infer that a document is invalid solely because it lacks support for a required extension or cannot establish a mathematical condition.
+An implementation may support either or both headers and any subset of the region languages and operations described here. For every document it interprets, the meaning of the supported records and formulas is determined by this specification. A reader that does not support a header, a required extension or a particular mathematical check cannot infer that the file is invalid from that limitation alone.
 
 The [conformance guide](../conformance/README.md) gives examples for checking individual operations, including [whether writing a file preserves the presentation](../conformance/README.md#checking-a-file-after-writing-it).

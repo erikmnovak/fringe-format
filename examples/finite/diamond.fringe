@@ -1,0 +1,21 @@
+# Both paths from s to t give the zero map.
+fringe finite
+field Fp 2
+vertices s left right t
+relations 4
+  s left
+  s right
+  left t
+  right t
+
+region all = true
+region early = down(left, right)
+region late = up(left,
+                 right)
+
+columns all late
+rows early all
+
+matrix sparse 2
+  1 1 1
+  2 2 1

@@ -1,0 +1,17 @@
+# The vertex r is incomparable with both p and q.
+fringe finite
+field Fp 5
+vertices p q r
+relations 1
+  p q
+
+region line = down(q)
+region point = up(r)
+region unused = down()
+
+columns line point point
+rows line point
+
+matrix dense
+  1  0  0
+  0 -1  2

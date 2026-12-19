@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="342" viewBox="0 0 1000 342" role="img" aria-labelledby="title desc">
+<title id="title">Two paths from s to t</title>
+<desc id="desc">From s to either left or right the vector (1, 0) stays unchanged. The maps to t retain only its second coordinate, giving zero. All four arrows have rank one.</desc>
+<rect width="1000" height="342" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="30" y="38" text-anchor="start" font-size="20" font-weight="700" fill="#142947">Follow column 1 along either path</text>
+<path d="M196 157 L403.204 101.551" fill="none" stroke="#465d72" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M409 100 l-13.1432 -2.69394 l3.10211 11.5921 Z" fill="#465d72" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M591 100 L798.204 155.449" fill="none" stroke="#465d72" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M804 157 l-10.041 -8.89817 l-3.10211 11.5921 Z" fill="#465d72" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<rect x="417" y="59" width="166" height="82" fill="#c9eee7" rx="10"/>
+<text x="500" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#086b64">left</text>
+<text x="500" y="123" text-anchor="middle" font-size="22" font-weight="700" fill="#142947">(1, 0)</text>
+<path d="M196 199 L403.204 254.449" fill="none" stroke="#465d72" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M409 256 l-10.041 -8.89817 l-3.10211 11.5921 Z" fill="#465d72" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M591 256 L798.204 200.551" fill="none" stroke="#465d72" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M804 199 l-13.1432 -2.69394 l3.10211 11.5921 Z" fill="#465d72" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<rect x="417" y="215" width="166" height="82" fill="#c9eee7" rx="10"/>
+<text x="500" y="246" text-anchor="middle" font-size="18" font-weight="700" fill="#086b64">right</text>
+<text x="500" y="279" text-anchor="middle" font-size="22" font-weight="700" fill="#142947">(1, 0)</text>
+<rect x="25" y="137" width="160" height="82" fill="#dce1ff" rx="10"/>
+<text x="105" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">s</text>
+<text x="105" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="#142947">(1, 0)</text>
+<rect x="815" y="137" width="160" height="82" fill="#fde6ca" rx="10"/>
+<text x="895" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#a34410">t</text>
+<text x="895" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="#142947">0</text>
+<text x="302" y="183" text-anchor="middle" font-size="17" font-weight="600" fill="#465d72">Keep both rows.</text>
+<text x="698" y="183" text-anchor="middle" font-size="17" font-weight="600" fill="#465d72">Keep row 2.</text>
+<text x="500" y="329" text-anchor="middle" font-size="17" font-weight="400" fill="#142947">Each arrow has rank 1. Both composites have rank 0.</text>
+</g>
+</svg>

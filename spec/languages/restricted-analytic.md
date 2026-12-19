@@ -1,6 +1,6 @@
 # RestrictedAnalytic
 
-The **[RestrictedAnalytic grammar (EBNF)](restricted-analytic.ebnf)** extends [PolynomialQQ](polynomial-qq.md). To [select it](../README.md#selecting-a-language) for the whole file, write `requires fringe.restricted-analytic` after `parameters`. The declaration belongs to the [presentation](../fringe.md#7-interchange-and-conformance) even when every formula is polynomial.
+The **[RestrictedAnalytic grammar (EBNF)](restricted-analytic.ebnf)** extends [PolynomialQQ](polynomial-qq.md). In a file with the header `fringe`, [select it](../README.md#selecting-a-language) by writing `requires fringe.restricted-analytic` after `parameters`. The declaration belongs to the [presentation](../fringe.md#7-interchange-and-conformance) even when every formula is polynomial.
 
 ## 1. Mathematical scope
 

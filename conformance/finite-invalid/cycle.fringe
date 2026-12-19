@@ -1,0 +1,15 @@
+fringe finite
+field Q
+vertices a b c
+relations 3
+  a b
+  b c
+  c a
+
+region U = up(a)
+region D = down(c)
+
+columns U
+rows D
+matrix dense
+  1

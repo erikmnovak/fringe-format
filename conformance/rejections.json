@@ -44,5 +44,27 @@
   },
   "analytic_geometry_invalid": {
     "analytic-invalid/not-up.fringe": "(1,-1/2) belongs but (2,-1/2) does not, since rsin(2) is zero"
+  },
+  "finite_parse_invalid": {
+    "finite-invalid/vertex-twice.fringe": "the vertex a is declared twice",
+    "finite-invalid/reserved-vertex.fringe": "true is reserved",
+    "finite-invalid/unknown-endpoint.fringe": "the second pair ends at the undeclared vertex x",
+    "finite-invalid/unknown-generator.fringe": "the argument U in the unused definition of spare has no vertex declaration",
+    "finite-invalid/missing-pair.fringe": "declared two pairs but supplied only one",
+    "finite-invalid/extra-pair.fringe": "declared one pair but supplied two",
+    "finite-invalid/arguments.fringe": "the list of vertices needs a comma between a and b",
+    "finite-invalid/formula.fringe": "finite regions do not admit Boolean combinations",
+    "finite-invalid/requirement.fringe": "the finite header does not admit a language declaration",
+    "finite-invalid/parameters.fringe": "real parameters cannot be declared in a finite preamble",
+    "finite-invalid/real-header.fringe": "the real header requires parameters after the field",
+    "finite-invalid/missing-relations.fringe": "a finite preamble needs a relations count even for an antichain"
+  },
+  "finite_order_invalid": {
+    "finite-invalid/cycle.fringe": "a < b < c < a is a directed cycle",
+    "finite-invalid/loop.fringe": "a strict pair cannot start and end at b",
+    "finite-invalid/not-up.fringe": "the column contains b but omits the larger vertex c",
+    "finite-invalid/not-down.fringe": "the row contains b but omits the smaller vertex a",
+    "finite-invalid/empty-overlap.fringe": "a is below c, so up(c) and down(a) have no common vertex for entry 1",
+    "finite-invalid/empty-domain.fringe": "there is no vertex to witness the nonzero entry"
   }
 }

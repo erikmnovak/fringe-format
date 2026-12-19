@@ -1,8 +1,13 @@
 # Fringe
 
-A `.fringe` file describes a multiparameter persistence module. It gives a **fringe presentation** consisting of a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
+A `.fringe` file describes a persistence module over real parameters or a finite partially ordered set (poset). Its **fringe presentation** gives a matrix over a field and a set of grades, called a **region**, for each column and row. At a grade, keep just the rows and columns whose regions contain it. The resulting columns span the vector space at that grade.
 
-The **[Fringe core specification](spec/fringe.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes. The **[example collection](examples/README.md)** contains complete `.fringe` files and explains what to check in each one.
+| What are the grades? | Header | Complete example |
+| --- | --- | --- |
+| Points in $\mathbb R^n$, ordered coordinatewise | `fringe` | [An interval on the real line](#the-four-parts-of-a-fringe-file) |
+| Named vertices, ordered by the relations in the file | `fringe finite` | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
+
+The **[core specification](spec/fringe.md)** defines valid files and the linear maps between spaces. The **[finite poset specification](spec/finite.md)** gives the rules for vertices and relations. The **[example collection](examples/README.md)** gives complete files and explains what to check in each one.
 
 ## The four parts of a Fringe file
 
@@ -10,8 +15,8 @@ Each file contains one unnamed matrix, which we call $A$ in equations. The first
 
 | Part | What you write |
 | --- | --- |
-| 1. Preamble | Begin with `fringe`. Choose the field for the matrix entries and name the real parameters in order. To select a [region language](#language-specifications) other than the default, add one `requires` line after `parameters`. |
-| 2. Region definitions | Give each region a name and a formula in the parameters. |
+| 1. Preamble | Choose the header and the coefficient field. For `fringe`, name the real parameters in order. For `fringe finite`, name the vertices and give the relations between them. |
+| 2. Region definitions | Name each region and give a [formula in real parameters](#language-specifications) or a [set of vertices](spec/finite.md#3-regions). |
 | 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
 
@@ -42,9 +47,9 @@ To rename `born` to `U`, change its definition in part 2 to `region U = t >= 0` 
 
 ## How a matrix specifies the spaces
 
-A **grade** is a point in parameter space, with one real coordinate for each parameter in the preamble. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
+The header determines how we compare grades. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$. On a finite poset, the [paths between vertices](#two-ways-out-of-a-vertex) determine the order.
 
-A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as the parameters increase. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
+A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as we move up in the order. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
 
 A column or row of $A$ is **active** at $p$ if its region contains $p$. Keep just the active rows and columns, in their original order, to obtain the matrix $A_p$.
 
@@ -71,6 +76,47 @@ The interval illustrates the [three conditions on the regions](spec/fringe.md#4-
 3. For each **nonzero entry**, its row and column must be active together at some grade. The entry $1$ occurs in the active matrix throughout $[0,2)$.
 
 What if we replace `region alive = t < 2` with `region alive = t < 0`? Both regions still satisfy their order conditions, but no grade satisfies both $t\ge0$ and $t<0$. The [resulting file](conformance/invalid/empty-overlap.fringe) is invalid because its entry $1$ never occurs in an active matrix. Replacing the entry by $0$ gives a valid presentation of the zero module.
+
+## Two ways out of a vertex
+
+In [branches.fringe](examples/finite/branches.fringe) a vector at `b` can travel through `c` to either `d` or `e`. Both destinations have dimension one. Does the vector survive both trips?
+
+```text
+# 1. Preamble
+fringe finite
+field Q
+vertices a b c d e
+relations 4
+  a c
+  b c
+  c d
+  c e
+
+# 2. Region definitions
+region U = up(a)
+region V = up(b)
+region D = down(d)
+region E = down(e)
+
+# 3. Column and row assignments
+columns U V
+rows D E
+
+# 4. Matrix entries
+matrix dense
+  1 1
+  1 0
+```
+
+We chose the five vertex names and the four region names. The words `vertices` and `relations` introduce the order. Each of the four pairs puts the smaller vertex first. For example, `b c` and `c e` give $b<c<e$, so there is a map from `b` to `e`. Neither `d` nor `e` lies above the other.
+
+The column region `up(b)` contains `b` and everything above it. The row region `down(d)` contains `d` and everything below it. Thus row 1 survives at `d` and row 2 at `e`. At `c` both rows and both columns are active. We want the columns to agree at `d` and differ at `e`, so we give them the same first coordinate and different second coordinates.
+
+![Arrows lead from a and b through c to d and e. Column 2 is the vector (1,0) at b and c. Keeping row 1 sends it to 1 at d. Keeping row 2 sends it to 0 at e.](diagrams/branches.svg)
+
+At `b` only the second column is active. Its vector $(1,0)$ reaches `c` unchanged. The map to `d` keeps row 1 and sends it to 1. The map to `e` keeps row 2 and sends it to 0. **Which column accounts for the dimension at `e`?** The first column, $(1,1)$ at `c`, still gives 1 there.
+
+The [finite poset guide](guide/finite.md) computes the maps and shows how to write a region with several minimal vertices. The [finite specification](spec/finite.md) gives the rules for listing vertices and relations.
 
 ## How two vectors become equal
 
@@ -151,11 +197,11 @@ The file finishes after the required entries. Here the dense form needs two rows
 
 ## Language specifications
 
-Every file uses the [Fringe core](spec/fringe.md) and one **region language**. The **[specification overview](spec/README.md)** pairs each specification with its grammar and shows how the two grammars work together in a `region` record.
+The **[specification overview](spec/README.md)** pairs each specification with its grammar. With `fringe finite`, the [finite grammar](spec/finite.ebnf) allows `up`, `down`, `true` and `false` after `=`. With `fringe`, one **region language** supplies all the formulas in the file.
 
-The core defines how to assign regions to the rows and columns of a matrix. The region language determines which formulas can follow `=` and which grades satisfy them. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions.
+The region language determines which formulas can follow `=` and which real grades satisfy them. The default language, [PolynomialQQ](spec/languages/polynomial-qq.md), describes semialgebraic regions over the rationals, including piecewise linear regions.
 
-The core allows [extensions](spec/fringe.md#6-versioning-and-extensions) only to the language of region formulas. The four parts of the file stay the same. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. A single `requires` line at the end of the preamble selects this language for every region definition.
+[Extensions](spec/fringe.md#6-versioning-and-extensions) change the formulas available under the header `fringe`. The four parts of the file stay the same. For example, [RestrictedAnalytic](spec/languages/restricted-analytic.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. A single `requires` line at the end of the preamble selects this language for every region definition.
 
 ```text
 parameters x y
@@ -172,14 +218,15 @@ A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the a
 
 | Question | Guide |
 | --- | --- |
-| How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
+| How do I write a presentation on a finite poset? | [Vertices, regions and paths](guide/finite.md) |
+| How do I write an upset or a downset in the plane? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |
 | How do SCC2020 and Fringe differ? | [A merge as a quotient and as an image](guide/scc2020.md) |
 
 ## Conformance
 
-The [conformance guide](conformance/README.md) pairs valid files with expected results and explains which rules the invalid files break. Choose the checks that match [what your program supports](spec/fringe.md#implementations).
+The [conformance guide](conformance/README.md) pairs valid files with expected results and explains which rules the invalid files break. For a [finite poset](conformance/README.md#checking-a-finite-poset), check every vertex and every comparison. Choose the checks that match [what your program supports](spec/fringe.md#implementations).
 
 ## Contributing
 

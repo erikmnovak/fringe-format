@@ -1,0 +1,24 @@
+# 1. Preamble
+fringe finite
+field Q
+vertices a b c d e
+relations 4
+  a c
+  b c
+  c d
+  c e
+
+# 2. Region definitions
+region U = up(a)
+region V = up(b)
+region D = down(d)
+region E = down(e)
+
+# 3. Column and row assignments
+columns U V
+rows D E
+
+# 4. Matrix entries
+matrix dense
+  1 1
+  1 0

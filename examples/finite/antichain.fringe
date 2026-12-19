@@ -1,0 +1,16 @@
+# In an antichain every subset is both an upset and a downset.
+fringe finite
+field Q
+vertices up down
+relations 0
+
+region up = up(up, down)
+region down = down(down, up)
+region empty = up()
+region nowhere = false
+
+columns up empty
+rows down nowhere
+
+matrix sparse 1
+  1 1 -3/5

@@ -18,7 +18,7 @@ The map from 0 to 1 keeps the second coordinate. It sends $(1,0)$ to 0. The seco
 
 Let $A$ be the matrix in the file and $k$ its field. At a grade $p$ let $I_p$ list the indices of active columns and $J_p$ those of active rows. Write $A_p=A[J_p,I_p]$. The space $M_p$ is its column span, with coordinates indexed by $J_p$.
 
-When $p\le q$ coordinatewise, the [order conditions](../spec/fringe.md#grades-and-regions) imply $I_p\subseteq I_q$ and $J_q\subseteq J_p$. The projection $P_{pq}:k^{J_p}\to k^{J_q}$ takes a tuple indexed by $J_p$ and keeps just the coordinates in $J_q$. It sends each column of $A_p$ to the column of $A_q$ with the same original index. Thus its restriction to $M_p$ takes values in $M_q$.
+For real grades, $p\le q$ means comparison in every coordinate. For a [finite poset](finite.md), it means that $p=q$ or a path leads from $p$ to $q$. In either case the [order conditions](../spec/fringe.md#grades-and-regions) imply $I_p\subseteq I_q$ and $J_q\subseteq J_p$. The projection $P_{pq}:k^{J_p}\to k^{J_q}$ takes a tuple indexed by $J_p$ and keeps just the coordinates in $J_q$. It sends each column of $A_p$ to the column of $A_q$ with the same original index. Thus its restriction to $M_p$ takes values in $M_q$.
 
 In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), the active matrices at $p=(-1/4,1/16)$ and $q=(0,1/4)$ are
 

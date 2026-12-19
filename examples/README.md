@@ -6,7 +6,7 @@ Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [thr
 
 ## Read a space and a map
 
-A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+A **grade** $p$ is a point in real coordinates or a named vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
 Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces) or compare your results with the [expected dimensions and map ranks](../conformance/README.md#checking-dimensions-and-map-ranks).
 
@@ -17,6 +17,19 @@ Follow the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces
 | [zero.fringe](basic/zero.fringe) | The empty lists `columns` and `rows` give a $0\times 0$ matrix. The file finishes with `matrix sparse 0` because there are no entries to list. |
 | [persistent.fringe](basic/persistent.fringe) | Each space is $\mathbb Q$. The map from $0$ to $1$ sends 1 to 1. |
 | [replacement.fringe](basic/replacement.fringe) | The $2\times 2$ identity matrix has two nonzero entries, so part 4 begins with `matrix sparse 2`. Each space has dimension one. The [map from 0 to 1](../guide/maps.md) sends every vector to zero. |
+
+## Finite posets
+
+Each of these files begins with `fringe finite`. Read each relation from the smaller vertex to the larger one. Follow [two paths through a diamond](../guide/finite.md#two-paths-with-the-same-endpoints) or check [all the comparisons](../conformance/README.md#checking-a-finite-poset) in a file.
+
+| File | What to check |
+| --- | --- |
+| [branches.fringe](finite/branches.fringe) | Both maps out of `c` have rank one. From `b`, the map to `d` has rank one and the map to `e` has rank zero. |
+| [branches-sparse.fringe](finite/branches-sparse.fringe) | The same presentation. Six pair records give the same order as the four in the dense file. The extra arguments of `up(b,c,b)` leave the set unchanged. |
+| [diamond.fringe](finite/diamond.fringe) | `up(left, right)` assigns both minimal vertices to one column. Each arrow has rank one. The map from `s` to `t` has rank zero along both paths. |
+| [isolated.fringe](finite/isolated.fringe) | The vertex `r` occurs in no pair. Its two active columns have values $4$ and $2$ in $\mathbb F_5$, so their span has dimension one. |
+| [antichain.fringe](finite/antichain.fringe) | The two vertices are incomparable. The entry $-3/5$ occurs at both. The empty regions leave column 2 and row 2 inactive everywhere. |
+| [empty.fringe](finite/empty.fringe) | There are no vertices. The two named regions coincide, and the sole matrix entry is zero. |
 
 ## Build regions
 
