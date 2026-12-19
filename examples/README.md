@@ -4,23 +4,6 @@ Each `.fringe` file here is a complete presentation. The numbered comments in [i
 
 Compare [two-columns.fringe](semialgebraic/two-columns.fringe) with [sparse.fringe](algebra/sparse.fringe). Only part 4 changes, and both files give the same entries. In [two-columns-f2.fringe](algebra/two-columns-f2.fringe) we change only the preamble of the original. Changing `field Q` to `field Fp 2` makes the two columns equal because $-1=1$ in the new field.
 
-## Which words can I change?
-
-You choose the [names](../spec/fringe.md#names-and-keywords) after `parameters` and `region`. To rename a parameter or region, change its declaration and every reference to it in that file.
-
-| Line from an example | Names you choose or reuse | Words with fixed meanings here |
-| --- | --- | --- |
-| `fringe` | None | Begins the presentation. |
-| `field Q` | None | `field` selects the matrix field. `Q` means the rational numbers. |
-| `parameters t` | Choose `t` for the parameter. | `parameters` declares the coordinates. |
-| `requires fringe.restricted-analytic` | None | `requires` introduces the identifier for [RestrictedAnalytic](../spec/languages/restricted-analytic.md). |
-| `region born = t >= 0` | Choose `born` and reuse `t`. | `region` starts a definition. |
-| `region everywhere = true` | Choose `everywhere`. | `true` includes every grade. |
-| `columns born` | Refer to `born`. | `columns` assigns regions to columns in order. |
-| `rows everywhere early` | Refer to `everywhere` and `early`. | `rows` assigns regions to rows in order. |
-| `matrix dense` | None | `dense` means to list every entry by row. |
-| `matrix sparse 4` | None | `sparse` requires a count. Here four lines follow, each giving a row, a column and a nonzero value. |
-
 ## Read a space and a map
 
 A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.

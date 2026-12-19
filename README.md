@@ -74,7 +74,7 @@ What if we replace `region alive = t < 2` with `region alive = t < 0`? Both regi
 
 ## How two vectors become equal
 
-In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as [region names](examples/README.md#which-words-can-i-change). The keyword `true` makes the region named `everywhere` the entire plane.
+In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as [region names](spec/fringe.md#names-and-keywords). The keyword `true` makes the region named `everywhere` the entire plane.
 
 ```text
 # 1. Preamble
