@@ -50,7 +50,7 @@ The regions agree on the **whole plane**, including beyond the cap. Both documen
 
 The arrow from $p=(1/2,2/3)$ to $q=(1,1)$ in the diagram represents the identity on $\mathbb Q$ because the only row stays active. At $r=(4/3,1)$ the row is inactive. The map from $q$ to $r$ deletes the only coordinate, so its rank is zero.
 
-The [conformance guide](../conformance/README.md#checking-dimensions-and-map-ranks) explains how to compare the [expected dimensions and map ranks](../conformance/expected/restricted-analytic.json) for both descriptions of the band.
+The [conformance guide](../conformance/README.md#checking-dimensions-and-map-ranks) explains how to compare the [expected dimensions and map ranks](../conformance/answer-keys/restricted-analytic.json) for both descriptions of the band.
 
 ## Why polynomial regions cannot describe the band
 

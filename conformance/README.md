@@ -1,6 +1,8 @@
 # How to test a `.fringe` reader
 
-The `.fringe` files in [examples/](../examples/README.md) are valid. Compare your results with the [expected answers](expected/) for the [operations your program supports](../spec/fringe.md#implementations). The `.fringe` files in this directory contain deliberate errors or name an unknown extension. [rejections.json](rejections.json) explains each case.
+The `.fringe` files in [examples/](../examples/README.md) are valid inputs for your reader. The JSON files in [answer-keys/](answer-keys/) give the expected dimensions, map ranks and images of columns for those examples. Use them to check the [operations your program supports](../spec/fringe.md#implementations).
+
+The `.fringe` files under `conformance/` contain deliberate errors or name an unknown extension. [rejections.json](rejections.json) explains each case.
 
 ## Try these four files
 
@@ -33,7 +35,7 @@ Row and column indices start at 1. For a matrix with one row and one column, the
 
 ## Checking dimensions and map ranks
 
-Open [queries.json](expected/queries.json) and find `basic/interval`. That name points to `examples/basic/interval.fringe`. Compare your program’s answers with these entries.
+Open [queries.json](answer-keys/queries.json) and find `basic/interval`. That name points to `examples/basic/interval.fringe`. Compare your program’s answers with these entries.
 
 | Question | Expected answer | Where to find it |
 | --- | --- | --- |
@@ -45,7 +47,7 @@ Each quoted string gives a **grade**, one value per parameter in the order liste
 
 To check how your reader handles [names and keywords](../spec/fringe.md#names-and-keywords), replace `born` with `dense` in both `region born = t >= 0` and `columns born`. The answers stay the same. In `columns dense`, `dense` now names the region you defined. In `matrix dense`, it still specifies how the entries are written.
 
-For examples that declare `requires fringe.restricted-analytic`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
+For examples that declare `requires fringe.restricted-analytic`, use [restricted-analytic.json](answer-keys/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
 
 ### Isolating the third column
 
@@ -60,7 +62,7 @@ At $(-1,4)$ and $(4,-1)$ we have $x+y=3$. The strict inequality in `region C = x
 
 ## Checking a structure map
 
-Two maps can have the same rank and send different vectors to zero. For each pair of grades in [projections.json](expected/projections.json), check which columns are active at the start, which rows are active at each grade and where the map sends each starting column.
+Two maps can have the same rank and send different vectors to zero. For each pair of grades in [projections.json](answer-keys/projections.json), check which columns are active at the start, which rows are active at each grade and where the map sends each starting column.
 
 In [merge.fringe](../examples/interop/merge.fringe) the columns at $(1,1)$ are $(1,1)$ and $(0,1)$ over the field with two elements. At $(2,1)$ only the second row is active. The [structure map](../guide/maps.md#compute-with-the-active-submatrix) keeps the second coordinate, so both columns map to $(1)$ and their sum maps to zero.
 
@@ -82,7 +84,7 @@ If your program uses other bases, convert its results to the specified row coord
 
 Read a file, write it in the other matrix storage form when [the dimensions permit it](../spec/fringe.md#4-matrices), then read the result. Compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance) with the original, including unused definitions and the order and repetitions in both lists. Check each matrix entry in its field. A writer can change `-1` to `4` over $\mathbb F_5$ because both represent the same element.
 
-Use [projections.json](expected/projections.json) to check the coefficients in the following files before and after writing. Integer coordinates appear as numbers, nonintegral rational coordinates as fraction strings, and elements of $\mathbb F_p$ as integers from $0$ to $p-1$.
+Use [projections.json](answer-keys/projections.json) to check the coefficients in the following files before and after writing. Integer coordinates appear as numbers, nonintegral rational coordinates as fraction strings, and elements of $\mathbb F_p$ as integers from $0$ to $p-1$.
 
 | File | What to check |
 | --- | --- |
