@@ -147,7 +147,7 @@ A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the a
 | How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces and structure maps](guide/maps.md) |
-| When can I translate a presentation from SCC2020? | [A merge as a quotient and as an image](guide/scc2020.md) |
+| How do SCC2020 and Fringe differ? | [A merge as a quotient and as an image](guide/scc2020.md) |
 
 ## Conformance
 

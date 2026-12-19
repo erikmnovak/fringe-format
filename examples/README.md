@@ -63,7 +63,5 @@ The last three files and [zero.fringe](basic/zero.fringe) give dimension zero at
 | --- | --- |
 | [parabola.fringe](semialgebraic/parabola.fringe) and [chords.fringe](comparison/chords.fringe) | At $(-1/4,1/16)$, the first file gives dimension 1 because $y=x^2$. The second gives dimension 0 because $x+2y=-1/8$ violates `x + 2*y >= 0`. |
 | [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | At $x=-1/2$, the column becomes active at $y=1/4$ in the first file and at $y=1/2$ in the second. Both files keep the row active through $y=2$. |
-| [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | Along $y=1$, the generators become equal at $x=2$ and both map to zero at $x=3$. |
-| [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | At $x=0$ the Fringe image has dimension one and the SCC2020 quotient has dimension zero. |
-
-The [SCC2020 guide](../guide/scc2020.md) explains why the two merge files describe the same module and why copying the identity matrix gives different modules.
+| [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | At $x=0$ [the same matrix gives different spaces](../guide/scc2020.md#how-the-same-matrix-gives-different-spaces). The Fringe image has dimension one and the SCC2020 quotient has dimension zero. |
+| [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | [Different matrices describe the same merge](../guide/scc2020.md#how-different-matrices-describe-the-same-merge). Along $y=1$, the classes become equal at $x=2$ and both map to zero at $x=3$. |
