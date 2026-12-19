@@ -1,0 +1,15 @@
+fringe
+# At t = 1 a new class replaces the old one. The dimension stays one.
+field Q
+parameters t
+
+region always = true
+region late = t >= 1
+region early = t < 1
+
+columns always late   # Column 1 uses the region named always.
+rows early always     # Row 2 uses that same region.
+
+matrix sparse 1         # Each line gives a row, a column and a value.
+  1 1 1
+  2 2 1

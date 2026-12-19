@@ -13,9 +13,8 @@ columns U U                # Both columns use the region named U.
 rows everywhere early
 
 # 4. Matrix entries
-matrix sparse           # sparse is a keyword. Give row, column, value.
+matrix sparse 4         # Four nonzero entries follow.
   2 2 -2/2
   1 1 1
   2 1 1
   1 2 1
-end

@@ -35,7 +35,6 @@ rows everywhere early
 matrix dense
   1  1
   1 -1
-end
 ```
 
 The assignments give the shape of $A$ before we read its entries. Each occurrence of `U` in `columns U U` specifies a column. The first row uses `everywhere` and the second uses `early`. The keyword `dense` therefore tells us to read two rows of two entries each.
@@ -109,10 +108,9 @@ In the Record column, words and symbols in monospace, such as `region` and `=`, 
 | 2. Region definitions | `region` *name* `=` *formula* | Name the set of grades satisfying the formula. Give one record per definition. This part can be empty. |
 | 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
-| 4. Matrix entries | `matrix dense` or `matrix sparse` | List all entries by row or give the position and value of each nonzero entry. See [§4](#4-matrices). |
-| | `end` | Required once. It ends the matrix entries and closes the entire presentation. Only whitespace and comments may follow. |
+| 4. Matrix entries | `matrix dense` or `matrix sparse` *N* | List all entries by row, or supply the count *N* followed by exactly *N* nonzero entries. See [§4](#4-matrices). |
 
-The [zero example](../examples/basic/zero.fringe) has no region definitions. The records `columns` and `rows` are still required. Both lists are empty, so the matrix has zero rows and zero columns. The last two records are `matrix sparse` and `end`.
+The [zero example](../examples/basic/zero.fringe) has no region definitions. The records `columns` and `rows` are still required. Both lists are empty, so the matrix has zero rows and zero columns. Its final record is `matrix sparse 0`.
 
 ### Names and keywords
 
@@ -150,22 +148,25 @@ The last formula defines the column region in [a complete subanalytic presentati
 
 Part 3 fixes the matrix dimensions. With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. The keyword after `matrix` in part 4 specifies how the entries are written.
 
-- `matrix dense` gives one line per row and one scalar per column, including zeros.
-- `matrix sparse` gives one line per nonzero entry, in any order. Each line gives the row number, column number and value.
+- After `matrix dense`, write exactly $m$ rows of $r$ scalars each, including zeros. List the rows and the entries within each row in the order given in part 3.
+- After `matrix sparse`, write the number $N$ of nonzero entries on the same line. Use an unsigned decimal integer with $0\le N\le mr$. Follow it with exactly $N$ records, in any order. Each record gives the row number, column number and value of one nonzero entry.
+
+The file finishes after the required matrix records. Ignore comments and blank lines when counting. Reject missing records, extra records and dense rows of the wrong length. Only whitespace and comments may follow the last record.
+
+For example, the [opening file](#a-complete-file) has four nonzero entries. We can replace part 4 with the following lines.
 
 ```text
-matrix sparse
+matrix sparse 4
   # row   column   coefficient
     1       1         1
     1       2         1
     2       1         1
     2       2        -1
-end
 ```
 
-This replaces part 4 of the [opening file](#a-complete-file), including its final `end`. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
+Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
 
-Write just `columns` or `rows` for an empty list. Use sparse form when a nonempty row list has no columns. With zero rows, dense form has no data lines. The zero matrix can always be written as `matrix sparse` followed immediately by `end`.
+Write just `columns` or `rows` for an empty list. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers and reduce them modulo $p$. For example `-1` is 1 over $\mathbb F_2$. Check the prohibition of explicit sparse zeros after reduction.
 
@@ -196,7 +197,6 @@ rows left
 
 matrix dense
   1
-end
 ```
 
 ### Computing dimensions and ranks

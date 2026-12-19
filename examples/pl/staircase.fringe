@@ -10,4 +10,3 @@ rows cap        # We named the row region cap.
 
 matrix dense
   1
-end

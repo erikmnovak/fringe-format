@@ -9,11 +9,11 @@
    See sections 2 to 6 for value, shape, scope and validity constraints. */
 
 /* The four lines group the preamble, region definitions, column and row
-   assignments, and matrix entries. The single 'end' closes the document. */
+   assignments, and matrix entries. Consume the entire document. */
 document     ::= 'fringe' EOL field parameters requirement*
                  region*
                  columns rows
-                 (dense | sparse) 'end' EOL
+                 (dense | sparse)
 
 field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
 parameters   ::= 'parameters' (H name)+ EOL
@@ -23,8 +23,13 @@ version      ::= [1-9] [0-9]*
 region       ::= 'region' H name H? '=' H? formula EOL
 columns      ::= 'columns' (H name)* EOL
 rows         ::= 'rows' (H name)* EOL
+
+/* Section 4 fixes the repetition counts. Dense form has one record per
+   row and one scalar per column. In sparse form the unsigned integer
+   after 'sparse' gives the exact number of nonzero entries that follow. */
 dense        ::= 'matrix' H 'dense' EOL (scalar (H scalar)* EOL)*
-sparse       ::= 'matrix' H 'sparse' EOL (positive H positive H scalar EOL)*
+sparse       ::= 'matrix' H 'sparse' H natural EOL
+                 (positive H positive H scalar EOL)*
 scalar       ::= ('+' | '-')? natural ('/' positive)?
 
 /* The formula production is supplied by the selected language.

@@ -40,7 +40,7 @@ A sparse column lists pairs `[row, value]` in strictly increasing order of row i
 {"columns": [[[0, "1/1"], [1, "1/1"]], [[0, "1/1"], [1, "-1/1"]]]}
 ```
 
-Native sparse triples are ordered `row column coefficient` with both indices starting at 1. The second JSON column's final pair becomes `2 2 -1` in the text.
+To write [sparse Fringe text](fringe-1.md#4-matrices), add the lengths of the column arrays to get the number of nonzero entries. Here the two arrays have two pairs each, so part 4 begins with `matrix sparse 4`. Each triple gives the row, column and coefficient. The second JSON column's final pair becomes `2 2 -1` in the text.
 
 ## What survives a conversion
 

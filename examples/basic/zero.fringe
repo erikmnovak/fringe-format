@@ -10,5 +10,4 @@ columns
 rows
 
 # 4. Matrix entries
-matrix sparse
-end
+matrix sparse 0

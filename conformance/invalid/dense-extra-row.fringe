@@ -14,3 +14,4 @@ rows alive             # Use alive for the row.
 # 4. Matrix entries
 matrix dense           # dense is a keyword. List every entry by row.
   1
+  1

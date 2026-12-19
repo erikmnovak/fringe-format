@@ -18,8 +18,7 @@ You choose the [names](../spec/fringe-1.md#names-and-keywords) after `parameters
 | `columns born` | Refer to `born`. | `columns` assigns regions to columns in order. |
 | `rows everywhere early` | Refer to `everywhere` and `early`. | `rows` assigns regions to rows in order. |
 | `matrix dense` | None | `dense` means to list every entry by row. |
-| `matrix sparse` | None | `sparse` means to give the row, column and value of each nonzero entry. |
-| `end` | None | Closes the entire presentation. |
+| `matrix sparse 4` | None | `sparse` requires a count. Here four lines follow, each giving a row, a column and a nonzero value. |
 
 ## Read a space and a map
 
@@ -31,9 +30,9 @@ See the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). 
 | --- | --- |
 | [interval.fringe](basic/interval.fringe) | $M_t=\mathbb Q$ for $0\le t<2$ and zero elsewhere. |
 | [constant.fringe](basic/constant.fringe) | Both regions are the whole plane. Every structure map is the identity. |
-| [zero.fringe](basic/zero.fringe) | Part 2 is empty. Part 3 still contains `columns` and `rows`, each with no names. The matrix has size $0\times 0$ and gives zero everywhere. |
+| [zero.fringe](basic/zero.fringe) | The empty lists `columns` and `rows` give a $0\times 0$ matrix. The file finishes with `matrix sparse 0` because there are no entries to list. |
 | [persistent.fringe](basic/persistent.fringe) | Each space is $\mathbb Q$. The map from $0$ to $1$ sends 1 to 1. |
-| [replacement.fringe](basic/replacement.fringe) | Each space has dimension one. The [map from 0 to 1](../guide/maps.md) sends every vector to zero. |
+| [replacement.fringe](basic/replacement.fringe) | The $2\times 2$ identity matrix has two nonzero entries, so part 4 begins with `matrix sparse 2`. Each space has dimension one. The [map from 0 to 1](../guide/maps.md) sends every vector to zero. |
 
 ## Build regions
 

@@ -1,8 +1,8 @@
 {
   "kind": "FringeComparison",
   "version": 1,
-  "source_sha256": "3d21c4516b0ca60892b592e8586e1d8ce9e12f336625ab22e51b843c5fa42e1a",
-  "target_sha256": "adfa17585d13547268ac4ff1cc88d28ef5fab56fef7b903d68e29695c7931435",
+  "source_sha256": "1ffb8e969686dc8f03fed33a85d7c0530604298edfaee247e39e9874f457b028",
+  "target_sha256": "b0e2e07c0ca7c7618246955ba86fbae24eec194fcca92b014ebada10325335d0",
   "scope": "global",
   "shift": "diagonal",
   "epsilon": "1/24",

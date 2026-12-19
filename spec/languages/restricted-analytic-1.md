@@ -51,7 +51,6 @@ rows cap        # We named the row region cap.
 # 4. Matrix entries
 matrix dense
   1
-end
 ```
 
 In [projected-arc.fringe](../../examples/subanalytic/projected-arc.fringe) the column is active at $(x,y)$ if some point $(t,e^{-t})$ of the arc with $0\le t\le1$ satisfies $t\le x$ and $e^{-t}\le y$. The row is active if $x\le1$ and $y\le1$. Where both conditions hold, the column of $[1]$ spans $\mathbb Q$. Elsewhere the space is zero. The [worked example](../../guide/subanalytic.md) derives the boundaries and eliminates the quantifier.

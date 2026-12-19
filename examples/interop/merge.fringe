@@ -17,4 +17,3 @@ rows separate alive   # separate and alive name the row regions.
 matrix dense
   1 0
   1 1
-end

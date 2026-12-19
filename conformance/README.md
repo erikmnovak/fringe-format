@@ -9,11 +9,17 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 | File | What your program should do |
 | --- | --- |
 | [interval.fringe](../examples/basic/interval.fringe) | Accept the file. The vector space has dimension 1 at $t=0$ and dimension 0 at $t=2$. |
-| [missing-end.fringe](invalid/missing-end.fringe) | Reject the file. Part 4 gives every matrix entry but omits the required `end`. |
-| [after-end.fringe](invalid/after-end.fringe) | Reject the file. The line `rows born` appears after `end`, which closes the entire presentation. Only comments and whitespace can follow. |
+| [dense-missing-row.fringe](invalid/dense-missing-row.fringe) | Reject the file. The line `rows alive` requires one matrix row, but the file stops at `matrix dense`. |
+| [dense-extra-row.fringe](invalid/dense-extra-row.fringe) | Reject the file. There is a second row of data even though the matrix has only one row. |
 | [required-extension.fringe](unsupported/required-extension.fringe) | The preamble asks for a feature called `org.example.restricted`. If your program does not recognize it, report `unsupported` and stop. |
 
 An unknown extension leaves open whether the file describes the same interval. The files in [unsupported/](unsupported/) check that the reader reports what it cannot interpret instead of guessing an answer.
+
+## Checking the sparse entry count
+
+In [replacement.fringe](../examples/basic/replacement.fringe), `matrix sparse 2` tells the reader to expect two nonzero entries. The two lines that follow put a 1 at each diagonal position. Both entries matter. If a reader silently accepted just the first one, it would give dimension 0 at $t=1$ instead of 1.
+
+Reject a [missing count](invalid/sparse-missing-count.fringe), [too few entries](invalid/sparse-missing-entry.fringe) and [too many entries](invalid/sparse-extra-entry.fringe). A count of zero is valid. In [zero.fringe](../examples/basic/zero.fringe) the final record is `matrix sparse 0`. Comments and blank lines do not count as entries.
 
 ## Checking a valid file
 
@@ -35,7 +41,7 @@ For examples that declare `requires fringe.restricted-analytic 1`, use [restrict
 
 [rejections.json](rejections.json) gives the reason for each file in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/). Paths start in this directory. Your error messages can use different wording.
 
-- `parse_invalid` covers mistakes your program can catch while reading the file, such as a missing `end` or a matrix with too few columns.
+- `parse_invalid` covers mistakes your program can catch while reading the file, such as a repeated index or a dense row with too few entries.
 - `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe-1.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
 - `unsupported` lists the two cases where the reader cannot interpret a required extension or [version](unsupported/future-language.fringe).
 

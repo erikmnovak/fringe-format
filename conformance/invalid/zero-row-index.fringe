@@ -7,6 +7,5 @@ region alive = t < 2
 
 columns born
 rows alive
-matrix sparse
+matrix sparse 1
   0 1 1
-end

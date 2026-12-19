@@ -18,4 +18,3 @@ rows cap        # We named the row region cap.
 # 4. Matrix entries
 matrix dense
   1
-end

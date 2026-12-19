@@ -1,7 +1,10 @@
 {
   "parse_invalid": {
-    "invalid/missing-end.fringe": "missing end record",
-    "invalid/after-end.fringe": "content after end",
+    "invalid/dense-missing-row.fringe": "expected one dense row but found none",
+    "invalid/dense-extra-row.fringe": "expected one dense row but found two",
+    "invalid/sparse-missing-count.fringe": "missing count of nonzero entries",
+    "invalid/sparse-missing-entry.fringe": "declared two nonzero entries but supplied one",
+    "invalid/sparse-extra-entry.fringe": "declared one nonzero entry but supplied two",
     "invalid/composite.fringe": "field order is composite",
     "invalid/unknown-axis.fringe": "undeclared parameter",
     "invalid/axis-twice.fringe": "duplicate parameter",
