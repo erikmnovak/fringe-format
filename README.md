@@ -1,34 +1,14 @@
 # Fringe
 
-A `.fringe` file describes a persistence module by a **fringe presentation**. It gives a matrix over a field and a set of grades, called a **region**, for each column and row. At a grade, keep just the rows and columns whose regions contain it. The resulting columns span the vector space at that grade.
+Fringe is a text format for persistence modules. A `.fringe` file contains one matrix and specifies where each row and column is active.
 
-This construction works over any partially ordered set (poset). The **[Fringe core](spec/fringe.md)** explains how the matrix and regions determine the spaces and maps. To write a file, we need to describe the poset and its regions.
-
-- The **grading domain** specifies the grades and their order. The first line of the preamble selects the domain.
-- A **region language** describes subsets of those grades. Each domain has a default language.
-
-| Header | Grading domain | Default region language | Complete example |
-| --- | --- | --- | --- |
-| `fringe` | [Real tuples](spec/domains/real.md) ordered coordinatewise | [PolynomialQQ](spec/languages/polynomial-qq.md) | [An interval on the real line](#the-four-parts-of-a-fringe-file) |
-| `fringe lattice` | [Integer tuples](spec/domains/lattice.md) ordered coordinatewise | [Flange](spec/languages/flange.md) | [A free coordinate](#a-free-coordinate-on-the-integer-lattice) |
-| `fringe finite` | [Vertices](spec/domains/finite.md) ordered by directed paths and equality | [Finite](spec/languages/finite.md) | [Two ways out of a vertex](#two-ways-out-of-a-vertex) |
-
-The real domain also admits [RestrictedAnalytic](#grading-domains-and-region-languages). The [specification overview](spec/README.md) pairs each specification with its grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
+We can describe the interval $[0,2)$ on the real line with the matrix $[1]$. Where do the endpoints go? The column is active for $t\ge0$ and the row for $t<2$. We keep the entry $1$ exactly where the two conditions overlap.
 
 ## The four parts of a Fringe file
 
-Each file contains one unnamed matrix, which we call $A$ in equations. The first three parts tell us the size of $A$ and when to use each row and column. The fourth gives the entries.
+Each column and row has a **region**, the set of points where it is active. The matrix together with its assigned regions forms a **[fringe presentation](spec/fringe.md#1-mathematical-scope)**.
 
-| Part | What you write |
-| --- | --- |
-| 1. Preamble | Choose the header and the coefficient field. For `fringe` or `fringe lattice`, name the parameters in order. For `fringe finite`, give the vertex names or a count, then list the relations. |
-| 2. Region definitions | Give each region a name and an expression in the [selected language](spec/README.md#selecting-a-language). |
-| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
-| 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
-
-In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe.md#names-and-keywords).
-
-A `#` starts a comment. You can omit the numbered headings and blank lines. Keep the four parts in order.
+In [interval.fringe](examples/basic/interval.fringe), we named the parameter `t`, the column region **`born`** and the row region **`alive`**. A `#` starts a comment. You can omit the numbered headings and blank lines as long as you keep the four parts in order.
 
 ```text
 # 1. Preamble
@@ -49,11 +29,20 @@ matrix dense           # dense is a keyword. List every entry by row.
   1
 ```
 
-To rename `born` to `U`, change its definition in part 2 to `region U = t >= 0` and its assignment in part 3 to `columns U`. The column still uses the same region. Changing only the assignment would leave `U` undefined.
+We write $A$ for the matrix, which has no name in the file. The first three parts tell us how many columns and rows $A$ has and when each is active. The fourth gives the entries.
+
+| Part | What you write |
+| --- | --- |
+| 1. Preamble | Specify [where the module is defined](#grading-domains-and-region-languages) and choose a field for the matrix. Here the header `fringe` and `parameters t` give the real line, and `field Q` makes the entries rational. |
+| 2. Region definitions | Name each region and give the condition for belonging to it. For example, `region born = t >= 0` gives the name `born` to the set of all $t\ge0$. |
+| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
+| 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
+
+The words `region`, `columns` and `dense` have [fixed meanings in these positions](spec/fringe.md#names-and-keywords). We chose the name `born`. To rename it to `U`, change its definition in part 2 to `region U = t >= 0` and its assignment in part 3 to `columns U`. The column still uses the same region. Changing only the assignment would leave `U` undefined.
 
 ## How a matrix specifies the spaces
 
-The grading domain tells us how to compare grades. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. The coordinates are real for `fringe` and integers for `fringe lattice`. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$. On a finite poset, the [paths between vertices](#two-ways-out-of-a-vertex) determine the order.
+In the interval file, each real value of $t$ is a **grade**. For example, $1$ and $2$ are both grades, even though only $1$ belongs to the interval. With two real parameters `x` and `y`, a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
 
 A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as we move up in the order. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
 
@@ -106,7 +95,7 @@ matrix dense
   1
 ```
 
-We chose the names `F` and `E`. The [Flange language](spec/languages/flange.md) supplies `flat` and `injective`. Here `flat(0, *)` means $x\ge0$ and `injective(2, *)` means $x\le2$. A **flange presentation** uses a flat for each column and an injective for each row.
+The header `fringe lattice` gives us integer coordinates, which we still compare coordinatewise. We chose the names `F` and `E`. The [Flange language](spec/languages/flange.md) supplies `flat` and `injective`. Here `flat(0, *)` means $x\ge0$ and `injective(2, *)` means $x\le2$. A **flange presentation** uses a flat for each column and an injective for each row.
 
 ![Filled dots show the column region, the row region and their intersection. At every integer height the shared positions are 0, 1 and 2.](diagrams/strip.svg)
 
@@ -143,7 +132,7 @@ matrix dense
   1 0
 ```
 
-We chose the five vertex names and the four region names. The words `vertices` and `relations` introduce the order. Each of the four pairs puts the smaller vertex first. For example, `b c` and `c e` give $b<c<e$, so there is a map from `b` to `e`. Neither `d` nor `e` lies above the other.
+With `fringe finite` the grades are the vertices of a finite partially ordered set (poset). We chose the five vertex names and the four region names. The words `vertices` and `relations` introduce the order. Each of the four pairs puts the smaller vertex first. For example, `b c` and `c e` give $b<c<e$, so there is a map from `b` to `e`. Neither `d` nor `e` lies above the other.
 
 The column region `up(b)` contains `b` and everything above it. The row region `down(d)` contains `d` and everything below it. Thus row 1 survives at `d` and row 2 at `e`. At `c` both rows and both columns are active. We want the columns to agree at `d` and differ at `e`, so we give them the same first coordinate and different second coordinates.
 
@@ -256,7 +245,11 @@ The file finishes after the required entries. Here the dense form needs two rows
 
 ## Grading domains and region languages
 
-What changes when we write the column `born` in another way? The assignment `columns born` always puts that region on the first column. To decide when the column is active, read the preamble and the expression that defines `born`.
+The [interval](#the-four-parts-of-a-fringe-file), the [strip](#a-free-coordinate-on-the-integer-lattice) and the [finite poset](#two-ways-out-of-a-vertex) all use the same rules to compute spaces and maps from a matrix and its regions. The **[Fringe core](spec/fringe.md)** gives these rules for any partially ordered set.
+
+What can we tell from the line `columns born` alone? We know that column 1 uses the region named `born`. To decide where it is active, we need the preamble and the definition of `born`.
+
+The header selects the **[grading domain](spec/README.md#grading-domains)**, which specifies the grades and their order. Each domain has a default **[region language](spec/README.md#selecting-a-language)**, which tells us how to read the expression after `=` in the definition of `born`.
 
 ![The same assignment columns born uses a real formula in PolynomialQQ or RestrictedAnalytic, a flat on the integer lattice or an upset generated by a vertex on the finite poset.](diagrams/domains.svg)
 
@@ -266,8 +259,10 @@ Compare [the real interval](examples/basic/interval.fringe), [its restriction to
 
 | What does the file specify? | Real line | Integer line | Finite chain |
 | --- | --- | --- | --- |
+| Header | [`fringe`](spec/domains/real.md) | [`fringe lattice`](spec/domains/lattice.md) | [`fringe finite`](spec/domains/finite.md) |
 | Grades | `parameters t` | `parameters t` | `vertices before inside after` |
 | Order | Usual order on $\mathbb R$ | Usual order on $\mathbb Z$ | The pairs `before inside` and `inside after` |
+| Default language | [PolynomialQQ](spec/languages/polynomial-qq.md) | [Flange](spec/languages/flange.md) | [Finite](spec/languages/finite.md) |
 | Expression for `born` | `t >= 0` | `flat(0)` | `up(inside)` |
 | Expression for `alive` | `t < 2` | `injective(1)` | `down(inside)` |
 | Where is the space nonzero? | $0\le t<2$ | $t=0$ or $t=1$ | Only at `inside` |
@@ -294,6 +289,8 @@ We chose `birth` as the name of the region and `t` as the variable local to `exi
 A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc with $0\le t\le1$ satisfies both $t\le x$ and $e^{-t}\le y$. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
 
 ## Guides
+
+The [specification overview](spec/README.md) pairs each specification with its grammar. The [example collection](examples/README.md) gives complete files and explains what to check in each one.
 
 | Question | Guide |
 | --- | --- |
