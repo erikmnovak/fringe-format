@@ -1,10 +1,12 @@
 # Fringe
 
-Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is the first standalone file format for exchanging these presentations between programs.
+Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is the first standalone file format for writing them down.
 
-In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). A fringe presentation can describe all those births with a single column of a matrix.
+A `.fringe` file describes a persistence module with a single matrix. For each column and row, we specify the **region** of parameter values where it is active. The column regions describe births, the row regions describe deaths, and the matrix entries relate the two.
 
-A `.fringe` file assigns each column and row a **region** of parameter values where it is active. The column regions describe births, the row regions describe deaths, and the matrix entries relate the two. From this finite description we can recover [all the vector spaces and linear maps](guide/maps.md) of the module without sampling the parameter space on a grid.
+In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). In that example, one column accounts for all those births. Its region contains the curve and every point we can reach from it by increasing one or both coordinates.
+
+The matrix and its regions determine [all the vector spaces and linear maps](guide/maps.md) of the module, even when the parameters vary continuously. We can therefore describe the module exactly without sampling it on a grid.
 
 ## The four parts of a Fringe file
 
