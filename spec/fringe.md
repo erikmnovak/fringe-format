@@ -37,7 +37,7 @@ Words and symbols in monospace appear literally. Italics mark what you supply. A
 | | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
 | | *domain records* | Specify the poset and select the region language as the domain prescribes. |
 | 2. Region definitions | `region` *name* `=` *expression* | Give one record per definition. Use the selected language throughout. This part can be empty. |
-| 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
+| 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. Position $i$ in the [list of names](#lists-of-names) specifies the upset $U_i$. |
 | | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
 | 4. Matrix entries | `matrix dense` or `matrix sparse` *K* | List all entries by row, or supply the count *K* followed by exactly *K* nonzero entries. See [Matrices](#matrices). |
 
@@ -61,7 +61,40 @@ The file may contain zero or more region definitions. Define each region name ex
 
 Unsigned integers use ASCII decimal digits. Leading zeros are allowed.
 
-Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region definition continues onto subsequent physical lines while parentheses remain open, including inside `up(` and `down(`. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
+Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Use LF or CRLF. A final newline is optional. A lone carriage return is invalid.
+
+On each physical line, discard the first `#` and everything after it. Then trim spaces and tabs from both ends and skip empty lines. Parentheses in comments have no effect. Separate fields within a header, a list or a matrix row by one or more spaces or tabs.
+
+Each remaining line forms one **record** unless a region definition or a [list of names](#lists-of-names) has an open parenthesis. In those two cases, join successive lines with a space while parentheses remain open. A line break separates tokens, so it cannot split a name or number. Every opening parenthesis must close before the end of the file. Region expressions can contain nested parentheses as their language permits.
+
+### Lists of names
+
+After `columns`, `rows`, `parameters` or `vertices`, write the names on one line or enclose the whole list in one pair of parentheses. In [three-births-multiline.fringe](../examples/algebra/three-births-multiline.fringe) the following two records have the same meaning as `columns A B C` and `rows L R`.
+
+```text
+columns (
+  A B   # Columns 1 and 2
+  C     # Column 3
+)
+rows (
+  L
+  R
+)
+```
+
+Write the opening `(` on the same line as the keyword, with at least one space or tab between them. Inside the parentheses, separate names with spaces, tabs or line breaks. Whitespace next to either parenthesis is optional, so `columns (A B C)` and `columns ( A B C )` are both valid. Commas and nested lists are invalid.
+
+The closing `)` ends the record. Only spaces, tabs and a comment may follow it on that line. Without parentheses the record ends on the same line as the keyword.
+
+| Record | How to read the names | Empty forms |
+| --- | --- | --- |
+| `columns`, `rows` | Each occurrence of a region name gives a separate position in file order. Numbering continues across line breaks. | `columns` or `columns ()`, and `rows` or `rows ()` |
+| `parameters` | List distinct names in coordinate order. A name cannot recur on a later line. | At least one name is required. |
+| `vertices` | List each vertex name once. The relation pairs determine the order on the vertices. | `vertices` or `vertices ()` |
+
+A [vertex count](domains/finite.md#vertex-names-and-indices) is a single integer. Write `vertices 20000`. The form [`vertices (20000)`](../conformance/finite-invalid/list-number.fringe) is invalid because `20000` cannot be a vertex name.
+
+Separate arguments in region expressions with commas, as in `up(a, b)` and `flat(0, *)`. Keep each relation pair, dense matrix row and sparse matrix entry on its own line.
 
 ### Region expressions
 
@@ -80,7 +113,7 @@ In a sparse triple $(j,i,a)$, the row index $j$ must satisfy $1\le j\le m$ and t
 
 In sparse form each listed position must be in range, occur only once and have a nonzero value in the field. Unlisted positions are zero.
 
-Write just `columns` or `rows` for an empty list. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
+An [empty list](#lists-of-names) contributes no columns or rows. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers interpreted modulo $p$. For example, `-1` is 1 over $\mathbb F_2$. Over $\mathbb F_3$, `6` represents zero, so it is valid in a [dense row](../examples/algebra/zero-matrix.fringe) and invalid in a [sparse triple](../conformance/invalid/sparse-zero.fringe).
 
@@ -266,7 +299,7 @@ Two files specify the same **presentation** if and only if they agree on the fol
 3. The column and row lists, including their order and repetitions.
 4. Every matrix entry as an element of the field.
 
-Comments, spacing, equivalent region expressions, fraction reduction and the choice of dense or sparse storage can vary. For example, [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe) gives $4$ in row 2, column 2, where [three-births.fringe](../examples/algebra/three-births.fringe) gives $-1$. These are the same element of $\mathbb F_5$, so the presentations agree.
+Changing the [layout of a name list](../conformance/README.md#checking-multiline-lists) preserves the presentation. Comments, spacing, equivalent region expressions, fraction reduction and the choice of dense or sparse storage can also vary. For example, [three-births-dense.fringe](../examples/algebra/three-births-dense.fringe) gives $4$ in row 2, column 2, where [three-births.fringe](../examples/algebra/three-births.fringe) gives $-1$. These are the same element of $\mathbb F_5$, so the presentations agree.
 
 In [split-overlap.fringe](../examples/pl/split-overlap.fringe), replacing $7$ with $1$ changes the presentation. Both scalars span $\mathbb Q$ wherever the entry is active, so the module stays the same.
 

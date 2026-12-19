@@ -35,6 +35,18 @@ After the last pair come the [region definitions](../languages/finite.md#2-synta
 
 Choose one form for the `vertices` record. It determines how to refer to vertices in every relation pair and every argument of `up` and `down`.
 
+You can enclose a [list of vertex names](../fringe.md#lists-of-names) in parentheses. In [branches-multiline.fringe](../../examples/finite/branches-multiline.fringe) we group the names to show which vertices lie below and above `c`.
+
+```text
+vertices (
+  a b   # Below c
+  c
+  d e   # Above c
+)
+```
+
+The five names declare the same vertices as `vertices a b c d e`. Only the pairs following `relations` specify the order. A count such as `vertices 5` must appear without parentheses.
+
 | Declaration | Vertices | A valid pair | A valid region definition |
 | --- | --- | --- | --- |
 | `vertices a b c d e` | The five names listed | `b c` | `region V = up(b)` |
@@ -52,7 +64,7 @@ For vertices $p,q$, define $p\le q$ if $p=q$ or a directed path leads from $p$ t
 
 A pair may appear more than once or follow from a longer path. Count each written pair once in `relations`. In [branches.fringe](../../examples/finite/branches.fringe), adding `b e` and increasing the count to 5 leaves the order unchanged because `b c` and `c e` already imply it. A [cycle](../../conformance/finite-invalid/cycle.fringe) is invalid even if its vertices have the same active columns and rows.
 
-Use `relations 0` when all distinct vertices are incomparable. For the [empty poset](../../examples/finite/empty.fringe), write `vertices` alone or [`vertices 0`](../../examples/finite/empty-indexed.fringe), followed by `relations 0`. In either case no vertex can occur in a pair or as a generator. An [isolated vertex](../../examples/finite/isolated.fringe) has a space and an identity map even though it occurs in no pair.
+Use `relations 0` when all distinct vertices are incomparable. For the empty poset, write [`vertices`](../../examples/finite/empty.fringe), [`vertices ()`](../../examples/finite/empty-lists.fringe) or [`vertices 0`](../../examples/finite/empty-indexed.fringe), followed by `relations 0`. No vertex can then occur in a pair or as a generator. An [isolated vertex](../../examples/finite/isolated.fringe) has a space and an identity map even though it occurs in no pair.
 
 ## 3. Interchange
 

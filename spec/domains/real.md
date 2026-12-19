@@ -20,8 +20,10 @@ Read the following [logical records](../fringe.md#numbers-lines-and-comments) in
 | --- | --- |
 | `fringe` | The complete header is one word. |
 | `field Q` or `field Fp` *p* | Use the rationals or the prime field of order $p$ for the matrix. |
-| `parameters` *name …* | List one or more distinct [parameter names](../fringe.md#names-and-keywords) in coordinate order. |
+| `parameters` *name …* | Give a [list](../fringe.md#lists-of-names) of one or more distinct [parameter names](../fringe.md#names-and-keywords) in coordinate order. |
 | `requires` *identifier* | Use this optional record at most once, immediately after `parameters`, to select a region language. |
+
+With `parameters (x y)`, the first coordinate is still `x` and the second is `y`. You can put each name on its own line inside the parentheses. In [projected-arc-multiline.fringe](../../examples/subanalytic/projected-arc-multiline.fringe), the `requires` record starts on the line after the closing `)`.
 
 The region definitions follow the preamble. Each has the form `region` *name* `=` *formula*. The [assignments and matrix](../fringe.md#records) follow the definitions.
 

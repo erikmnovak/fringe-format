@@ -1,0 +1,19 @@
+fringe
+field Q
+parameters (
+  x  # First coordinate of (x,y)
+  y
+)
+requires fringe.restricted-analytic
+
+region birth = exists(t, (
+    0 <= t and t <= 1 and
+    t <= x and rexp(-t) <= y
+))
+region cap = x <= 1 and y <= 1
+
+columns (birth)
+rows cap
+
+matrix dense
+  1

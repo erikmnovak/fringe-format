@@ -1,0 +1,10 @@
+fringe lattice
+field Q
+parameters (
+  x y
+  x
+)
+
+columns
+rows
+matrix sparse 0

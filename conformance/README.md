@@ -24,6 +24,22 @@ The first file describes the interval $[0,2)$. The numbered comments mark the [f
 | [dense-extra-row.fringe](invalid/dense-extra-row.fringe) | An invalid matrix. There are two rows of data for a matrix with one row. |
 | [required-extension.fringe](unsupported/required-extension.fringe) | A single declaration of `org.example.restricted`. The formulas look like those in the first file, but their meaning depends on this extension. |
 
+## Checking multiline lists
+
+Read each [pair of examples](../examples/README.md#split-a-list-across-lines) and compare the [presentation data](../spec/fringe.md#7-interchange-and-conformance). A writer can put the names back on one line. Check the names themselves as well as the sizes of the lists.
+
+| File | Expected result |
+| --- | --- |
+| [three-births-multiline.fringe](../examples/algebra/three-births-multiline.fringe) | At $(2,2)$ the columns in file order are `[[1,0],[2,4],[3,4]]`. The line break before `C` leaves it at position 3. |
+| [projected-arc-multiline.fringe](../examples/subanalytic/projected-arc-multiline.fringe) | The parameters are `x` and `y`, in that order. The next record selects RestrictedAnalytic. The space at $(0,1)$ has dimension one. |
+| [two-projections-multiline.fringe](../examples/lattice/two-projections-multiline.fringe) | The two occurrences of `U` give two columns. The map from $(0,0)$ to $(1,0)$ keeps row 2 and gives `[[1],[4]]`. |
+| [branches-multiline.fringe](../examples/finite/branches-multiline.fringe) | The vertex list ends before `relations 4`. There are five vertices and eight strict comparisons. The map from `b` to `e` has rank zero. |
+| [empty-lists.fringe](../examples/finite/empty-lists.fringe) | Removing the parentheses and the comment leaves the three bare keywords `vertices`, `columns` and `rows`. Both forms give zero vertices and a $0\times0$ matrix. |
+
+Check that a [comment containing the only closing parenthesis](invalid/list-unclosed.fringe) leaves the list open. Reject a [comma between names](invalid/list-comma.fringe), a [name after the closing parenthesis](invalid/list-after-close.fringe) and a [vertex count in parentheses](finite-invalid/list-number.fringe).
+
+Check uniqueness across lines for [parameters](lattice-invalid/list-duplicate-parameter.fringe) and [vertices](finite-invalid/list-duplicate-vertex.fringe). In [list-short-row.fringe](invalid/list-short-row.fringe) the name `U` occurs twice in `columns`. Both occurrences are legal. The error is in the dense row, which gives only one entry for two columns.
+
 ## Invalid files and unknown extensions
 
 [rejections.json](rejections.json) groups the files in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/), [lattice-invalid/](lattice-invalid/), [finite-invalid/](finite-invalid/) and [unsupported/](unsupported/) by what they illustrate. The names below are keys in that file. Paths start in this directory.

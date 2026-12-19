@@ -1,0 +1,14 @@
+fringe
+field Q
+parameters t
+
+region U = t >= 0
+region D = t < 2
+
+columns (
+  U
+  V
+)
+rows D
+matrix dense
+  1 1

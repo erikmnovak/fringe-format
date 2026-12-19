@@ -30,7 +30,18 @@
     "analytic-invalid/escaped-variable.fringe": "bound variable used outside its scope",
     "analytic-invalid/shadow.fringe": "bound variable shadows a parameter",
     "analytic-invalid/arity.fringe": "two arguments to a unary function",
-    "analytic-invalid/double-requirement.fringe": "same language required twice"
+    "analytic-invalid/double-requirement.fringe": "same language required twice",
+    "invalid/list-comma.fringe": "column names must be separated by whitespace",
+    "invalid/list-nested.fringe": "a name list cannot contain another list",
+    "invalid/list-after-close.fringe": "a name follows the closing parenthesis",
+    "invalid/list-mixed.fringe": "the parentheses must enclose the entire list",
+    "invalid/list-no-open.fringe": "a plain column list ends at the line break",
+    "invalid/list-late-open.fringe": "the opening parenthesis must be on the same line as rows",
+    "invalid/list-unclosed.fringe": "the closing parenthesis is in a comment, leaving the row list open",
+    "invalid/list-short-row.fringe": "two occurrences of U require two entries in the dense row",
+    "invalid/list-unknown.fringe": "the second column refers to the undefined region V",
+    "invalid/list-empty-parameters.fringe": "the parameter list requires at least one name",
+    "invalid/list-duplicate-parameter.fringe": "x occurs twice in the parameter list"
   },
   "geometry_invalid": {
     "invalid/not-up.fringe": "the column contains -1 but omits 0",
@@ -67,7 +78,9 @@
     "finite-invalid/requirement.fringe": "the finite header does not admit a language declaration",
     "finite-invalid/parameters.fringe": "real parameters cannot be declared in a finite preamble",
     "finite-invalid/real-header.fringe": "the real header requires parameters after the field",
-    "finite-invalid/missing-relations.fringe": "a finite preamble needs a relations count even for an antichain"
+    "finite-invalid/missing-relations.fringe": "a finite preamble needs a relations count even for an antichain",
+    "finite-invalid/list-number.fringe": "a vertex count must appear without parentheses",
+    "finite-invalid/list-duplicate-vertex.fringe": "a occurs twice in the vertex list"
   },
   "finite_order_invalid": {
     "finite-invalid/cycle.fringe": "a < b < c < a is a directed cycle",
@@ -92,7 +105,9 @@
     "lattice-invalid/fraction.fringe": "a bound must be an integer or a star",
     "lattice-invalid/sign.fringe": "a sign and its digits must form a single token",
     "lattice-invalid/variable.fringe": "a parameter name cannot stand for a bound",
-    "lattice-invalid/union.fringe": "a region definition takes a single Flange expression"
+    "lattice-invalid/union.fringe": "a region definition takes a single Flange expression",
+    "lattice-invalid/list-empty-parameters.fringe": "the parameter list requires at least one name",
+    "lattice-invalid/list-duplicate-parameter.fringe": "x occurs twice in the parameter list"
   },
   "lattice_order_invalid": {
     "lattice-invalid/not-up.fringe": "the column contains (2,0) but omits (3,0)",

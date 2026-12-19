@@ -16,8 +16,15 @@
 document     ::= grades_and_regions columns rows (dense | sparse)
 field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
 definition   ::= 'region' H name H? '=' H?
-columns      ::= 'columns' (H name)* EOL
-rows         ::= 'rows' (H name)* EOL
+columns      ::= 'columns' (H name_list)? EOL
+rows         ::= 'rows' (H name_list)? EOL
+
+/* A parenthesized list may span lines. Join continued lines with a
+   space before parsing. Parameters require at least one name. Columns,
+   rows and named vertices also allow an empty list or a bare keyword. */
+name_list     ::= nonempty_list | '(' H? ')'
+nonempty_list ::= names | '(' H? names H? ')'
+names         ::= name (H name)*
 
 /* Section 2 fixes the repetition counts. Dense form has one record per
    row and one scalar per column. In sparse form the unsigned integer

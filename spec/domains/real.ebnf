@@ -1,11 +1,11 @@
-/* Real grading domain. See real.md. Import field, definition, name,
-   H and EOL from ../fringe.ebnf. Choose one language for all formulas.
-   The default is ../languages/polynomial-qq.ebnf. For the declaration
+/* Real grading domain. See real.md. Import field, definition,
+   nonempty_list, H and EOL from ../fringe.ebnf. Use one language for
+   all formulas. The default is ../languages/polynomial-qq.ebnf. For
    'requires fringe.restricted-analytic', apply the replacements in
    ../languages/restricted-analytic.ebnf to that grammar. */
 
 grades_and_regions ::= 'fringe' EOL field parameters requirement? region*
-parameters         ::= 'parameters' (H name)+ EOL
+parameters         ::= 'parameters' H nonempty_list EOL
 requirement        ::= 'requires' H label ('.' label)+ EOL
 label              ::= [a-z] [a-z0-9-]*
 region             ::= definition formula EOL

@@ -1,9 +1,10 @@
 /* Finite grading domain. See finite.md. Import field, definition, name,
-   natural, positive, H and EOL from ../fringe.ebnf. Import named_set and
-   indexed_set from ../languages/finite.ebnf. Use a single form throughout. */
+   name_list, natural, positive, H and EOL from ../fringe.ebnf. Import
+   named_set and indexed_set from ../languages/finite.ebnf. Use a single
+   form throughout. */
 
 grades_and_regions ::= 'fringe' H 'finite' EOL field (named | indexed)
-named              ::= 'vertices' (H name)* EOL relations named_pair* named_region*
+named              ::= 'vertices' (H name_list)? EOL relations named_pair* named_region*
 indexed            ::= 'vertices' H natural EOL relations indexed_pair* indexed_region*
 
 /* Read exactly the declared number of pairs. All endpoints and generators

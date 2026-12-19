@@ -1,0 +1,29 @@
+fringe finite
+field Q
+vertices (
+  a b   # Below c
+  c
+  d e   # Above c
+)
+relations 4
+  a c
+  b c
+  c d
+  c e
+
+region U = up(a)
+region V = up(b)
+region D = down(d)
+region E = down(e)
+
+columns U V
+rows (
+  D
+
+  # Only the second row remains at e.
+  E
+)
+
+matrix dense
+  1 1
+  1 0

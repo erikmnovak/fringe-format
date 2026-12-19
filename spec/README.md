@@ -35,6 +35,8 @@ RestrictedAnalytic accepts every PolynomialQQ formula and adds three restricted 
 
 Start with `document` in [fringe.ebnf](fringe.ebnf). The domain grammar selected by the header supplies `grades_and_regions`, which covers the preamble and all region definitions. Use exactly one domain grammar. The core supplies `field` and the prefix `region` *name* `=` through the rule `definition`. The region language supplies the expression that follows. The core then reads `columns`, `rows` and the matrix.
 
+All three domains use the core rules for [lists of names](fringe.md#lists-of-names). The rule `name_list` allows empty lists for `columns`, `rows` and named `vertices`. The rule `nonempty_list` requires at least one name for `parameters`. Both allow parentheses so the list can span several lines.
+
 ### Real parameters
 
 In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), the real domain declares `parameters x y`. The [real grammar](domains/real.ebnf) uses `definition formula EOL` for each region record. With no `requires` record, PolynomialQQ supplies `formula`.

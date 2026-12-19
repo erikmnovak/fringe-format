@@ -41,7 +41,7 @@ A `#` starts a comment. You can omit the numbered headings and blank lines as lo
 | --- | --- |
 | 1. Preamble | Specify [where the module is defined](#how-to-interpret-a-fringe-file) and choose a field for the matrix. Here the header `fringe` and `parameters t` give the real line, and `field Q` makes the entries rational. |
 | 2. Region definitions | Name each region and give the condition for belonging to it. For example, `region born = t >= 0` gives the name `born` to the set of all $t\ge0$. |
-| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1. Their lengths determine the size of $A$. |
+| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. Number both lists from 1, even if a [list spans several lines](#writing-long-lists-of-names). Their lengths determine the size of $A$. |
 | 4. Matrix entries | Use `matrix dense` to list every entry by row. For [sparse form](#how-to-read-a-sparse-matrix), write `matrix sparse` followed by the number of nonzero entries, then give the row, column and value of each. |
 
 The words `region`, `columns` and `dense` have [fixed meanings in these positions](spec/fringe.md#names-and-keywords). We chose the name `born`. To rename it to `U`, change its definition in part 2 to `region U = t >= 0` and its assignment in part 3 to `columns U`. The column still uses the same region. Changing only the assignment would leave `U` undefined.
@@ -331,6 +331,25 @@ matrix sparse 5
 The line `1 3 3` puts 3 in row 1, column 3. Reversing the indices would ask for row 3 in a matrix with only two rows. No line lists row 2, column 1, so its entry is zero. Both files declare `field Fp 5`, so the $-1$ in row 2, column 2 equals $4$ in the dense file.
 
 Both forms therefore give exactly the same matrix over $\mathbb F_5$, so every space and map agrees. The file ends after the required entries. Here the dense form needs two rows of three entries each and the sparse form needs five triples. Missing or extra data make the file invalid.
+
+### Writing long lists of names
+
+How do we write `columns` when the matrix has thousands of columns? Put parentheses around the list and start a new line wherever you would put a space between names. Here is part 3 of [the same sparse presentation](examples/algebra/three-births-multiline.fringe).
+
+```text
+columns (
+  A B   # Columns 1 and 2
+  C     # Column 3
+)
+rows (
+  L
+  R
+)
+```
+
+Numbering continues across lines. Column 3 still uses `C` and row 1 uses `L`, so the triple `1 3 3` refers to the same entry.
+
+The [same rule](spec/fringe.md#lists-of-names) applies to `parameters` and to a [list of vertex names](examples/finite/branches-multiline.fringe). If the vertices are numbered, write the count directly, as in `vertices 20000`.
 
 ## Guides
 

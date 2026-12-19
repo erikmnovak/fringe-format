@@ -4,6 +4,19 @@ Each `.fringe` file here is a complete presentation. The numbered comments in [i
 
 Compare [three-births-dense.fringe](algebra/three-births-dense.fringe) with [three-births.fringe](algebra/three-births.fringe). Only part 4 changes. The [sparse form](../README.md#how-to-read-a-sparse-matrix) lists five entries of the same $2\times3$ matrix. The omitted entry in row 2, column 1 is zero.
 
+## Split a list across lines
+
+In each pair below, the two files describe the same presentation. The second file uses [parentheses](../spec/fringe.md#lists-of-names) to split a list across lines. Compare the [expected results](../conformance/README.md#checking-multiline-lists) after reading each file.
+
+| On one line | Across several lines | What to check |
+| --- | --- | --- |
+| [three-births.fringe](algebra/three-births.fringe) | [three-births-multiline.fringe](algebra/three-births-multiline.fringe) | `C` still labels column 3 and `R` labels row 2. |
+| [projected-arc.fringe](subanalytic/projected-arc.fringe) | [projected-arc-multiline.fringe](subanalytic/projected-arc-multiline.fringe) | The parameter list closes before `requires`. The formula for `birth` has its own parentheses. |
+| [two-projections.fringe](lattice/two-projections.fringe) | [two-projections-multiline.fringe](lattice/two-projections-multiline.fringe) | Each occurrence of `U` gives a column, even on a separate line. |
+| [branches.fringe](finite/branches.fringe) | [branches-multiline.fringe](finite/branches-multiline.fringe) | The five vertices have the same order. The blank line between `D` and `E` adds no row. |
+
+In [empty-lists.fringe](finite/empty-lists.fringe) all three lists are empty. The poset has no vertices and the matrix has no rows or columns.
+
 ## Read a space and a map
 
 A **grade** $p$ is an element of the poset specified by the [grading domain](../spec/README.md#grading-domains). In these examples it is a point with real or integer coordinates or a vertex of a finite poset. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ in the declared order, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.

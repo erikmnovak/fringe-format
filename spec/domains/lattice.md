@@ -20,7 +20,7 @@ Read the following [logical records](../fringe.md#numbers-lines-and-comments) in
 | --- | --- |
 | `fringe lattice` | Write both words in the first record. |
 | `field Q` or `field Fp` *p* | Choose the rationals or the prime field of order $p$ for the matrix. |
-| `parameters` *name …* | List one or more distinct [parameter names](../fringe.md#names-and-keywords) in coordinate order. |
+| `parameters` *name …* | Give a [list](../fringe.md#lists-of-names) of one or more distinct [parameter names](../fringe.md#names-and-keywords) in coordinate order. |
 
 The header selects Flange for every region definition. A [`requires` record](../../conformance/lattice-invalid/requirement.fringe) is invalid. After the parameters, write the region definitions, if any, then the [assignments and matrix](../fringe.md#records).
 
@@ -35,6 +35,8 @@ The field declaration leaves these comparisons unchanged. Even with `field Fp 5`
 ## 3. Coordinates and bounds
 
 In each [Flange expression](../languages/flange.md#3-mathematical-meaning), position $i$ refers to parameter $i$. With `parameters x y` the expression `flat(0, *)` requires $x\ge0$ and leaves $y$ free. Its region contains $(0,-1)$. Replacing the expression by `flat(*, 0)` would exclude that grade because it requires $y\ge0$.
+
+In [two-projections-multiline.fringe](../../examples/lattice/two-projections-multiline.fringe), `x` and `y` occur on separate lines inside the same parameter list. The second argument of `injective(*, 0)` still bounds `y`. Use whitespace between parameter names and a comma between the two arguments of `injective`.
 
 The bounds include their endpoints. On the integer line the condition $t<2$ is equivalent to $t\le1$, so the row of [interval.fringe](../../examples/lattice/interval.fringe) uses `injective(1)`. See [how the same interval restricts to the lattice](../../guide/flange.md#why-declare-the-lattice).
 

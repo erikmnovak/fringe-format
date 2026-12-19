@@ -36,6 +36,28 @@
       }
     ]
   },
+  "finite/branches-multiline": {
+    "regions": {"U":["a","c","d","e"], "V":["b","c","d","e"], "D":["a","b","c","d"], "E":["a","b","c","e"]},
+    "at": [["a",1], ["b",1], ["c",2], ["d",1], ["e",1]],
+    "maps": [
+      ["a","c",1], ["b","c",1], ["c","d",1], ["c","e",1],
+      ["a","d",1], ["a","e",1], ["b","d",1], ["b","e",0]
+    ],
+    "projections": [
+      {
+        "from":"c", "to":"d", "columns":[1,2], "source_rows":[1,2], "target_rows":[1],
+        "projection":[1], "projected_columns":[[1],[1]]
+      },
+      {
+        "from":"c", "to":"e", "columns":[1,2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[1],[0]]
+      },
+      {
+        "from":"b", "to":"e", "columns":[2], "source_rows":[1,2], "target_rows":[2],
+        "projection":[2], "projected_columns":[[0]]
+      }
+    ]
+  },
   "finite/branches-sparse": {
     "regions": {"U":["a","c","d","e"], "V":["b","c","d","e"], "D":["a","b","c","d"], "E":["a","b","c","e"]},
     "at": [["a",1], ["b",1], ["c",2], ["d",1], ["e",1]],
@@ -152,6 +174,12 @@
   },
   "finite/empty": {
     "regions": {"all":[], "none":[]},
+    "at": [],
+    "maps": [],
+    "projections": []
+  },
+  "finite/empty-lists": {
+    "regions": {},
     "at": [],
     "maps": [],
     "projections": []
