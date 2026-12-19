@@ -1,0 +1,12 @@
+fringe 1
+field Fp 2
+parameters x
+
+region on = x >= 0
+region all = true
+
+columns on
+rows all
+matrix dense
+  1
+end

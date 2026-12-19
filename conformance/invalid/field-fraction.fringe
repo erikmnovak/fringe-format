@@ -1,0 +1,12 @@
+fringe 1
+field Fp 5
+parameters t
+
+region born = t >= 0
+region alive = t < 2
+
+columns born
+rows alive
+matrix dense
+  1/2
+end

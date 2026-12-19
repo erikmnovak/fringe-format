@@ -1,0 +1,12 @@
+fringe 1
+field Q
+parameters x y
+
+region above = x + y >= 0
+region below = x + y <= 0
+
+columns above
+rows below
+matrix dense
+  1
+end

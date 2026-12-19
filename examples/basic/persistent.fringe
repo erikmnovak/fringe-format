@@ -1,0 +1,11 @@
+fringe 1
+field Q
+parameters t
+
+region always = true
+
+columns always
+rows always
+matrix dense
+  1
+end

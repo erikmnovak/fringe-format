@@ -1,0 +1,12 @@
+fringe 1
+field Fp 3
+parameters t
+
+region born = t >= 0
+region alive = t < 2
+
+columns born
+rows alive
+matrix sparse
+  1 1 6
+end

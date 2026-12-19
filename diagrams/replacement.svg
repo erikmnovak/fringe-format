@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="262" viewBox="0 0 960 262" role="img" aria-labelledby="title desc">
+<title id="title">The same dimension at every grade</title>
+<desc id="desc">Both examples have dimension one. Only the upper class persists across t = 1. The lower bars meet at one open and one closed endpoint.</desc>
+<rect width="960" height="262" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="28" y="39" text-anchor="start" font-size="18" font-weight="700" fill="#142947">Module</text>
+<text x="742" y="39" text-anchor="start" font-size="18" font-weight="700" fill="#142947">Rank from 0 to 1</text>
+<text x="365" y="39" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">0</text>
+<path d="M365 49 L365 231" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="502" y="39" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">1</text>
+<path d="M502 49 L502 231" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="639" y="39" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">2</text>
+<path d="M639 49 L639 231" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M25 127 L932 127" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="28" y="91" text-anchor="start" font-size="18" font-weight="700" fill="#142947">Persistent</text>
+<text x="28" y="189" text-anchor="start" font-size="18" font-weight="700" fill="#142947">Replacement</text>
+<path d="M464 85 L216.5 85" fill="none" stroke="#086b64" stroke-width="6" stroke-linejoin="round"/>
+<path d="M209 85 l15 7.5 l-0 -15 Z" fill="#086b64" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M463 85 L687.5 85" fill="none" stroke="#086b64" stroke-width="6" stroke-linejoin="round"/>
+<path d="M695 85 l-15 -7.5 l-0 15 Z" fill="#086b64" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M502 164 L216.5 164" fill="none" stroke="#3644a5" stroke-width="6" stroke-linejoin="round"/>
+<path d="M209 164 l15 7.5 l-0 -15 Z" fill="#3644a5" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="502" cy="164" r="8" fill="#fbfcfe" stroke="#3644a5" stroke-width="2"/>
+<path d="M502 205 L687.5 205" fill="none" stroke="#a34410" stroke-width="6" stroke-linejoin="round"/>
+<path d="M695 205 l-15 -7.5 l-0 15 Z" fill="#a34410" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="502" cy="205" r="9" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<text x="824" y="94" text-anchor="middle" font-size="26" font-weight="700" fill="#086b64">1</text>
+<text x="824" y="192" text-anchor="middle" font-size="26" font-weight="700" fill="#a34410">0</text>
+<text x="453" y="247" text-anchor="middle" font-size="15" font-weight="400" fill="#465d72">time t</text>
+</g>
+</svg>

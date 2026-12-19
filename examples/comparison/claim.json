@@ -1,0 +1,10 @@
+{
+  "kind": "FringeComparison",
+  "version": 1,
+  "source_sha256": "fd032357e63f21bc9527e3d39e82fad75d6ebb984e48e7e929e6243e87598fb8",
+  "target_sha256": "b26859b82bbaacd782c3a8c5b70b6280eb70226ac6b7f553e36e27b05062405b",
+  "scope": "global",
+  "shift": "diagonal",
+  "epsilon": "1/24",
+  "rule": "matched_regions"
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="438" viewBox="0 0 1000 438" role="img" aria-labelledby="title desc">
+<title id="title">The cost of two chords</title>
+<desc id="desc">Left, the upper orange boundary consists of two line segments. Right, a magnification near p shows the diagonal shift needed to reach the chord. Coordinates have equal scales within each panel.</desc>
+<rect width="1000" height="438" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<path d="M493 25 L493 410" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="29" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#142947">Two chords of the parabola</text>
+<text x="524" y="39" text-anchor="start" font-size="21" font-weight="700" fill="#142947">At the largest required shift</text>
+<path d="M54 353 L443 353" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M370 58 L370 369" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M94 77 L94 353" fill="none" stroke="#dee7ed" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="94" y="378" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">−1</text>
+<path d="M232 284 L232 353" fill="none" stroke="#dee7ed" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="232" y="378" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">−½</text>
+<path d="M370 353 L370 353" fill="none" stroke="#dee7ed" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="370" y="378" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">0</text>
+<path d="M94 77 L232 284 L370 353 Q232 353 94 77" fill="#fde6ca" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M94 77 Q232 353 370 353 H443" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<path d="M94 77 L232 284 L370 353" fill="none" stroke="#a34410" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="94" cy="77" r="5" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="232" cy="284" r="5" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="370" cy="353" r="5" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<text x="71" y="83" text-anchor="start" font-size="16" font-weight="400" fill="#465d72">1</text>
+<text x="243" y="235" text-anchor="start" font-size="16" font-weight="700" fill="#a34410">x + 2y = 0</text>
+<text x="178" y="147" text-anchor="start" font-size="16" font-weight="700" fill="#a34410">3x + 2y + 1 = 0</text>
+<path d="M286 244 L302 319" fill="none" stroke="#a34410" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M175 151 L156 170" fill="none" stroke="#a34410" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="92" y="304" text-anchor="start" font-size="17" font-weight="700" fill="#086b64">y = x²</text>
+<circle cx="301" cy="335.75" r="6" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<text x="278" y="346" text-anchor="start" font-size="17" font-weight="700" fill="#3644a5">p</text>
+<path d="M84 408 L117 408" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<text x="125" y="413" text-anchor="start" font-size="16" font-weight="400" fill="#465d72">Original</text>
+<path d="M236 408 L269 408" fill="none" stroke="#a34410" stroke-width="3" stroke-linejoin="round"/>
+<text x="277" y="413" text-anchor="start" font-size="16" font-weight="400" fill="#465d72">Approximation</text>
+<path d="M534 60 L962 274 L962 391.798333 Q748 334.375 534 200.625 Z" fill="#fde6ca" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M534 60 L962 274" fill="none" stroke="#a34410" stroke-width="3" stroke-linejoin="round"/>
+<path d="M534 200.625 Q748 334.375 962 391.798333" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<path d="M684 285 L684 135" fill="none" stroke="#465d72" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="684" cy="135" r="5" fill="#465d72" stroke="#fbfcfe" stroke-width="2"/>
+<text x="669" y="217" text-anchor="end" font-size="17" font-weight="700" fill="#465d72">1/16</text>
+<path d="M684 285 L784 285" fill="none" stroke="#3644a5" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M784 285 L784 185" fill="none" stroke="#3644a5" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M684 285 L779.757 189.243" fill="none" stroke="#3644a5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M784 185 l-12.7279 4.24264 l8.48528 8.48528 Z" fill="#3644a5" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="684" cy="285" r="6" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="784" cy="185" r="6" fill="#3644a5" stroke="#fbfcfe" stroke-width="2"/>
+<text x="659" y="306" text-anchor="start" font-size="19" font-weight="700" fill="#3644a5">p</text>
+<text x="792" y="171" text-anchor="start" font-size="18" font-weight="700" fill="#3644a5">p + e</text>
+<text x="748" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#3644a5">1/24</text>
+<text x="796" y="249" text-anchor="start" font-size="17" font-weight="700" fill="#3644a5">1/24</text>
+<text x="533" y="411" text-anchor="start" font-size="17" font-weight="700" fill="#142947">p = (−1/4, 1/16)</text>
+</g>
+</svg>

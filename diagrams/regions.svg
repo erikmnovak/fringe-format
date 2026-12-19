@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="398" viewBox="0 0 1020 398" role="img" aria-labelledby="title desc">
+<title id="title">Three ways to specify support</title>
+<desc id="desc">The left support uses a union of quadrants, the middle a pair of linear inequalities and the right a positive hyperbola and a line.</desc>
+<rect width="1020" height="398" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<path d="M340 22 L340 338" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<path d="M680 22 L680 338" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="170" y="40" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">Staircase</text>
+<text x="170" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">Two minimal grades</text>
+<text x="510" y="40" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">Diagonal strip</text>
+<text x="510" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">A whole line of births</text>
+<text x="850" y="40" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">Hyperbola</text>
+<text x="850" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">A curved boundary</text>
+<path d="M91 201 V85 H265 V259 H149 V201 Z" fill="#c9eee7" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M91 64 L91 276" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<path d="M66 259 L292 259" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="91" y="292" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">0</text>
+<path d="M149 64 L149 276" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<path d="M66 201 L292 201" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="149" y="292" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">1</text>
+<text x="58" y="206" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">1</text>
+<path d="M207 64 L207 276" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<path d="M66 143 L292 143" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="207" y="292" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">2</text>
+<text x="58" y="148" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">2</text>
+<path d="M265 64 L265 276" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<path d="M66 85 L292 85" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="265" y="292" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">3</text>
+<text x="58" y="90" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">3</text>
+<path d="M66 259 L292 259" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M91 64 L91 276" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M91 85 V201 H149 V259 H265" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<path d="M91 85 H265 V259" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="91" cy="201" r="5" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="149" cy="259" r="5" fill="#086b64" stroke="#fbfcfe" stroke-width="2"/>
+<path d="M379 92 V64 H447 L640 257 V274 H561 Z" fill="#dce1ff" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M379 199 L640 199" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M486 64 L486 274" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M379 92 L561 274" fill="none" stroke="#3644a5" stroke-width="3" stroke-linejoin="round"/>
+<path d="M447 64 L640 257" fill="none" stroke="#3644a5" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="465" y="218" text-anchor="start" font-size="15" font-weight="400" fill="#465d72">0</text>
+<text x="589" y="192" text-anchor="start" font-size="15" font-weight="400" fill="#465d72">2</text>
+<text x="457" y="118" text-anchor="start" font-size="15" font-weight="400" fill="#465d72">2</text>
+<text x="622" y="190" text-anchor="start" font-size="15" font-weight="400" fill="#142947">x</text>
+<text x="494" y="76" text-anchor="start" font-size="15" font-weight="400" fill="#142947">y</text>
+<path d="M758.130 82.130 L758.347 85.115 L758.569 88.052 L758.794 90.941 L759.023 93.783 L759.256 96.579 L759.493 99.329 L759.733 102.034 L759.978 104.694 L760.226 107.312 L760.479 109.886 L760.736 112.419 L760.997 114.910 L761.263 117.361 L761.533 119.771 L761.807 122.142 L762.086 124.475 L762.370 126.769 L762.658 129.026 L762.951 131.246 L763.249 133.430 L763.552 135.578 L763.860 137.691 L764.173 139.770 L764.491 141.815 L764.814 143.826 L765.143 145.804 L765.478 147.750 L765.818 149.665 L766.163 151.548 L766.514 153.400 L766.871 155.222 L767.235 157.015 L767.604 158.778 L767.979 160.512 L768.360 162.218 L768.748 163.896 L769.142 165.547 L769.543 167.171 L769.950 168.768 L770.364 170.339 L770.785 171.885 L771.213 173.405 L771.648 174.901 L772.091 176.372 L772.540 177.819 L772.997 179.242 L773.462 180.642 L773.935 182.020 L774.415 183.375 L774.903 184.707 L775.399 186.018 L775.904 187.308 L776.417 188.576 L776.938 189.824 L777.469 191.051 L778.007 192.259 L778.555 193.446 L779.112 194.615 L779.678 195.764 L780.254 196.894 L780.839 198.006 L781.434 199.100 L782.039 200.176 L782.654 201.235 L783.279 202.276 L783.914 203.300 L784.560 204.307 L785.216 205.298 L785.884 206.273 L786.563 207.232 L787.252 208.175 L787.954 209.103 L788.667 210.015 L789.392 210.913 L790.128 211.796 L790.877 212.665 L791.639 213.519 L792.413 214.360 L793.200 215.187 L794.000 216.000 L794.813 216.800 L795.640 217.587 L796.481 218.361 L797.335 219.123 L798.204 219.872 L799.087 220.608 L799.985 221.333 L800.897 222.046 L801.825 222.748 L802.768 223.437 L803.727 224.116 L804.702 224.784 L805.693 225.440 L806.700 226.086 L807.724 226.721 L808.765 227.346 L809.824 227.961 L810.900 228.566 L811.994 229.161 L813.106 229.746 L814.236 230.322 L815.385 230.888 L816.554 231.445 L817.741 231.993 L818.949 232.531 L820.176 233.062 L821.424 233.583 L822.692 234.096 L823.982 234.601 L825.293 235.097 L826.625 235.585 L827.980 236.065 L829.358 236.538 L830.758 237.003 L832.181 237.460 L833.628 237.909 L835.099 238.352 L836.595 238.787 L838.115 239.215 L839.661 239.636 L841.232 240.050 L842.829 240.457 L844.453 240.858 L846.104 241.252 L847.782 241.640 L849.488 242.021 L851.222 242.396 L852.985 242.765 L854.778 243.129 L856.600 243.486 L858.452 243.837 L860.335 244.182 L862.250 244.522 L864.196 244.857 L866.174 245.186 L868.185 245.509 L870.230 245.827 L872.309 246.140 L874.422 246.448 L876.570 246.751 L878.754 247.049 L880.974 247.342 L883.231 247.630 L885.525 247.914 L887.858 248.193 L890.229 248.467 L892.639 248.737 L895.090 249.003 L897.581 249.264 L900.114 249.521 L902.688 249.774 L905.306 250.022 L907.966 250.267 L910.671 250.507 L913.421 250.744 L916.217 250.977 L919.059 251.206 L921.948 251.431 L924.885 251.653 L927.870 251.870 Z" fill="#fde6ca" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M727 265 L960 265" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<path d="M745 59 L745 277" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<text x="745" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">0</text>
+<text x="794" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">1</text>
+<text x="729" y="221" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">1</text>
+<text x="843" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">2</text>
+<text x="729" y="172" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">2</text>
+<text x="892" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">3</text>
+<text x="729" y="123" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">3</text>
+<text x="941" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#465d72">4</text>
+<text x="729" y="74" text-anchor="end" font-size="14" font-weight="400" fill="#465d72">4</text>
+<path d="M758.130 82.130 L758.347 85.115 L758.569 88.052 L758.794 90.941 L759.023 93.783 L759.256 96.579 L759.493 99.329 L759.733 102.034 L759.978 104.694 L760.226 107.312 L760.479 109.886 L760.736 112.419 L760.997 114.910 L761.263 117.361 L761.533 119.771 L761.807 122.142 L762.086 124.475 L762.370 126.769 L762.658 129.026 L762.951 131.246 L763.249 133.430 L763.552 135.578 L763.860 137.691 L764.173 139.770 L764.491 141.815 L764.814 143.826 L765.143 145.804 L765.478 147.750 L765.818 149.665 L766.163 151.548 L766.514 153.400 L766.871 155.222 L767.235 157.015 L767.604 158.778 L767.979 160.512 L768.360 162.218 L768.748 163.896 L769.142 165.547 L769.543 167.171 L769.950 168.768 L770.364 170.339 L770.785 171.885 L771.213 173.405 L771.648 174.901 L772.091 176.372 L772.540 177.819 L772.997 179.242 L773.462 180.642 L773.935 182.020 L774.415 183.375 L774.903 184.707 L775.399 186.018 L775.904 187.308 L776.417 188.576 L776.938 189.824 L777.469 191.051 L778.007 192.259 L778.555 193.446 L779.112 194.615 L779.678 195.764 L780.254 196.894 L780.839 198.006 L781.434 199.100 L782.039 200.176 L782.654 201.235 L783.279 202.276 L783.914 203.300 L784.560 204.307 L785.216 205.298 L785.884 206.273 L786.563 207.232 L787.252 208.175 L787.954 209.103 L788.667 210.015 L789.392 210.913 L790.128 211.796 L790.877 212.665 L791.639 213.519 L792.413 214.360 L793.200 215.187 L794.000 216.000 L794.813 216.800 L795.640 217.587 L796.481 218.361 L797.335 219.123 L798.204 219.872 L799.087 220.608 L799.985 221.333 L800.897 222.046 L801.825 222.748 L802.768 223.437 L803.727 224.116 L804.702 224.784 L805.693 225.440 L806.700 226.086 L807.724 226.721 L808.765 227.346 L809.824 227.961 L810.900 228.566 L811.994 229.161 L813.106 229.746 L814.236 230.322 L815.385 230.888 L816.554 231.445 L817.741 231.993 L818.949 232.531 L820.176 233.062 L821.424 233.583 L822.692 234.096 L823.982 234.601 L825.293 235.097 L826.625 235.585 L827.980 236.065 L829.358 236.538 L830.758 237.003 L832.181 237.460 L833.628 237.909 L835.099 238.352 L836.595 238.787 L838.115 239.215 L839.661 239.636 L841.232 240.050 L842.829 240.457 L844.453 240.858 L846.104 241.252 L847.782 241.640 L849.488 242.021 L851.222 242.396 L852.985 242.765 L854.778 243.129 L856.600 243.486 L858.452 243.837 L860.335 244.182 L862.250 244.522 L864.196 244.857 L866.174 245.186 L868.185 245.509 L870.230 245.827 L872.309 246.140 L874.422 246.448 L876.570 246.751 L878.754 247.049 L880.974 247.342 L883.231 247.630 L885.525 247.914 L887.858 248.193 L890.229 248.467 L892.639 248.737 L895.090 249.003 L897.581 249.264 L900.114 249.521 L902.688 249.774 L905.306 250.022 L907.966 250.267 L910.671 250.507 L913.421 250.744 L916.217 250.977 L919.059 251.206 L921.948 251.431 L924.885 251.653 L927.870 251.870 Z" fill="none" stroke="#a34410" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="794" cy="216" r="5" fill="#a34410" stroke="#fbfcfe" stroke-width="2"/>
+<text x="808" y="208" text-anchor="start" font-size="16" font-weight="700" fill="#a34410">xy = 1</text>
+<path d="M291 367 L332 367" fill="none" stroke="#142947" stroke-width="3" stroke-linejoin="round"/>
+<text x="344" y="373" text-anchor="start" font-size="16" font-weight="400" fill="#142947">Included edge</text>
+<path d="M545 367 L586 367" fill="none" stroke="#142947" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="598" y="373" text-anchor="start" font-size="16" font-weight="400" fill="#142947">Excluded edge</text>
+</g>
+</svg>

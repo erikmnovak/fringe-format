@@ -1,0 +1,37 @@
+/* Fringe 1. Apply the record rules of section 2 before tokenizing.
+   EOL is a logical record terminator, including the last record at EOF.
+   H is required horizontal space. Inside a formula optional horizontal
+   space is implicit between tokens. Take longest tokens. In a scalar,
+   version, identifier or digit sequence no internal space is allowed.
+   Postfix ?, * and + mean optional, zero or more, and one or more.
+   See sections 2 to 6 for value, shape, scope and validity constraints. */
+
+document     ::= 'fringe' H '1' EOL field parameters requirement* region*
+                 columns rows (dense | sparse) 'end' EOL
+field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
+parameters   ::= 'parameters' (H name)+ EOL
+requirement  ::= 'requires' H label ('.' label)+ H version EOL
+label        ::= [a-z] [a-z0-9-]*
+version      ::= [1-9] [0-9]*
+region       ::= 'region' H name H? '=' H? formula EOL
+columns      ::= 'columns' (H name)* EOL
+rows         ::= 'rows' (H name)* EOL
+dense        ::= 'matrix' H 'dense' EOL (scalar (H scalar)* EOL)*
+sparse       ::= 'matrix' H 'sparse' EOL (positive H positive H scalar EOL)*
+scalar       ::= ('+' | '-')? natural ('/' positive)?
+
+formula      ::= conjunction ('or' conjunction)*
+conjunction  ::= condition ('and' condition)*
+condition    ::= 'not' condition | 'true' | 'false' | '(' formula ')'
+               | sum comparison sum
+comparison   ::= '<' | '<=' | '==' | '>=' | '>'
+sum          ::= product (('+' | '-') product)*
+product      ::= signed (('*' signed) | ('/' positive))*
+signed       ::= ('+' | '-')* power
+power        ::= primary ('^' natural)?
+primary      ::= natural | name | '(' sum ')'
+
+name         ::= [A-Za-z_] [A-Za-z_0-9]* /* except true false not and or */
+natural      ::= [0-9]+
+positive     ::= '0'* [1-9] [0-9]*
+H            ::= (#x20 | #x9)+

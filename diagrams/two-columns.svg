@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">The active image at two grades</title>
+<desc id="desc">A parabola and two rays bound the upset. Its image has dimension two below y = 1/4 and dimension one at and above the cutoff. Moving from p to q removes the second row.</desc>
+<rect width="1000" height="430" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#142947">Dimension over the rationals</text>
+<path d="M518 27 L518 404" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<path d="M110 53 H490 V328 H355 Q232.5 328 110 83 Z" fill="#c9eee7" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M232.5 266.75 H490 V328 H355 Q293.75 328 232.5 266.75 Z" fill="#dce1ff" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M110 53 L110 358" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="110" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">−1</text>
+<path d="M232.5 53 L232.5 358" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="232.5" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">−½</text>
+<path d="M355 53 L355 358" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<text x="355" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">0</text>
+<path d="M477.5 53 L477.5 358" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="477.5" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">½</text>
+<path d="M64 83 L490 83" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="50" y="88" text-anchor="end" font-size="16" font-weight="400" fill="#465d72">1</text>
+<path d="M64 205.5 L490 205.5" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="50" y="210.5" text-anchor="end" font-size="16" font-weight="400" fill="#465d72">½</text>
+<path d="M64 266.75 L490 266.75" fill="none" stroke="#dee7ed" stroke-width="1" stroke-linejoin="round"/>
+<text x="50" y="271.75" text-anchor="end" font-size="16" font-weight="400" fill="#465d72">¼</text>
+<path d="M64 328 L490 328" fill="none" stroke="#788fa1" stroke-width="1" stroke-linejoin="round"/>
+<text x="50" y="333" text-anchor="end" font-size="16" font-weight="400" fill="#465d72">0</text>
+<text x="489" y="351" text-anchor="start" font-size="17" font-weight="700" fill="#142947">x</text>
+<text x="335" y="70" text-anchor="start" font-size="17" font-weight="700" fill="#142947">y</text>
+<path d="M110 53 V83 Q232.5 328 355 328 H490" fill="none" stroke="#086b64" stroke-width="3" stroke-linejoin="round"/>
+<path d="M65 266.75 L490 266.75" fill="none" stroke="#3644a5" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="245" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#086b64">dim 1</text>
+<text x="422" y="305" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">dim 2</text>
+<text x="126" y="292" text-anchor="middle" font-size="18" font-weight="700" fill="#465d72">dim 0</text>
+<text x="85" y="185" text-anchor="start" font-size="16" font-weight="700" fill="#086b64">y = x²</text>
+<path d="M299 309 L344.409 274.712" fill="none" stroke="#142947" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M348 272 l-9.89408 1.83224 l5.42342 7.18237 Z" fill="#142947" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="293.75" cy="312.688" r="6" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<circle cx="355" cy="266.75" r="6" fill="#142947" stroke="#fbfcfe" stroke-width="2"/>
+<text x="263" y="321" text-anchor="start" font-size="19" font-weight="700" fill="#142947">p</text>
+<text x="366" y="258" text-anchor="start" font-size="19" font-weight="700" fill="#142947">q</text>
+<text x="273" y="410" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">The early row disappears at y = 1/4.</text>
+<text x="553" y="37" text-anchor="start" font-size="21" font-weight="700" fill="#142947">What the map keeps</text>
+<text x="553" y="82" text-anchor="start" font-size="19" font-weight="700" fill="#3644a5">p = (−1/4, 1/16)</text>
+<text x="553" y="111" text-anchor="start" font-size="17" font-weight="400" fill="#465d72">Both rows are active.</text>
+<rect x="554" y="123" width="403" height="36" fill="#c9eee7" rx="6"/>
+<text x="571" y="147" text-anchor="start" font-size="17" font-weight="400" fill="#142947">everywhere</text>
+<text x="798" y="148" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<text x="896" y="148" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<rect x="554" y="163" width="403" height="36" fill="#dce1ff" rx="6"/>
+<text x="571" y="187" text-anchor="start" font-size="17" font-weight="400" fill="#142947">early</text>
+<text x="798" y="188" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<text x="896" y="188" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">−1</text>
+<rect x="554" y="300" width="403" height="36" fill="#c9eee7" rx="6"/>
+<text x="571" y="324" text-anchor="start" font-size="17" font-weight="400" fill="#142947">everywhere</text>
+<text x="798" y="325" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<text x="896" y="325" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">1</text>
+<path d="M574 211 L574 246.5" fill="none" stroke="#142947" stroke-width="2" stroke-linejoin="round"/>
+<path d="M574 251 l4.5 -9 l-9 0 Z" fill="#142947" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="597" y="237" text-anchor="start" font-size="17" font-weight="700" fill="#142947">Project onto the first row.</text>
+<text x="553" y="285" text-anchor="start" font-size="19" font-weight="700" fill="#086b64">q = (0, 1/4)</text>
+<text x="553" y="373" text-anchor="start" font-size="17" font-weight="400" fill="#465d72">Both columns now give the same vector.</text>
+<text x="553" y="403" text-anchor="start" font-size="17" font-weight="700" fill="#142947">The structure map has rank 1.</text>
+</g>
+</svg>

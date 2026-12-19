@@ -1,0 +1,15 @@
+fringe 1
+field Fp 2
+parameters x y
+
+region A = x >= 0 and y >= 1
+region B = x >= 1 and y >= 0
+region separate = not (x >= 2 and y >= 1)
+region alive = not (x >= 3 and y >= 1)
+
+columns A B
+rows separate alive
+matrix dense
+  1 0
+  1 1
+end

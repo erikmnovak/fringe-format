@@ -1,0 +1,12 @@
+fringe 1
+field Q
+parameters x y
+
+region start = x + y >= 0
+region stop = x + y < 2
+
+columns start
+rows stop
+matrix dense
+  1
+end

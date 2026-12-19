@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="340" viewBox="0 0 1010 340" role="img" aria-labelledby="title desc">
+<title id="title">A merge along the slice y = 1</title>
+<desc id="desc">At x = 1, a and b are independent. At x = 2, a equals b. At x = 3, both are zero. The quotient and the image agree.</desc>
+<rect width="1010" height="340" fill="#fbfcfe" rx="14"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="27" y="41" text-anchor="start" font-size="20" font-weight="700" fill="#142947">Along y = 1</text>
+<path d="M25 65 L985 65" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<path d="M25 163 L985 163" fill="none" stroke="#dee7ed" stroke-width="2" stroke-linejoin="round"/>
+<text x="28" y="104" text-anchor="start" font-size="19" font-weight="700" fill="#086b64">SCC2020</text>
+<text x="28" y="133" text-anchor="start" font-size="16" font-weight="400" fill="#465d72">Quotient</text>
+<text x="28" y="209" text-anchor="start" font-size="19" font-weight="700" fill="#3644a5">Fringe</text>
+<text x="28" y="238" text-anchor="start" font-size="16" font-weight="400" fill="#465d72">Image</text>
+<text x="28" y="308" text-anchor="start" font-size="17" font-weight="700" fill="#142947">Dimension</text>
+<text x="300" y="42" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">x = 1</text>
+<text x="300" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#086b64">a and b</text>
+<text x="300" y="134" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">independent</text>
+<rect x="198" y="182" width="204" height="77" fill="#dce1ff" rx="9"/>
+<text x="300" y="211" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">a ↦ (1, 1)</text>
+<text x="300" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">b ↦ (0, 1)</text>
+<text x="300" y="309" text-anchor="middle" font-size="23" font-weight="700" fill="#142947">2</text>
+<text x="588" y="42" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">x = 2</text>
+<text x="588" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#086b64">a = b</text>
+<text x="588" y="134" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">impose a + b = 0</text>
+<rect x="486" y="182" width="204" height="77" fill="#dce1ff" rx="9"/>
+<text x="588" y="211" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">a ↦ (1)</text>
+<text x="588" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">b ↦ (1)</text>
+<text x="588" y="309" text-anchor="middle" font-size="23" font-weight="700" fill="#142947">1</text>
+<text x="875" y="42" text-anchor="middle" font-size="21" font-weight="700" fill="#142947">x = 3</text>
+<text x="875" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#086b64">a = b = 0</text>
+<text x="875" y="134" text-anchor="middle" font-size="16" font-weight="400" fill="#465d72">also impose a = 0</text>
+<rect x="773" y="182" width="204" height="77" fill="#dce1ff" rx="9"/>
+<text x="875" y="211" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">a ↦ 0</text>
+<text x="875" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#3644a5">b ↦ 0</text>
+<text x="875" y="309" text-anchor="middle" font-size="23" font-weight="700" fill="#142947">0</text>
+<path d="M411 100 L471.5 100" fill="none" stroke="#086b64" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M477 100 l-11 -5.5 l-0 11 Z" fill="#086b64" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M417 220 L465.5 220" fill="none" stroke="#3644a5" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M471 220 l-11 -5.5 l-0 11 Z" fill="#3644a5" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M699 100 L759.5 100" fill="none" stroke="#086b64" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M765 100 l-11 -5.5 l-0 11 Z" fill="#086b64" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<path d="M705 220 L753.5 220" fill="none" stroke="#3644a5" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M759 220 l-11 -5.5 l-0 11 Z" fill="#3644a5" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+</g>
+</svg>

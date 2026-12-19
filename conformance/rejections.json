@@ -1,0 +1,33 @@
+{
+  "parse_invalid": {
+    "invalid/bad-version.fringe": "version has a leading zero",
+    "invalid/missing-end.fringe": "missing end record",
+    "invalid/after-end.fringe": "content after end",
+    "invalid/composite.fringe": "field order is composite",
+    "invalid/unknown-axis.fringe": "undeclared parameter",
+    "invalid/axis-twice.fringe": "duplicate parameter",
+    "invalid/region-twice.fringe": "duplicate definition",
+    "invalid/reference.fringe": "undefined region",
+    "invalid/division.fringe": "division by a variable",
+    "invalid/decimal.fringe": "decimal literal",
+    "invalid/chained.fringe": "chained comparison",
+    "invalid/negative-power.fringe": "negative exponent",
+    "invalid/function.fringe": "function call",
+    "invalid/matrix-size.fringe": "missing matrix column",
+    "invalid/zero-row-index.fringe": "row zero",
+    "invalid/duplicate-entry.fringe": "duplicate sparse index",
+    "invalid/sparse-zero.fringe": "zero modulo three",
+    "invalid/field-fraction.fringe": "fraction in a prime field",
+    "invalid/zero-denominator.fringe": "zero denominator"
+  },
+  "geometry_invalid": {
+    "invalid/not-up.fringe": "the column contains -1 but omits 0",
+    "invalid/not-down.fringe": "the row contains 1 but omits 0",
+    "invalid/empty-overlap.fringe": "the nonzero entry has no support",
+    "invalid/parabola.fringe": "the column contains (0,0) but omits (0,1)"
+  },
+  "unsupported": {
+    "unsupported/future-version.fringe": "unrecognized major version",
+    "unsupported/required-extension.fringe": "unknown required semantics"
+  }
+}

@@ -1,0 +1,7 @@
+fringe 1
+field Q
+parameters x y
+columns
+rows
+matrix sparse
+end

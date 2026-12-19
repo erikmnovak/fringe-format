@@ -1,0 +1,12 @@
+fringe 1
+field Q
+parameters x y
+
+region U = (x >= 0 and y >= 2) or (x >= 2 and y >= 0)
+region D = x + y <= 3
+
+columns U
+rows D
+matrix dense
+  7
+end

@@ -1,0 +1,12 @@
+fringe 1
+field Q
+parameters x
+
+region right = x >= 0 and x^2 >= 2
+region left = x <= 0 or x^2 <= 2
+
+columns right
+rows left
+matrix dense
+  1
+end

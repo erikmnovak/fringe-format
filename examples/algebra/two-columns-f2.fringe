@@ -1,0 +1,14 @@
+fringe 1
+field Fp 2
+parameters x y
+
+region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
+region everywhere = true
+region early = 4*y < 1
+
+columns U U
+rows everywhere early
+matrix dense
+  1  1
+  1 -1
+end
