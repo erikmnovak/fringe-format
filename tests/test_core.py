@@ -207,28 +207,22 @@ class RegionLanguages(unittest.TestCase):
 
 
 class Syntax(unittest.TestCase):
-    def test_single_word_header_and_legacy_input(self):
+    def test_example_headers(self):
         for path in EX.rglob("*.fringe"):
             with self.subTest(file=path):
                 text = path.read_text(encoding="utf-8")
-                header, body = text.split("\n", 1)
-                self.assertEqual(header, "fringe")
+                self.assertEqual(text.splitlines()[0], "fringe")
                 doc = read_text(text)
-                legacy = read_text("# legacy file\nfringe\t1 # old spelling\n" + body)
-                self.assertEqual(legacy, doc)
                 for sparse in (True, False):
-                    rewritten = legacy.text(sparse)
+                    rewritten = doc.text(sparse)
                     self.assertEqual(rewritten.splitlines()[0], "fringe")
                     self.assertEqual(read_text(rewritten), doc)
 
     def test_header_is_not_a_prefix_match(self):
         body = "\nfield Q\nparameters t\ncolumns\nrows\nmatrix sparse\nend"
-        for header in ["Fringe", "fringe1", "fringe 0", "fringe 01", "fringe 1 extra",
-                       "fringe field Q", "fringe v1", "fringe 1.0", ""]:
+        for header in ["Fringe", "fringe field Q", ""]:
             with self.subTest(header=header), self.assertRaises(Invalid):
                 read_text(header + body)
-        with self.assertRaises(Unsupported):
-            read_text("fringe 2\nfuture syntax")
         self.assertEqual(read_text("  # comment\nfringe  # start" + body),
                          read_text("fringe" + body))
 

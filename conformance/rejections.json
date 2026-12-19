@@ -1,6 +1,5 @@
 {
   "parse_invalid": {
-    "invalid/bad-version.fringe": "version has a leading zero",
     "invalid/missing-end.fringe": "missing end record",
     "invalid/after-end.fringe": "content after end",
     "invalid/composite.fringe": "field order is composite",
@@ -33,7 +32,6 @@
     "invalid/parabola.fringe": "the column contains (0,0) but omits (0,1)"
   },
   "unsupported": {
-    "unsupported/future-version.fringe": "unrecognized major version",
     "unsupported/required-extension.fringe": "unknown required semantics",
     "unsupported/future-language.fringe": "unrecognized version of a known region language"
   },

@@ -135,12 +135,7 @@ def read_text(text):
         return record.split()
 
     try:
-        first = next_record()
-        require(first[0] == "fringe" and len(first) <= 2, "expected fringe")
-        if len(first) == 2:  # Earlier writers included the core version.
-            require(re.fullmatch("[1-9][0-9]*", first[1]), "invalid format version")
-            if first[1] != "1":
-                raise Unsupported("unknown format version " + first[1])
+        require(next_record() == ["fringe"], "expected 'fringe' as the first record")
         field = next_record()
         require(field == ["field", "Q"] or
                 len(field) == 3 and field[:2] == ["field", "Fp"], "expected field Q or field Fp p")

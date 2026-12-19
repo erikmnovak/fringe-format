@@ -1,11 +1,5 @@
 # Changes
 
-## Shorter file header
-
-New documents begin with `fringe` alone. The reference reader still accepts the earlier `fringe 1` header. The formatter always writes `fringe`. Readers released before this change expect the older spelling.
-
-Only the header changes. The core semantics and the versions of region languages stay the same. The sample comparison record now identifies the updated example bytes.
-
 ## Region languages and capabilities
 
 The core, [region languages](spec/languages/README.md) and [implementation capabilities](spec/capabilities.md) now have separate normative rules. Existing documents without a language requirement retain PolynomialQQ 1 semantics.

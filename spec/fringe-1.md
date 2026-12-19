@@ -55,7 +55,7 @@ This interpretation determines what an importer must reconstruct. In particular,
 
 ## 2. Records
 
-The first nonblank record after removing comments must be the single word `fringe`. Read the remaining records in the order below. Apply the [grammar](fringe-1.ebnf) to logical records. The [compatibility note](#6-versioning-and-extensions) covers older files.
+The first nonblank record after removing comments must be the single word `fringe`. Read the remaining records in the order below. Apply the [grammar](fringe-1.ebnf) to logical records.
 
 | Record | Meaning |
 | --- | --- |
@@ -69,7 +69,7 @@ The first nonblank record after removing comments must be the single word `fring
 | `matrix dense` or `matrix sparse` | Matrix entries in one of the forms in §4 |
 | `end` | Required terminator. Only whitespace and comments may follow. |
 
-Names and keywords are case sensitive. Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in version numbers. Use ASCII letters, digits and underscores, starting with a letter or underscore. The words `true`, `false`, `and`, `or` and `not` are reserved. Parameter names and region names have separate scopes. Each region is defined once. The only free variables of a region formula are declared parameters. A language may bind auxiliary variables within a formula. The two ordered lists use declared region names. Regions have no evaluation order or references to other regions in version 1. Unused definitions are allowed. A name may occur any number of times in either list. Never merge equal columns or rows.
+Names and keywords are case sensitive. Unsigned integers use ASCII decimal digits. Leading zeros are allowed except in the version number of a `requires` record. Use ASCII letters, digits and underscores, starting with a letter or underscore. The words `true`, `false`, `and`, `or` and `not` are reserved. Parameter names and region names have separate scopes. Each region is defined once. The only free variables of a region formula are declared parameters. A language may bind auxiliary variables within a formula. The two ordered lists use declared region names. Regions have no evaluation order or references to other regions in version 1. Unused definitions are allowed. A name may occur any number of times in either list. Never merge equal columns or rows.
 
 Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCII, tabs and the stated line endings are allowed. Ignore leading and trailing tabs and spaces. Separate fields within a header, a list or a matrix row by one or more spaces or tabs. A `#` begins a comment through the end of the physical line. Blank lines are ignored. LF and CRLF are supported. A region formula continues onto subsequent physical lines while parentheses remain open. Write one logical record per line otherwise. Join continued lines with a space. A final newline is optional. A lone carriage return is invalid.
 
@@ -153,8 +153,6 @@ The second identity uses the source columns and **target** rows. Matching these 
 ## 6. Versioning and extensions
 
 The header `fringe` always denotes the core defined here, version 1. Writers emit that single word. An incompatible core must have a distinct identifier. A reader must never infer a newer grammar from the contents of a file.
-
-For compatibility, readers may normalize the earlier header `fringe 1` to `fringe` before applying the grammar. The reference reader does this. No other suffix can be discarded. An explicit unknown positive version such as `fringe 2` is unsupported. Malformed versions such as `fringe 01` and extra fields are invalid.
 
 Documents using only the default language need no `requires` record. The [registry](languages/README.md) lists the assigned language identifiers and versions. Each extension must use an identifier with at least two lowercase labels separated by dots, preferably under a domain controlled by its publisher, and a positive version number. A label begins with a letter and may continue with letters, digits and hyphens. Each identifier may appear at most once. A reader must understand all the listed identifier and version pairs for the requested operation before interpreting the body. A reader may inspect the header or retain the original bytes without claiming to interpret unknown content.
 

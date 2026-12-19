@@ -12,7 +12,7 @@ For example, a future importer might parse [projected-arc.fringe](../examples/su
 
 | Stage | Result | Failure that must remain visible |
 | --- | --- | --- |
-| Read the header | Format identifier, field, ordered parameters and requirements | Unsupported version or required semantics |
+| Read the header | Format identifier, field, ordered parameters and requirements | Malformed header or unsupported requirement |
 | Parse the body | Named Boolean formulas, ordered lists of region references, sparse or dense matrix | Syntax, scope, field, shape or index error |
 | Validate geometry | Evidence for order closure and all required overlaps over the reals | Counterexample, empty required overlap or unresolved decision |
 | Query a grade | Active positions and the image in active row coordinates | Wrong coordinate count or unavailable exact comparison |

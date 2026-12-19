@@ -103,7 +103,7 @@ class Documentation(unittest.TestCase):
             (["check", "conformance/invalid/not-up.fringe"], 1),
             (["parse", "conformance/invalid/duplicate-entry.fringe"], 1),
             (["parse", "conformance/unsupported/required-extension.fringe"], 3),
-            (["parse", "conformance/unsupported/future-version.fringe"], 3),
+            (["parse", "conformance/unsupported/future-language.fringe"], 3),
             (["at", "examples/basic/interval.fringe"], 2),
         ]:
             result = run_cli(args)

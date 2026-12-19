@@ -13,7 +13,7 @@ The [capability rules](../spec/capabilities.md) distinguish knowing the grammar 
 | `check`, `patterns`, `compare` and `claim` | Yes, with Z3 | Unsupported |
 | Positional JSON exchange | Yes | Unsupported |
 
-New files start with `fringe`. The reader accepts the older `fringe 1` spelling on input. `format` writes the shorter header, so preserve the original bytes of files bound to a [comparison record](../guide/approximation.md#recording-the-comparison) or recompute their digests after rewriting.
+The first record is `fringe`. Because `format` can change whitespace and matrix layout, preserve the original bytes of files bound to a [comparison record](../guide/approximation.md#recording-the-comparison) or recompute their digests after rewriting.
 
 `parse` reports the core version implied by the header and the selected region language and version. For the restricted language the reader checks term and formula types, function arity and bound names. It retains the source expressions with normalized whitespace. It does not evaluate them as floating point functions or pass them to a polynomial solver. The Python object exposes `doc.language` and retains the same ordered row and column data for both languages.
 

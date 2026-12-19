@@ -34,7 +34,7 @@ For example, `["3/2","2",0]` in the interval's `maps` means the class at $3/2$ m
 | `parse_invalid` | Reject for lexical, grammar, arithmetic, name or layout errors. |
 | `geometry_invalid` | The text and data are well formed. A verifier must reject the geometry. |
 | `analytic_geometry_invalid` | A verifier of RestrictedAnalytic 1 must reject this geometry. The reference reader parses the formula and reports unsupported for verification. |
-| `unsupported` | A core reader reports an unrecognized version or required capability and provides no interpreted module. |
+| `unsupported` | The reader reports an unknown extension or an unsupported extension version and provides no interpreted module. |
 
 The [analytic counterexample](analytic-invalid/not-up.fringe) fails because $-1/2$ is at least $-\sin(1)$, while `rsin(2)` is zero. The grade $(1,-1/2)$ belongs and the greater grade $(2,-1/2)$ does not. This exercises the restriction outside the closed interval.
 
