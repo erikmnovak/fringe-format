@@ -1,6 +1,6 @@
 # Fringe
 
-Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). To our knowledge, Fringe is the first standalone file format for exchanging these presentations between programs.
+Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). Fringe is the first standalone file format for exchanging these presentations between programs.
 
 In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). A fringe presentation can describe all those births with a single column of a matrix.
 
