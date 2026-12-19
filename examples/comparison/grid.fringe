@@ -1,6 +1,7 @@
 fringe
 field Q
 parameters x y
+
 # Minimal active sites on [-1,1] x [0,2] at spacing 1/2.
 region stair = (
     (x >= -1 and y >= 1) or
@@ -11,6 +12,7 @@ region box = x <= 1 and y <= 2
 
 columns stair
 rows box
+
 matrix dense
   1
 end

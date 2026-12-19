@@ -1,8 +1,8 @@
 # Example collection
 
-Each `.fringe` file here is a complete presentation. A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+Each `.fringe` file here is a complete presentation. The numbered comments in [interval.fringe](basic/interval.fringe) mark the [four parts of a file](../README.md#the-four-parts-of-a-fringe-file). The preamble names the parameter `t`, and the region definitions name the sets $t\ge0$ and $t<2$. Assigning the first set to one column and the second to one row leaves just one matrix entry to fill in.
 
-Start with the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The [polynomial data](../conformance/expected/queries.json) and [analytic data](../conformance/expected/restricted-analytic.json) list the dimensions and map ranks at selected grades.
+Compare [two-columns.fringe](semialgebraic/two-columns.fringe) with [sparse.fringe](algebra/sparse.fringe). Only part 4 changes, and both files give the same entries. In [two-columns-f2.fringe](algebra/two-columns-f2.fringe) we change only the preamble of the original. Changing `field Q` to `field Fp 2` makes the two columns equal because $-1=1$ in the new field.
 
 ## Which words can I change?
 
@@ -10,6 +10,7 @@ You choose the [names](../spec/fringe-1.md#names-and-keywords) after `parameters
 
 | Line from an example | Names you choose or reuse | Words with fixed meanings here |
 | --- | --- | --- |
+| `fringe` | None | Begins the presentation. |
 | `field Q` | None | `field` selects the matrix field. `Q` means the rational numbers. |
 | `parameters t` | Choose `t` for the parameter. | `parameters` declares the coordinates. |
 | `region born = t >= 0` | Choose `born` and reuse `t`. | `region` starts a definition. |
@@ -18,14 +19,19 @@ You choose the [names](../spec/fringe-1.md#names-and-keywords) after `parameters
 | `rows everywhere early` | Refer to `everywhere` and `early`. | `rows` assigns regions to rows in order. |
 | `matrix dense` | None | `dense` means to list every entry by row. |
 | `matrix sparse` | None | `sparse` means to give the row, column and value of each nonzero entry. |
+| `end` | None | Closes the entire presentation. |
 
 ## Read a space and a map
+
+A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
+
+See the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The [polynomial data](../conformance/expected/queries.json) and [analytic data](../conformance/expected/restricted-analytic.json) list the dimensions and map ranks at selected grades.
 
 | File | What to check |
 | --- | --- |
 | [interval.fringe](basic/interval.fringe) | $M_t=\mathbb Q$ for $0\le t<2$ and zero elsewhere. |
 | [constant.fringe](basic/constant.fringe) | Both regions are the whole plane. Every structure map is the identity. |
-| [zero.fringe](basic/zero.fringe) | Empty ordered lists and an empty sparse matrix give zero everywhere. |
+| [zero.fringe](basic/zero.fringe) | Part 2 is empty. Part 3 still contains `columns` and `rows`, each with no names. The matrix has size $0\times 0$ and gives zero everywhere. |
 | [persistent.fringe](basic/persistent.fringe) | Each space is $\mathbb Q$. The map from $0$ to $1$ sends 1 to 1. |
 | [replacement.fringe](basic/replacement.fringe) | Each space has dimension one. The [map from 0 to 1](../guide/maps.md) sends every vector to zero. |
 

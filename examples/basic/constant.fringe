@@ -6,6 +6,7 @@ region all = true   # all is our name. The keyword true includes every point.
 
 columns all
 rows all
+
 matrix dense
   1
 end

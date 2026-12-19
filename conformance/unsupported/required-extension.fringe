@@ -1,13 +1,18 @@
+# 1. Preamble
 fringe
 field Q                # Q selects the rational numbers.
 parameters t           # Name the parameter t.
 requires org.example.restricted 1
 
+# 2. Region definitions
 region born = t >= 0   # Name this region born.
 region alive = t < 2   # Name this region alive.
 
+# 3. Column and row assignments
 columns born           # Use born for the column.
 rows alive             # Use alive for the row.
+
+# 4. Matrix entries
 matrix dense           # dense is a keyword. List every entry by row.
   1
-end
+end                    # Close the entire presentation.

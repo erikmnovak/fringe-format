@@ -1,7 +1,14 @@
+# 1. Preamble
 fringe
 field Q
 parameters x y
+
+# 2. Region definitions (none)
+
+# 3. Column and row assignments
 columns
 rows
+
+# 4. Matrix entries
 matrix sparse
 end

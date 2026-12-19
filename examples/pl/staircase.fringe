@@ -7,6 +7,7 @@ region cap = x < 3 and y < 3
 
 columns stair   # We named the column region stair.
 rows cap        # We named the row region cap.
+
 matrix dense
   1
 end

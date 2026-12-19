@@ -8,6 +8,7 @@ region all = true
 
 columns birth
 rows all
+
 matrix sparse
   1 1 1
 end

@@ -14,26 +14,33 @@ Sections 1 through 7 and the rules linked in the table are normative. Worked exa
 
 ## A complete file
 
-Here we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as region names. The keyword `true` makes `everywhere` the entire plane. In `matrix dense`, the keyword `dense` tells the reader to expect every matrix entry, one row at a time.
+The numbered comments in [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) mark the [four parts of the file](#2-records). The preamble names the parameters `x` and `y`, so each **grade** is a point $(x,y)$ of $\mathbb R^2$. We choose the region names `U`, `everywhere` and `early`. The keyword `true` makes `everywhere` the entire plane.
 
 ```text
+# 1. Preamble
 fringe
 field Q
 parameters x y
 
+# 2. Region definitions
 region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
 region everywhere = true   # We chose everywhere for the whole plane.
 region early = 4*y < 1     # We chose early for the region y < 1/4.
 
+# 3. Column and row assignments
 columns U U                # Both columns use the region named U.
 rows everywhere early
+
+# 4. Matrix entries
 matrix dense
   1  1
   1 -1
 end
 ```
 
-The line `parameters x y` makes each **grade** a point $(x,y)$ of $\mathbb R^2$. In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), `columns U U` assigns the same region to both columns. The first row uses `everywhere` and the second uses `early`. At $p=(-1/4,1/16)$ both columns and both rows are active because their regions contain $p$. The columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$. At $q=(0,1/4)$ the second row is inactive because $4y=1$, so the submatrix is the single row $[1,1]$. Its columns span $\mathbb Q$. The structure map from $p$ to $q$ is $(a,b)\mapsto a$.
+The assignments give the shape of $A$ before we read its entries. Each occurrence of `U` in `columns U U` specifies a column. The first row uses `everywhere` and the second uses `early`. The keyword `dense` therefore tells us to read two rows of two entries each.
+
+At $p=(-1/4,1/16)$ both columns and both rows are active because their regions contain $p$. The columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$. At $q=(0,1/4)$ the second row is inactive because $4y=1$, so the submatrix is the single row $[1,1]$. Its columns span $\mathbb Q$. The structure map from $p$ to $q$ is $(a,b)\mapsto a$.
 
 Changing `field Q` to `field Fp 2` makes the columns equal at $p$ because $-1=1$ in $\mathbb F_2$. The dimension there drops to one. The inequalities still use real arithmetic. Changing only `4*y < 1` to `4*y <= 1` in the original file keeps both rows at $q$, so the map becomes the identity on $\mathbb Q^2$.
 
@@ -89,21 +96,23 @@ At $p$ the map $\Phi$ is represented by $A_p$. For $p\le q$, the source extends 
 
 ## 2. Records
 
-The first nonblank record after removing comments must be the single word `fringe`. Read the remaining records in the order below. Apply the [grammar](fringe-1.ebnf) to logical records.
+A file contains one presentation with one unnamed matrix. We use $A$ for the matrix in equations. The records fall into four parts and must appear in the order below. The numbered comments and blank lines in the [example](#a-complete-file) are optional. After removing comments and blank lines, the first record must be the single word `fringe`. Apply the [grammar](fringe-1.ebnf) to logical records.
 
-In the first column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or a *formula*. An ellipsis indicates that a list can continue.
+In the Record column, words and symbols in monospace, such as `region` and `=`, appear literally in the file. Italics mark what you supply, such as a *name* or a *formula*. An ellipsis indicates that a list can continue.
 
-| Record | Meaning |
-| --- | --- |
-| `fringe` | Begins one geometric fringe presentation |
-| `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
-| `parameters` *name …* | Choose one or more distinct parameter names in coordinate order. Their number is the dimension of the parameter space. |
-| `requires` *identifier version* | Give one record per required extension, using its published identifier and version. Omit this record if none is required. See [§6](#6-versioning-and-extensions). |
-| `region` *name* `=` *formula* | Choose a name for the set of grades satisfying the formula. Give one record per region definition. |
-| `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
-| `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
-| `matrix dense` or `matrix sparse` | List all entries by row or give the position and value of each nonzero entry. See [§4](#4-matrices). |
-| `end` | Required terminator. Only whitespace and comments may follow. |
+| Part | Record | Meaning |
+| --- | --- | --- |
+| 1. Preamble | `fringe` | Identifies the format. |
+| | `field Q` or `field Fp` *p* | Rationals or the prime field of order $p$. Supply the prime as an integer. |
+| | `parameters` *name …* | Choose one or more distinct parameter names in coordinate order. Their number is the dimension of the parameter space. |
+| | `requires` *identifier version* | Give one record per required extension, using its published identifier and version. Omit this record if none is required. See [§6](#6-versioning-and-extensions). |
+| 2. Region definitions | `region` *name* `=` *formula* | Name the set of grades satisfying the formula. Give one record per definition. This part can be empty. |
+| 3. Column and row assignments | `columns` *name …* | Use a declared region name for each column. The name at position $i$ specifies the upset $U_i$. |
+| | `rows` *name …* | Use a declared region name for each row. The name at position $j$ specifies the downset $D_j$. |
+| 4. Matrix entries | `matrix dense` or `matrix sparse` | List all entries by row or give the position and value of each nonzero entry. See [§4](#4-matrices). |
+| | `end` | Required once. It ends the matrix entries and closes the entire presentation. Only whitespace and comments may follow. |
+
+The [zero example](../examples/basic/zero.fringe) has no region definitions. The records `columns` and `rows` are still required. Both lists are empty, so the matrix has zero rows and zero columns. The last two records are `matrix sparse` and `end`.
 
 ### Names and keywords
 
@@ -139,7 +148,7 @@ The last formula defines the column region in [a complete subanalytic presentati
 
 ## 4. Matrices
 
-With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. The keyword after `matrix` specifies how the entries are written.
+Part 3 fixes the matrix dimensions. With $m$ names after `rows` and $r$ after `columns` the matrix has shape $m\times r$. The keyword after `matrix` in part 4 specifies how the entries are written.
 
 - `matrix dense` gives one line per row and one scalar per column, including zeros.
 - `matrix sparse` gives one line per nonzero entry, in any order. Each line gives the row number, column number and value.
@@ -154,7 +163,7 @@ matrix sparse
 end
 ```
 
-This replaces the entire matrix block in the opening file. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
+This replaces part 4 of the [opening file](#a-complete-file), including its final `end`. Both indices start at **1**. Each index refers to a position in a list, so two occurrences of `U` remain distinguishable. Reject out-of-range indices, repeated positions and explicit zeros in sparse form. Unlisted positions are zero.
 
 Write just `columns` or `rows` for an empty list. Use sparse form when a nonempty row list has no columns. With zero rows, dense form has no data lines. The zero matrix can always be written as `matrix sparse` followed immediately by `end`.
 
@@ -184,6 +193,7 @@ region left = x <= 0 or x^2 <= 2
 
 columns right
 rows left
+
 matrix dense
   1
 end
@@ -223,7 +233,7 @@ The header `fringe` always denotes the core defined here, version 1. Writers emi
 
 Documents using only the default language need no `requires` record. The [registry](languages/README.md) lists the assigned language identifiers and versions. Each extension must use an identifier with at least two lowercase labels separated by dots, preferably under a domain controlled by its publisher, and a positive version number. A label begins with a letter and may continue with letters, digits and hyphens. Each identifier may appear at most once. A reader must understand all the listed identifier and version pairs for the requested operation before interpreting the body. A reader may inspect the header or retain the original bytes without claiming to interpret unknown content.
 
-For example, this header requests an unassigned language.
+For example, this preamble requests an unassigned language.
 
 ```text
 fringe

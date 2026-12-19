@@ -31,19 +31,24 @@ For example, `exists(t, t^2 == 2 and t > 0 and t <= x)` is equivalent to `x >= 0
 We chose `x` and `y` as parameter names, `birth` and `cap` as [region names](../fringe-1.md#names-and-keywords), and `t` as the local variable in `exists`. The language defines the meaning of `exists` and `rexp`. The core keyword `dense` specifies that the matrix lists every entry by row.
 
 ```text
+# 1. Preamble
 fringe
 field Q
 parameters x y
 requires fringe.restricted-analytic 1
 
+# 2. Region definitions
 region birth = exists(t, (
     0 <= t and t <= 1 and
     t <= x and rexp(-t) <= y
 ))
 region cap = x <= 1 and y <= 1
 
+# 3. Column and row assignments
 columns birth   # We named the column region birth.
 rows cap        # We named the row region cap.
+
+# 4. Matrix entries
 matrix dense
   1
 end

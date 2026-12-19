@@ -1,41 +1,59 @@
 # Fringe
 
-A `.fringe` file describes a multiparameter persistence module. It records a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
+A `.fringe` file describes a multiparameter persistence module. It gives a **fringe presentation** consisting of a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
 
 The **[Fringe specification](spec/fringe-1.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes.
 
-A **grade** is a point in parameter space, with one real coordinate for each parameter in the file. The line `parameters x y` names two parameters `x` and `y`, so a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
+## The four parts of a Fringe file
 
-A **persistence module** assigns a vector space $M_p$ over that field to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as the parameters increase. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
+Each file contains one unnamed matrix, which we call $A$ in equations. The first three parts tell us the size of $A$ and when to use each row and column. The fourth gives the entries.
+
+| Part | What you write |
+| --- | --- |
+| 1. Preamble | Begin with `fringe`. Choose the field for the matrix entries and name the real parameters in order. List any required extensions after `parameters`. |
+| 2. Region definitions | Give each region a name and a formula in the parameters. |
+| 3. Column and row assignments | After `columns`, give one region name per column. After `rows`, give one per row. The lengths of these lists determine the size of $A$. |
+| 4. Matrix entries | Write every entry by row with `matrix dense`, or give the position and value of each nonzero entry with `matrix sparse`. Write `end` once to close the entire presentation. |
+
+In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe-1.md#names-and-keywords).
+
+A `#` starts a comment. You can omit the numbered headings and blank lines. Keep the four parts in order.
+
+```text
+# 1. Preamble
+fringe
+field Q                # Q selects the rational numbers.
+parameters t           # Name the parameter t.
+
+# 2. Region definitions
+region born = t >= 0   # Name this region born.
+region alive = t < 2   # Name this region alive.
+
+# 3. Column and row assignments
+columns born           # Use born for the column.
+rows alive             # Use alive for the row.
+
+# 4. Matrix entries
+matrix dense           # dense is a keyword. List every entry by row.
+  1
+end                    # Close the entire presentation.
+```
+
+To rename `born` to `U`, change its definition in part 2 to `region U = t >= 0` and its assignment in part 3 to `columns U`. The column still uses the same region. Changing only the assignment would leave `U` undefined.
 
 ## How a matrix specifies the spaces
 
-A column or row is **active** at $p$ if its region contains $p$. Keep just the active rows and columns, in their original order, to obtain the matrix $A_p$.
+A **grade** is a point in parameter space, with one real coordinate for each parameter in the preamble. With `parameters t` a grade is a single number $t$. With `parameters x y` a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
+
+A **persistence module** assigns a vector space $M_p$ over the field in the preamble to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as the parameters increase. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
+
+A column or row of $A$ is **active** at $p$ if its region contains $p$. Keep just the active rows and columns, in their original order, to obtain the matrix $A_p$.
 
 Read down a column of $A_p$ to obtain a vector. Row $j$ lists coordinate $j$ of all these vectors. For example, if the columns are $(1,1)$ and $(1,-1)$, the first row contains two ones, while the second contains 1 and $-1$.
 
 Fringe defines $M_p$ to consist of all linear combinations of these column vectors. With two columns $v_1,v_2$, we obtain the vectors $u_1v_1+u_2v_2$ as $u_1,u_2$ range over the field. In general these combinations are exactly the outputs $A_pu$ as the tuple of coefficients $u$ varies. Their set is the **image** of $A_p$, also called its **column span**. Two choices of coefficients represent the same vector in $M_p$ whenever they give the same output.
 
-In [interval.fringe](examples/basic/interval.fringe), **`born` and `alive` are names we chose for the two regions**. We also chose `t` as the parameter name. The other words, including `dense`, have [fixed meanings in these positions](spec/fringe-1.md#names-and-keywords). A `#` starts a comment.
-
-```text
-fringe
-field Q                # Q selects the rational numbers.
-parameters t           # Name the parameter t.
-
-region born = t >= 0   # Name this region born.
-region alive = t < 2   # Name this region alive.
-
-columns born           # Use born for the column.
-rows alive             # Use alive for the row.
-matrix dense           # dense is a keyword. List every entry by row.
-  1
-end
-```
-
-To rename `born` to `U`, write `region U = t >= 0` and `columns U`. The column is still active exactly when $t\ge0$. Changing only `columns born` to `columns U` would leave `U` undefined.
-
-The matrix is $[1]$ over the field $\mathbb Q$ of rational numbers. Its row is active when $t<2$. Even at $t=-1$ the row named `alive` is active, but the column is absent, so the space is zero.
+In the interval example, $A=[1]$ over the field $\mathbb Q$ of rational numbers. The column is active when $t\ge0$ and the row when $t<2$. At $t=-1$ the row named `alive` is active, but the column is absent, so the space is zero.
 
 | Grade | Column active? | Row active? | Space $M_t$ |
 | --- | --- | --- | --- |
@@ -50,23 +68,30 @@ The structure map from $s$ to $t$ keeps the coordinate when $0\le s\le t<2$, so 
 In [two-columns.fringe](examples/semialgebraic/two-columns.fringe), we choose `x` and `y` as parameter names and `U`, `everywhere` and `early` as [region names](examples/README.md#which-words-can-i-change). The keyword `true` makes the region named `everywhere` the entire plane.
 
 ```text
+# 1. Preamble
 fringe
 field Q
 parameters x y
 
+# 2. Region definitions
 region U = x >= -1 and y >= 0 and (x >= 0 or y >= x^2)
 region everywhere = true   # We chose everywhere for the whole plane.
 region early = 4*y < 1     # We chose early for the region y < 1/4.
 
+# 3. Column and row assignments
 columns U U                # Both columns use the region named U.
 rows everywhere early
+
+# 4. Matrix entries
 matrix dense
   1  1
   1 -1
 end
 ```
 
-The two columns have different entries in the second row. We can write the [same matrix in sparse form](examples/algebra/sparse.fringe) by using `matrix sparse` and listing the row, column and value of each nonzero entry.
+How large is $A$? Part 2 defines three regions. In part 3, `columns U U` gives **two columns** because each occurrence of `U` counts separately. The two names in `rows everywhere early` give two rows. Thus $A$ is a $2\times 2$ matrix whose columns differ in the second row.
+
+Compare the [sparse file](examples/algebra/sparse.fringe). The first three parts stay the same. In part 4, `2 2 -2/2` puts $-1$ in row 2, column 2. Both files describe the same matrix and the same module.
 
 At $p=(-1/4,1/16)$ we have $x\ge-1$, $y=x^2\ge0$ and $4y<1$, so both columns and both rows are active. The two columns $(1,1)$ and $(1,-1)$ span $\mathbb Q^2$ because the determinant is $-2$. At $q=(0,1/4)$ both columns are still active, but $4y=1$ excludes the second row. Each column now consists of the single entry 1, so $M_q=\mathbb Q$.
 
@@ -82,7 +107,7 @@ Every file uses the [Fringe core](spec/fringe-1.md) and one **region language**.
 
 In `region early = 4*y < 1`, the core identifies `early` as the name of the region. The default language, [PolynomialQQ](spec/languages/polynomial-qq-1.md), interprets `4*y < 1` as the set of points $(x,y)$ with $y<1/4$. Its formulas describe semialgebraic regions over the rationals, including piecewise linear regions.
 
-A [language extension](spec/fringe-1.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line below selects this language for the whole file.
+A [language extension](spec/fringe-1.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line at the end of the preamble selects this language for every region definition. The excerpt below shows where the first part ends and the second begins.
 
 ```text
 parameters x y

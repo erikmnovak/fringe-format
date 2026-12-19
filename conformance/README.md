@@ -2,17 +2,18 @@
 
 Use these files to check whether your program interprets `.fringe` files correctly. The valid files are in [examples/](../examples/). This directory contains [the expected answers](expected/) for those examples and files with deliberate errors that your program should catch.
 
-## Try these three files
+## Try these four files
 
-The first file describes the interval $[0,2)$. Each of the other files differs from it by one line.
+The first file describes the interval $[0,2)$. The numbered comments mark the [four parts of a file](../README.md#the-four-parts-of-a-fringe-file). Each of the other files differs from it by one line.
 
 | File | What your program should do |
 | --- | --- |
 | [interval.fringe](../examples/basic/interval.fringe) | Accept the file. The vector space has dimension 1 at $t=0$ and dimension 0 at $t=2$. |
-| [missing-end.fringe](invalid/missing-end.fringe) | Reject the file. The required final `end` is missing. |
-| [required-extension.fringe](unsupported/required-extension.fringe) | The added line asks for a feature called `org.example.restricted`. If your program does not recognize it, report `unsupported` and stop. |
+| [missing-end.fringe](invalid/missing-end.fringe) | Reject the file. Part 4 gives every matrix entry but omits the required `end`. |
+| [after-end.fringe](invalid/after-end.fringe) | Reject the file. The line `rows born` appears after `end`, which closes the entire presentation. Only comments and whitespace can follow. |
+| [required-extension.fringe](unsupported/required-extension.fringe) | The preamble asks for a feature called `org.example.restricted`. If your program does not recognize it, report `unsupported` and stop. |
 
-The missing `end` proves the second file is invalid. For the third file, your reader cannot tell whether the extra feature changes the interval. The files in [unsupported/](unsupported/) check that the reader reports what it cannot interpret instead of guessing an answer.
+An unknown extension leaves open whether the file describes the same interval. The files in [unsupported/](unsupported/) check that the reader reports what it cannot interpret instead of guessing an answer.
 
 ## Checking a valid file
 

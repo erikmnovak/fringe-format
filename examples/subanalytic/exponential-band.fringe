@@ -11,6 +11,7 @@ region cap = x <= 1 and y <= 1
 
 columns birth   # We named the column region birth.
 rows cap        # We named the row region cap.
+
 matrix dense
   1
 end

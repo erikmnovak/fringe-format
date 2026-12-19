@@ -10,6 +10,7 @@ region R = y <= 2
 
 columns A B C
 rows L R
+
 matrix sparse
   1 1 1
   1 2 2

@@ -8,8 +8,13 @@
    Postfix ?, * and + mean optional, zero or more, and one or more.
    See sections 2 to 6 for value, shape, scope and validity constraints. */
 
-document     ::= 'fringe' EOL field parameters requirement* region*
-                 columns rows (dense | sparse) 'end' EOL
+/* The four lines group the preamble, region definitions, column and row
+   assignments, and matrix entries. The single 'end' closes the document. */
+document     ::= 'fringe' EOL field parameters requirement*
+                 region*
+                 columns rows
+                 (dense | sparse) 'end' EOL
+
 field        ::= 'field' H ('Q' | 'Fp' H positive) EOL
 parameters   ::= 'parameters' (H name)+ EOL
 requirement  ::= 'requires' H label ('.' label)+ H version EOL

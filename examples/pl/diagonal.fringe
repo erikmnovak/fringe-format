@@ -7,6 +7,7 @@ region stop = x + y < 2
 
 columns start
 rows stop
+
 matrix dense
   1
 end
