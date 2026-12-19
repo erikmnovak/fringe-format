@@ -2,6 +2,8 @@
 
 A `.fringe` file describes a multiparameter persistence module. It records a matrix over a field and, for each row and column of that matrix, a set of parameter values called a **region**.
 
+The **[Fringe specification](spec/fringe-1.md)** defines what makes a file valid and how to recover the vector spaces and linear maps it describes.
+
 A **grade** is a point in parameter space, with one real coordinate for each parameter in the file. With `parameters x y`, for example, a grade is a point $p=(x,y)$ in the plane. We write $p\le q$ when each coordinate of $p$ is at most the corresponding coordinate of $q$.
 
 A **persistence module** assigns a vector space $M_p$ over that field to each grade $p$ and a linear map $M_p\to M_q$ to each pair $p\le q$. These **structure maps** tell us what happens to a vector as the parameters increase. Staying at the same grade gives the identity map, and going through an intermediate grade gives the same map as going directly.
@@ -70,9 +72,13 @@ Fringe requires two [order conditions](guide/regions.md). For $p\le q$, every co
 
 Here $p\le q$ and the map is $(a,b)\mapsto a$. It sends both $(1,1)$ and $(1,-1)$ to 1 and their difference $(0,2)$ to zero. Over [the field with two elements](examples/algebra/two-columns-f2.fringe), $-1=1$, so the columns already agree at $p$. The same regions then give dimension one at both grades.
 
-## Describing a region
+## Language specifications
 
-The default language, [PolynomialQQ](spec/languages/polynomial-qq-1.md), describes regions by polynomial comparisons with rational coefficients. This includes piecewise linear regions. For the set of grades at or above some point of the exponential arc $(t,e^{-t})$ with $0\le t\le1$, [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) lets us write
+Every file uses the [Fringe core](spec/fringe-1.md) and one **region language**. The core determines how the matrix and regions define the module. The [core grammar](spec/fringe-1.ebnf) specifies which records appear in the file and in what order. The region language determines which formulas can follow `=` in a `region` record and which grades satisfy each formula.
+
+In `region early = 4*y < 1`, the core identifies `early` as the name of the region. The default language, [PolynomialQQ](spec/languages/polynomial-qq-1.md), interprets `4*y < 1` as the set of points $(x,y)$ with $y<1/4$. Its formulas describe semialgebraic regions over the rationals, including piecewise linear regions.
+
+A [language extension](spec/fringe-1.md#6-versioning-and-extensions) can introduce new formulas without changing how the core defines spaces and maps. For example, [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) adds restricted exponential, sine and cosine functions and allows formulas to quantify over real variables. The `requires` line below selects this language for the whole file.
 
 ```text
 parameters x y
@@ -81,28 +87,30 @@ requires fringe.restricted-analytic 1
 region birth = exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)
 ```
 
-The grade $(x,y)$ belongs to `birth` exactly when some point on the arc satisfies both $t\le x$ and $e^{-t}\le y$. Only $x$ and $y$ are parameters. The formula uses $t$ to choose a point on the arc. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
+The grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc with $0\le t\le1$ satisfies both $t\le x$ and $e^{-t}\le y$. Only $x$ and $y$ are parameters. The formula uses $t$ to choose a point on the arc. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
+
+The [region language registry](spec/languages/README.md) lists the grammars and explains how to [define another language](spec/languages/README.md#defining-another-language). The optional [JSON representation](spec/json.md) supports PolynomialQQ only.
 
 ## Guides
 
-| Question | Guide or reference |
+| Question | Guide or example |
 | --- | --- |
 | Where can I find complete `.fringe` files? | [Examples and what to check in each file](examples/README.md) |
-| What makes a `.fringe` file valid? | [Fringe specification](spec/fringe-1.md) |
-| Which records go in a file, and in what order? | [Formal grammar of a Fringe file](spec/fringe-1.ebnf) |
-| Which formulas can I use to define a region? | [Region languages and how to select one](spec/languages/README.md) |
 | How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
 | How do I use an exponential curve as a boundary? | [A birth along an exponential arc](guide/subanalytic.md) |
 | How do I compute a structure map? | [Spaces, maps and finite encodings](guide/maps.md) |
 | Why does Fringe use the image of a matrix? | [When two combinations of columns give the same vector](guide/design.md) |
 | When can I translate a presentation from SCC2020? | [A merge as a quotient and as an image](guide/scc2020.md) |
 | How much does a piecewise linear approximation change the module? | [Two chords and a sharp bound](guide/approximation.md) |
-| What does conversion to JSON preserve? | [Polynomial formulas, matrix entries and parameter order](spec/json.md) |
-| How do I test my `.fringe` reader? | [Conformance checks with valid files and deliberate errors](conformance/README.md) |
-| How does reading a file differ from verifying it? | [What each operation checks and how to report the result](spec/capabilities.md) |
-| How do I define a new region language? | [Requirements for a new language](spec/languages/README.md#defining-another-language) |
-| May I reuse the specification and examples? | [MIT license](LICENSE) |
+
+## Conformance
+
+The [conformance guide](conformance/README.md) shows how to check your reader’s answers for valid files and distinguish [invalid files from unsupported features](spec/capabilities.md#outcomes).
 
 ## Contributing
 
 To propose a new [region language](spec/languages/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe-1.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).
+
+## License
+
+The [MIT license](LICENSE) covers the entire repository.
