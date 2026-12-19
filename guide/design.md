@@ -1,4 +1,4 @@
-# Design decisions and sources
+# Mathematical background
 
 ## The object to exchange
 
@@ -7,18 +7,6 @@ A geometric fringe presentation gives a module as the image of a map from a sum 
 Each file specifies finitely many regions and a matrix of exact scalars. The [signature construction](maps.md) turns those data into a finite encoding.
 
 A matrix with a single entry of 1 gives a line when we take its image and zero when we take its cokernel. The [SCC2020 examples](scc2020.md) show how to pass from a quotient to an image while preserving the module. Fringe records the parameter order, the two ordered lists with their repetitions, the region formulas and the matrix.
-
-## What other formats contributed
-
-| Source | Choice made here |
-| --- | --- |
-| [TOML 1.0](https://toml.io/en/v1.0.0) and [toml-test](https://github.com/toml-lang/toml-test) | A short text syntax with comments, a readable specification and portable examples with expected successes and failures |
-| [XML grammar notation](https://www.w3.org/TR/REC-xml/#sec-notation) | A grammar with explicit repetition and grouping, complemented by rules that need arithmetic or name resolution |
-| [glTF extensions](https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md) | A reader can recognize a required capability before interpreting unfamiliar data |
-| [GeoParquet](https://github.com/opengeospatial/geoparquet) and [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) | A specification, examples and structural schema kept together. Semantic checks go beyond the schema. |
-| [SCC2020 format](https://bitbucket.org/mkerber/chain_complex_format/src/master/) and [archived examples](https://doi.org/10.3217/rxedk-qyq77) | A recognizable first record and a compact matrix block. A separate header prevents readers from confusing images with cokernels. |
-
-The [JSON companion](../spec/json.md) follows the data model of [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) with stricter rules for numbers, keys and polynomial data.
 
 ## Analytic regions and tameness
 
@@ -33,5 +21,3 @@ When does a tame module admit a finite fringe presentation? In [Ezra Miller’s 
 The [registry](../spec/languages/README.md) specifies how to add another class of regions. A language defines the truth of a formula at every real grade. A reader lists its support for [parsing, membership and global verification](../spec/capabilities.md) separately.
 
 A finite description places a limit on what a language can express. The intervals $[a,a+1]$ have distinct supports for every real $a$, so there are uncountably many of them. There are only countably many finite text files. Even this family of intervals contains modules with no finite description in a fixed file language.
-
-For a proposed change, see [contributing](../CONTRIBUTING.md).

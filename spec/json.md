@@ -10,7 +10,7 @@ This schema and its coefficient arrays are specific to [PolynomialQQ 1](language
 
 ## Document shape
 
-Use UTF-8 JSON with one object, unique keys, no byte order mark and no extra members. Integer fields use integer literals without a decimal point or exponent. Treat arbitrary precision integers exactly or report a limit.
+Use [UTF-8 JSON](https://www.rfc-editor.org/rfc/rfc8259.html) with one object, unique keys, no byte order mark and no extra members. Integer fields use integer literals without a decimal point or exponent. Treat arbitrary precision integers exactly or report a limit.
 
 | Member | Meaning |
 | --- | --- |
@@ -44,11 +44,6 @@ Native sparse triples are ordered `row column coefficient` with both indices sta
 
 ## What survives a conversion
 
-Parameter **order** survives through the exponent positions. Parameter **names** have no slot in this companion. The reference importer generates `x1` through `xn`. Region names, multiplicities, matrix values, exact boundaries and the resulting module survive. Whitespace, comments, term order and factorization can change.
-
-```sh
-python3 -m reference to-json examples/semialgebraic/two-columns.fringe
-python3 -m reference from-json examples/interop/two-columns.json
-```
+Each exponent position refers to a coordinate in the original parameter order. The JSON file omits parameter names, so a conversion back to native text can use `x1` through `xn`. Region names, multiplicities, matrix values, exact boundaries and the resulting module survive. Whitespace, comments, term order and factorization can change.
 
 After conversion, check closure and overlap over the reals. In addition to schema validation, check primality, reduction of fractions, the length of each exponent vector against `n` and the row indices against `downs`.

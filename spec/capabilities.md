@@ -38,7 +38,7 @@ Consider [projected-arc.fringe](../examples/subanalytic/projected-arc.fringe).
 | Reader | Parse | Verify | Dimension at $(0,1)$ |
 | --- | --- | --- | --- |
 | Understands only PolynomialQQ 1 | Unsupported | Unsupported | Unsupported |
-| [Reference reader](../reference/README.md), which parses both languages and computes with polynomials | Parsed | Unsupported | Unsupported |
+| Parses both languages and evaluates only PolynomialQQ documents | Parsed | Unsupported | Unsupported |
 | Verifies the arc by the [worked proof](../guide/subanalytic.md) and evaluates the predicates at the requested grade | Parsed | Verified | 1 |
 
 If a verifier starts the check and runs out of time, it reports `unresolved`. The same file receives `unsupported` from a reader that lacks the operation.

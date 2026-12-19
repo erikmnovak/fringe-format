@@ -6,9 +6,9 @@ Suppose a class can appear at any point $(t,e^{-t})$ with $0\le t\le1$. Increasi
 
 The two conditions describe one column and one row. Use the scalar 1. The result is a module of dimension one on
 
-$$
+```math
 S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}
-$$
+```
 
 and zero elsewhere. The support is compact. Its lower boundary follows $y=e^{-x}$ from $(0,1)$ to $(1,e^{-1})$.
 
@@ -50,13 +50,15 @@ The regions agree on the **whole plane**, including beyond the cap. Both documen
 
 The map from $(1/2,2/3)$ to $(1,1)$ is the identity. Moving further right to $(4/3,1)$, as in the diagram, or to $(2,1)$ takes the class to zero. To form a [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels), record whether the column is active and whether the row is inactive. The grades $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ realize all four signatures `00`, `01`, `10` and `11` respectively.
 
+The [conformance data](../conformance/expected/restricted-analytic.json) record the dimensions and ranks for both descriptions of the band.
+
 ## Why polynomial regions cannot describe the band
 
 Every finite fringe has nonzero image precisely where at least one nonzero entry has both its row and its column active. Its support is therefore
 
-$$
+```math
 \bigcup_{\Phi_{ji}\ne0} U_i\cap D_j.
-$$
+```
 
 For polynomial formulas this union is semialgebraic. The lower boundary of the band rules out such a description.
 
@@ -64,12 +66,6 @@ For any finite Boolean combination of polynomial comparisons, a boundary point m
 
 The real analytic identity theorem extends the equality to all real $x$. Write $P(x,y)=\sum_j p_j(x)y^j$ and choose the smallest $j$ with $p_j\ne0$. Multiply by $e^{jx}$ and send $x$ to positive infinity. All the higher terms tend to zero, forcing the nonzero polynomial $p_j(x)$ to tend to zero. That is impossible. No change of basis or increase in the size of a polynomial fringe can fix the missing boundary.
 
-## Check the document with the reference reader
+## Another restricted function
 
-```sh
-python3 -m reference parse examples/subanalytic/projected-arc.fringe
-```
-
-The reader checks the syntax and the scope of `t`, then reports two parameters, one row and one column. The [conformance data](../conformance/expected/restricted-analytic.json) record the dimensions and ranks derived above.
-
-A second [example using cosine](../examples/subanalytic/cosine.fringe) uses coefficients in $\mathbb F_2$. On $[0,1]$ the required height $\cos x$ decreases, and for $x>1$ every height is admitted. At $(1,0)$ the column is absent since $\cos 1>0$. At $(2,0)$ it is present. The field changes the algebra alone.
+The [cosine example](../examples/subanalytic/cosine.fringe) uses coefficients in $\mathbb F_2$. On $[0,1]$ the required height $\cos x$ decreases, and for $x>1$ every height is admitted. At $(1,0)$ the column is absent since $\cos 1>0$. At $(2,0)$ it is present. The field changes the algebra alone.

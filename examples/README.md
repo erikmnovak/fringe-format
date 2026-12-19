@@ -1,6 +1,6 @@
 # Example collection
 
-Every `.fringe` file in this directory is a complete, valid presentation. Start with [interval.fringe](basic/interval.fringe), then try replacing its regions or adding a second column. The [polynomial expectations](../conformance/expected/queries.json) and [analytic expectations](../conformance/expected/restricted-analytic.json) give exact grades, dimensions and map ranks. Commands below run from the repository root.
+Every `.fringe` file in this directory is a complete, valid presentation. Start with [interval.fringe](basic/interval.fringe), then try replacing its regions or adding a second column. The [polynomial expectations](../conformance/expected/queries.json) and [analytic expectations](../conformance/expected/restricted-analytic.json) give exact grades, dimensions and map ranks.
 
 ## Read a space and a map
 
@@ -11,10 +11,6 @@ Every `.fringe` file in this directory is a complete, valid presentation. Start 
 | [zero.fringe](basic/zero.fringe) | Empty ordered lists and an empty sparse matrix give zero everywhere. |
 | [persistent.fringe](basic/persistent.fringe) | In one parameter, a single class survives from $0$ to $1$. |
 | [replacement.fringe](basic/replacement.fringe) | The same dimensions occur, but the map from $0$ to $1$ is zero. |
-
-```sh
-python3 -m reference map examples/basic/replacement.fringe 0 1
-```
 
 ## Build regions
 
@@ -29,26 +25,17 @@ python3 -m reference map examples/basic/replacement.fringe 0 1
 | [hyperbola.fringe](semialgebraic/hyperbola.fringe) | A product inequality needs both sign conditions. |
 | [irrational.fringe](semialgebraic/irrational.fringe) | The only nonzero space occurs at $\sqrt{2}$. |
 
-```sh
-python3 -m reference patterns examples/semialgebraic/irrational.fringe
-```
-
-The middle pattern `10` in the output records the single real point where both the column and row are active.
+For the irrational example the three signatures are `00` below $\sqrt{2}$, `10` at $\sqrt{2}$ and `11` above it. Only `10` has both the row and the column active. See [how to read the bits](../guide/maps.md#encode-a-continuum-with-finitely-many-labels).
 
 ## Use restricted analytic functions
 
-Use `parse` to check [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md) formulas and `format` to rewrite them. The [worked example](../guide/subanalytic.md) derives the dimensions and map ranks from the inequalities.
+The [worked example](../guide/subanalytic.md) derives the dimensions and map ranks for these [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md) regions.
 
 | File | What to check |
 | --- | --- |
 | [projected-arc.fringe](subanalytic/projected-arc.fringe) | A real witness describes a birth along an exponential arc. The local variable leaves the grade dimension unchanged. |
 | [exponential-band.fringe](subanalytic/exponential-band.fringe) | An equivalent formula uses two pieces and no auxiliary variable. |
 | [cosine.fringe](subanalytic/cosine.fringe) | The cosine boundary includes its right endpoint. The matrix uses the field with two elements. |
-
-```sh
-python3 -m reference parse examples/subanalytic/projected-arc.fringe
-python3 -m reference format examples/subanalytic/cosine.fringe --dense
-```
 
 ## Vary the algebra
 
@@ -57,12 +44,7 @@ python3 -m reference format examples/subanalytic/cosine.fringe --dense
 | [two-columns.fringe](semialgebraic/two-columns.fringe) | Repeated names, distinct columns and a disappearing row. |
 | [sparse.fringe](algebra/sparse.fringe) | The same presentation with entries out of order and an unreduced fraction. |
 | [two-columns-f2.fringe](algebra/two-columns-f2.fringe) | Identical geometry over a field where $-1=1$. |
-| [three-births.fringe](algebra/three-births.fringe) | A rectangular sparse matrix over $\mathbb F_5$. One row survives at $(3,2)$. |
-
-```sh
-python3 -m reference format examples/algebra/sparse.fringe --dense
-python3 -m reference map examples/algebra/three-births.fringe 1,1 3,2
-```
+| [three-births.fringe](algebra/three-births.fringe) | Over $\mathbb F_5$, the map from $(1,1)$ to $(3,2)$ sends the two active columns to $0$ and $4$ in the surviving row. |
 
 ## Compare or exchange presentations
 

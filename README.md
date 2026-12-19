@@ -2,9 +2,7 @@
 
 A `.fringe` file describes a multiparameter persistence module by saying where its columns appear, where its rows remain available and how a matrix connects them. At any grade, keep the active rows and columns and take the **image** of the remaining matrix.
 
-The boundary of a region can be a staircase, a line, a parabola or an exponential arc. The same rule for spaces and maps works in each case. The **core** defines the algebra, the **region language** defines membership and a **reader** states which operations it can perform.
-
-[Specification](spec/fringe-1.md) · [Region languages](spec/languages/README.md) · [Grammar](spec/fringe-1.ebnf) · [Examples](examples/README.md) · [Conformance tests](conformance/README.md) · [MIT license](LICENSE)
+[Specification](spec/fringe-1.md) · [Grammar](spec/fringe-1.ebnf) · [Region languages](spec/languages/README.md) · [Examples](examples/README.md) · [Conformance data](conformance/README.md) · [MIT license](LICENSE)
 
 ## Start with an interval
 
@@ -26,15 +24,6 @@ end
 ```
 
 At $t=0$ the column appears. At $t=2$ the row disappears. Between them the matrix has one independent column, so the module is the interval $[0,2)$ over the rationals. Changing `<` to `<=` includes the right endpoint.
-
-Use the [reference reader](reference/README.md) to compute a dimension and a map rank. Run these commands from the repository root with Python 3.10 or later.
-
-```sh
-python3 -m reference at examples/basic/interval.fringe 0
-python3 -m reference map examples/basic/interval.fringe 1 2
-```
-
-The first command reports dimension 1. The second reports rank 0 because there is no row left at the target. To check the geometry at **all** real grades, [install Z3](reference/README.md) and run `python3 -m reference check examples/basic/interval.fringe`.
 
 ## A birth along a curve
 
@@ -61,15 +50,9 @@ end
 
 At $p=(-1/4,1/16)$ the determinant is $-2$. At $q=(0,1/4)$ only the first row survives. The map takes $(a,b)$ to $a$ in row coordinates. Over the field with two elements, the two columns already agree at $p$. The curve stays fixed in real space.
 
-```sh
-python3 -m reference at examples/semialgebraic/two-columns.fringe -- -1/4,1/16
-python3 -m reference map examples/semialgebraic/two-columns.fringe -- -1/4,1/16 0,1/4
-python3 -m reference at examples/algebra/two-columns-f2.fringe -- -1/4,1/16
-```
+## Describing a region
 
-## Beyond polynomial boundaries
-
-Suppose a class can be born at any point of the arc $(t,e^{-t})$ with $0\le t\le1$. A grade $(x,y)$ belongs to the upset if at least one point on the arc lies at or below that grade. In [projected-arc.fringe](examples/subanalytic/projected-arc.fringe), the region language makes this condition explicit.
+The default language, [PolynomialQQ](spec/languages/polynomial-qq-1.md), describes piecewise linear and semialgebraic regions using rational coefficients. To describe a birth along the arc $(t,e^{-t})$ for $0\le t\le1$, use [RestrictedAnalytic](spec/languages/restricted-analytic-1.md).
 
 ```text
 parameters x y
@@ -78,29 +61,20 @@ requires fringe.restricted-analytic 1
 region birth = exists(t, 0 <= t and t <= 1 and t <= x and rexp(-t) <= y)
 ```
 
-Here `t` is local to the formula. The grade still has two coordinates. The [worked example](guide/subanalytic.md) proves the same region can be written without the quantifier and explains why no polynomial fringe can represent this module exactly.
+A grade $(x,y)$ belongs to this region when some point on the arc lies at or below it. The variable `t` names a point on the arc. The grade still has two coordinates. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [proof](guide/subanalytic.md).
 
-## Where to go next
+## Guides
 
-| I want to | Start here |
+| Question | Example |
 | --- | --- |
-| Write a region with the correct order and boundaries | [From a picture to a file](guide/regions.md) |
-| Understand what survives from one grade to another | [Spaces, maps and finite encodings](guide/maps.md) |
-| Move between a familiar presentation and a fringe | [SCC2020 and Fringe](guide/scc2020.md) |
-| Bound the error of a piecewise linear approximation | [Two chords and a sharp bound](guide/approximation.md) |
-| Build a reader in another language | [Importer contract](guide/implementation.md) and [test corpus](conformance/README.md) |
-| Exchange polynomial data as JSON | [Positional JSON companion](spec/json.md) |
-| Check what a particular reader can do | [Implementation capabilities](spec/capabilities.md) |
-| Specify a globally subanalytic example | [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) |
-| Propose support for another class of regions | [Design and extensions](guide/design.md) and [contributing](CONTRIBUTING.md) |
+| How do I write an upset or a downset? | [Staircases, strips and curved boundaries](guide/regions.md) |
+| Which classes survive from one grade to another? | [Spaces, maps and finite encodings](guide/maps.md) |
+| How do I translate a presentation from SCC2020? | [A merge as a quotient and as an image](guide/scc2020.md) |
+| How much does a piecewise linear approximation change the module? | [Two chords and a sharp bound](guide/approximation.md) |
+| What survives conversion to JSON? | [Polynomial data in positional coordinates](spec/json.md) |
+| How do I check a reader? | [Supported operations](spec/capabilities.md) and [expected results](conformance/README.md) |
+| What determines which regions a file can describe? | [Mathematical background](guide/design.md) and [defining a language](spec/languages/README.md#defining-another-language) |
 
-## Region languages
+## Contributing
 
-The core uses the product order on real coordinates and matrices over the rationals or a prime field. The [region language](spec/languages/README.md) determines which sets you can describe as column and row regions.
-
-| Language | Geometry | [Reference reader](reference/README.md#supported-languages) |
-| --- | --- | --- |
-| PolynomialQQ, the default | Semialgebraic regions defined over the rationals, including piecewise linear regions | Parses, rewrites and evaluates formulas. Uses Z3 to verify geometry. |
-| RestrictedAnalytic, optional | A family of globally subanalytic regions, including projections | Parses formulas, checks variable binding and rewrites native text. |
-
-The [MIT license](LICENSE) covers the specification, examples, figures, tests and code.
+To propose a new [region language](spec/languages/README.md#defining-another-language) for inclusion in the specification or a change to the [Fringe core](spec/fringe-1.md), contact [Erik Novak](https://github.com/erikmnovak) by [opening an issue](https://github.com/erikmnovak/fringe-format/issues/new).

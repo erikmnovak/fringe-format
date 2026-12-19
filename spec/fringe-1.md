@@ -39,13 +39,12 @@ Changing `field Q` to `field Fp 2` makes the rank at $p$ equal to one because th
 
 Let $k$ be the field and let the ordered parameters give the coordinates of $\mathbb R^n$ with product order, so $p\le q$ means $p_i\le q_i$ in every coordinate. Suppose the columns name upsets $U_1,\ldots,U_r$ and the rows name downsets $D_1,\ldots,D_m$. An upset contains every grade above each of its members. A downset contains every grade below each of its members.
 
-The document denotes
+The module $M$ is the image of the map $\Phi$ from the sum of the column modules to the sum of the row modules.
 
-$$
-M=\operatorname{im}\left(
-\bigoplus_{i=1}^r k[U_i]\xrightarrow{\Phi}
-\bigoplus_{j=1}^m k[D_j]\right).
-$$
+```math
+M=\mathrm{im}(\Phi),\qquad
+\Phi:\bigoplus_{i=1}^r k[U_i]\to\bigoplus_{j=1}^m k[D_j].
+```
 
 Here $k[S]$ has value $k$ on $S$, zero elsewhere, and identity maps between comparable members of $S$. The entry $\Phi_{ji}$ acts by the same scalar at every point of $U_i\cap D_j$. Its component is zero elsewhere. A nonzero entry requires this intersection to be nonempty. Different components of an overlap share that scalar.
 
@@ -134,21 +133,25 @@ end
 
 For **any** region language, one exact encoding takes the feasible signatures
 
-$$
+```math
 \pi(p)=\big((1_{p\in U_i})_i,(1_{p\notin D_j})_j\big)
-$$
+```
 
 in coordinatewise order. Write column bits first, then **complements** of row bits, in list order. Every bit is monotone. Use the same matrix with the induced masks on this finite poset. Pulling back the resulting images and row projections recovers the module in §1. Order closure and finiteness of the lists give the bound of $2^{r+m}$ labels. Determining which labels occur requires deciding feasibility of the corresponding region conditions. A reader may choose any encoding that preserves the module, including its maps.
 
-For $p\le q$, let $I_p$ be the ordered list of active column positions at $p$, and let $J_p$ and $J_q$ list the active row positions at the two grades. Taking the rank of the active matrix at $p$ and then of its projection to the rows at $q$ gives
+Let $I_p$ list the active columns at $p$, and let $J_p$ list the active rows. The dimension at $p$ is the rank of the active matrix.
 
-$$
-\dim M_p=\operatorname{rank}_k \Phi[J_p,I_p],
-\qquad
-\operatorname{rank} M(p\le q)=\operatorname{rank}_k \Phi[J_q,I_p].
-$$
+```math
+\dim M_p=\mathrm{rank}_k(\Phi[J_p,I_p]).
+```
 
-The second identity uses the source columns and **target** rows. Maps of the same rank can kill different classes, as in the [merge example](../guide/implementation.md#a-minimal-test-of-a-change-in-basis).
+For $p\le q$, project the same columns onto the rows that survive at $q$. This gives the rank of the structure map.
+
+```math
+\mathrm{rank}_k(M(p\le q))=\mathrm{rank}_k(\Phi[J_q,I_p]).
+```
+
+Maps of the same rank can kill different classes. The [merge example](../conformance/README.md#checking-a-structure-map) distinguishes them by following two columns.
 
 ## 6. Versioning and extensions
 
