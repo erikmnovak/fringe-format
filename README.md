@@ -8,7 +8,7 @@ The boundary of a region can be a staircase, a line, a parabola or an exponentia
 
 ## Start with an interval
 
-Start with the word `fringe` on its own line. Here is the entire file [interval.fringe](examples/basic/interval.fringe).
+The file [interval.fringe](examples/basic/interval.fringe) begins with `fringe` on its own line.
 
 ```text
 fringe
@@ -27,7 +27,7 @@ end
 
 At $t=0$ the column appears. At $t=2$ the row disappears. Between them the matrix has one independent column, so the module is the interval $[0,2)$ over the rationals. Changing `<` to `<=` includes the right endpoint.
 
-From the repository root, Python 3.10 or later can answer point and map queries with its standard library.
+Use the [reference reader](reference/README.md) to compute a dimension and a map rank. Run these commands from the repository root with Python 3.10 or later.
 
 ```sh
 python3 -m reference at examples/basic/interval.fringe 0
@@ -94,15 +94,13 @@ Here `t` is local to the formula. The grade still has two coordinates. The [work
 | Specify a globally subanalytic example | [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) |
 | Propose support for another class of regions | [Design and extensions](guide/design.md) and [contributing](CONTRIBUTING.md) |
 
-## Scope and software
+## Region languages
 
-Fringe uses the product order on real coordinates and matrices over the rationals or a prime field. Any finite collection of upsets and downsets works in the core. The [language registry](spec/languages/README.md) specifies which ones a file can describe.
+The core uses the product order on real coordinates and matrices over the rationals or a prime field. The [region language](spec/languages/README.md) determines which sets you can describe as column and row regions.
 
-| Language | Geometry | Standalone reference reader |
+| Language | Geometry | [Reference reader](reference/README.md#supported-languages) |
 | --- | --- | --- |
-| PolynomialQQ, the default | Rational piecewise linear (PL) and semialgebraic regions over the rationals | Parses, rewrites, evaluates and checks geometry with Z3 |
-| RestrictedAnalytic, optional | A family of globally subanalytic regions, including projections | Parses and rewrites native text. Analytic computation is unsupported. |
-
-This repository defines the format and supplies a small [reference reader](reference/README.md) for checking examples. [TamerOp.jl](https://github.com/erikmnovak/TamerOp.jl) is an intended consumer. It does **not** currently read `.fringe` documents. The specification and test cases set expectations for a future importer.
+| PolynomialQQ, the default | Semialgebraic regions defined over the rationals, including piecewise linear regions | Parses, rewrites and evaluates formulas. Uses Z3 to verify geometry. |
+| RestrictedAnalytic, optional | A family of globally subanalytic regions, including projections | Parses formulas, checks variable binding and rewrites native text. |
 
 The [MIT license](LICENSE) covers the specification, examples, figures, tests and code.

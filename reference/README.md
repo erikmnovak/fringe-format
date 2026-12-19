@@ -1,6 +1,6 @@
 # Independent reference reader
 
-Run from the root of the repository. The reader is written in Python 3.10 or later and is intended for small examples and conformance testing. It does not import TamerOp, execute region expressions as code or access the network.
+Use Python 3.10 or later and run the commands from the repository root. The reader parses region formulas as data and works offline.
 
 ## Supported languages
 
@@ -15,7 +15,7 @@ The [capability rules](../spec/capabilities.md) distinguish knowing the grammar 
 
 The first record is `fringe`. Because `format` can change whitespace and matrix layout, preserve the original bytes of files bound to a [comparison record](../guide/approximation.md#recording-the-comparison) or recompute their digests after rewriting.
 
-`parse` reports the core version implied by the header and the selected region language and version. For the restricted language the reader checks term and formula types, function arity and bound names. It retains the source expressions with normalized whitespace. It does not evaluate them as floating point functions or pass them to a polynomial solver. The Python object exposes `doc.language` and retains the same ordered row and column data for both languages.
+`parse` reports the core version, region language and language version. For RestrictedAnalytic it checks term and formula types, function arity and the scope of bound names. It preserves the expressions with normalized whitespace. For either language, `doc.language` identifies the language and `doc.rows` and `doc.columns` retain the order and repetitions in the file.
 
 ## Start without dependencies
 
@@ -42,7 +42,7 @@ python3 -m reference check examples/semialgebraic/irrational.fringe
 python3 -m reference patterns examples/interop/merge.fringe
 ```
 
-For PolynomialQQ the verifier searches for violations of monotonicity and for witnesses of required overlaps. It sends normalized polynomial constraints over real variables to Z3. `patterns` additionally decides feasibility for every assignment to the distinct referenced region names. A successful result depends on the solver's decisions. The reader does not emit independent formal proof objects.
+For PolynomialQQ, `check` asks Z3 to search for violations of order closure and for witnesses of the required overlaps. The variables range over the reals. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the regions meet exactly at $\sqrt{2}$. Every rational point misses the overlap, but `patterns` finds the signature `10` because it tests which combinations of regions occur at real grades.
 
 For the full test suite, install `jsonschema` in a virtual environment. The schema is used in tests only.
 
@@ -70,7 +70,7 @@ Every command starts with `python3 -m reference`. Points use comma separated rat
 | `compare SOURCE TARGET EPSILON` | Verify both files and test the [matched regions condition](../guide/approximation.md) | Yes |
 | `claim JSON SOURCE TARGET` | Check byte digests and the stated comparison | Yes |
 
-Use `check` before relying on data from an unfamiliar file. Local queries and formatting do not prove global validity. Save rewritten files to a new path. The formatter may expand polynomials in PolynomialQQ and omit comments in both languages. It uses sparse form when a nonempty row list has zero columns.
+Use `check` to verify order closure and overlaps over all real grades. The commands `at` and `map` evaluate just the requested grades. Save rewritten files to a new path because `format` expands polynomial expressions and omits comments. It uses sparse form when a nonempty row list has zero columns.
 
 Exit status 0 indicates success for the requested operation. Status 1 means invalid input, an incompatible comparison, or a false matched regions test. The latter prints `{"matched_regions": false}`. Status 2 indicates command usage errors. Status 3 means no result is available. The diagnostic prefix `unsupported:` identifies an unknown language, version or missing operation. The prefix `unresolved:` identifies an unavailable input, exceeded resource limit or inconclusive check. The Python exceptions `Unsupported` and `Unresolved` distinguish these cases. Diagnostics go to standard error.
 
@@ -92,8 +92,6 @@ assert doc.between(p, q)["rank"] == 1
 
 ## Implementation limits
 
-These limits apply to this reader. The document language does not prescribe them.
-
 | Resource | Reference limit |
 | --- | --- |
 | File input | 1 MiB per file |
@@ -107,4 +105,6 @@ These limits apply to this reader. The document language does not prescribe them
 | One solver batch | At most 1,024 queries and fewer than 8,000,000 characters of constraints |
 | Time | 5 seconds requested per solver query, plus a 60 second timeout per executable invocation |
 
-Some limits apply to intermediate results. A normalized output can be larger than the input and may exceed a reader's limits when read back. The limits do not provide isolation against hostile workloads. Run unfamiliar large inputs under appropriate external resource controls. For PolynomialQQ the reader uses exact integer and rational arithmetic for all point and field calculations. Its point interface cannot name a general algebraic coordinate, though the verifier can reason about such coordinates.
+The reader applies limits during polynomial expansion as well as to the input file. Expansion can produce a file larger than 1 MiB, which exceeds the input limit on a second pass. Run untrusted files under separate resource controls.
+
+Point queries accept integers and fractions. Use `check` and `patterns` for questions about the entire real domain, including irrational grades.

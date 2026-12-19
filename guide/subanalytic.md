@@ -10,7 +10,7 @@ $$
 S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}
 $$
 
-and zero elsewhere. The support is compact. The boundary arc is exact in the file, independently of how finely it is drawn.
+and zero elsewhere. The support is compact. Its lower boundary follows $y=e^{-x}$ from $(0,1)$ to $(1,e^{-1})$.
 
 ## Describe the birth in two ways
 
@@ -48,9 +48,9 @@ The regions agree on the **whole plane**, including beyond the cap. Both documen
 | $(1,1)$ | 1 | The cap includes its corner. |
 | $(2,1)$ | 0 | The column remains active and the row is gone. |
 
-The map from $(1/2,2/3)$ to $(1,1)$ is the identity. Moving further right to $(4/3,1)$, as in the diagram, or to $(2,1)$ takes the class to zero. In column and complemented row order the four signatures `00`, `01`, `10` and `11` occur at $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ respectively. This argument finds a finite encoding without a general analytic solver.
+The map from $(1/2,2/3)$ to $(1,1)$ is the identity. Moving further right to $(4/3,1)$, as in the diagram, or to $(2,1)$ takes the class to zero. To form a [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels), record whether the column is active and whether the row is inactive. The grades $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ realize all four signatures `00`, `01`, `10` and `11` respectively.
 
-## Could a larger polynomial matrix do the same job?
+## Why polynomial regions cannot describe the band
 
 Every finite fringe has nonzero image precisely where at least one nonzero entry has both its row and its column active. Its support is therefore
 
@@ -58,7 +58,7 @@ $$
 \bigcup_{\Phi_{ji}\ne0} U_i\cap D_j.
 $$
 
-For polynomial formulas this is semialgebraic. The exponential band cannot have such a description. Here is a direct argument.
+For polynomial formulas this union is semialgebraic. The lower boundary of the band rules out such a description.
 
 For any finite Boolean combination of polynomial comparisons, a boundary point must lie on a zero set of some nonzero comparison polynomial. Otherwise the signs are constant in a neighborhood. Discard identically zero polynomials first. Multiplying all the remaining polynomials would thus give a nonzero polynomial $P$ with $P(x,e^{-x})=0$ on $0<x<1$.
 
@@ -70,6 +70,6 @@ The real analytic identity theorem extends the equality to all real $x$. Write $
 python3 -m reference parse examples/subanalytic/projected-arc.fringe
 ```
 
-This checks the syntax and binding and reports two parameters, one row and one column. The reference reader has no analytic evaluator. Requesting `check` or `at` reports unsupported. The mathematical answers above are [conformance expectations](../conformance/expected/restricted-analytic.json) for an implementation that can establish them.
+The reader checks the syntax and the scope of `t`, then reports two parameters, one row and one column. The [conformance data](../conformance/expected/restricted-analytic.json) record the dimensions and ranks derived above.
 
 A second [example using cosine](../examples/subanalytic/cosine.fringe) uses coefficients in $\mathbb F_2$. On $[0,1]$ the required height $\cos x$ decreases, and for $x>1$ every height is admitted. At $(1,0)$ the column is absent since $\cos 1>0$. At $(2,0)$ it is present. The field changes the algebra alone.

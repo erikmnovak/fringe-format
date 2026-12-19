@@ -9,7 +9,7 @@ Each language supplies the production `formula` in the [Fringe grammar](../fring
 | [PolynomialQQ](polynomial-qq-1.md) | 1 | No language requirement | [Rules](polynomial-qq-1.ebnf) | Boolean combinations of rational polynomial comparisons, including PL geometry |
 | [RestrictedAnalytic](restricted-analytic-1.md) | 1 | `requires fringe.restricted-analytic 1` | [Additional rules](restricted-analytic-1.ebnf) | PolynomialQQ plus three restricted analytic functions and real existential quantification |
 
-Use a single language for all region records, including unused definitions. RestrictedAnalytic includes the polynomial syntax, so affine and analytic regions can occur together. A reader must use the declared language even when all formulas happen to be polynomials. Guessing from the body could cause different readers to assign different meanings to the same bytes.
+Use a single language for all region records, including unused definitions. RestrictedAnalytic includes the polynomial syntax, so affine and analytic regions can occur together. A reader must use the declared language even when every formula is polynomial.
 
 Read the required identifiers and versions as a set. Ordering confers no precedence. Repeating an identifier or selecting two known region languages is invalid. An unknown identifier or version is unsupported. Additional extensions may coexist only if their specifications define the combination. No other extensions are assigned here. The identifier `org.example.restricted` in the negative tests is deliberately unassigned.
 
@@ -26,4 +26,4 @@ A specification must give independent readers enough information to agree on eac
 5. Specify available decision methods or evidence for membership and global questions. Identify operations for which no decision method is supplied. Follow the [capability rules](../capabilities.md) for unsupported and unresolved cases.
 6. Provide complete documents, boundary and structure map expectations, malformed inputs, and at least one well formed input that violates a geometric requirement. Declare which translations preserve the document or the module.
 
-A new language can use its own formula grammar. It need not reduce to polynomials or extend the polynomial grammar. It cannot enlarge the matrix field, alter the ambient order, change the image construction or reinterpret existing files. Those require a new core version. Changing an existing language's interpretation requires a new language version.
+A new language may define its own formula grammar independently of PolynomialQQ. Changes to the matrix field, the ambient order, the image construction or the interpretation of existing core records require a new core version. Changing an existing language's interpretation requires a new language version.

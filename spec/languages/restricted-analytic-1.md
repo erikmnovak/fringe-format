@@ -53,10 +53,12 @@ In [projected-arc.fringe](../../examples/subanalytic/projected-arc.fringe) the q
 
 All these expressions are definable in the real field with restricted analytic functions, commonly written $\mathbb R_{\mathrm{an}}$. Each of the three functions extends analytically from the closed interval to a neighborhood before restriction. Composition, Boolean combinations and real quantification preserve definability. Consequently the resulting regions are globally subanalytic. See [the mathematical references](../../guide/design.md#analytic-regions-and-tameness).
 
-The implication is one way. The full structure allows more analytic functions and parameters than this finite vocabulary supplies. In particular, this language makes no completeness claim for globally subanalytic sets, locally subanalytic sets, or modules defined using such sets.
+The full structure $\mathbb R_{\mathrm{an}}$ allows all restricted analytic functions. This language uses three of them and rational literals. For example, its finite formulas describe at most countably many singleton sets, whereas every real singleton is globally subanalytic.
 
 ## Verification and exchange
 
-The [core conditions](../fringe-1.md#5-validity-and-exact-encoding) apply without change. One can prove an inclusion by reusing a witness at a larger grade, or prove a comparison by identities, monotonicity or rigorous bounds. A numerical interval meeting zero need not settle equality. This specification supplies no general decision procedure for truth, feasibility or elimination of quantifiers in this language.
+To prove that the column of the arc is upward closed, reuse the same witness $t$ at every larger grade. The [worked example](../../guide/subanalytic.md) checks the row and overlap as well. These are the three [core conditions](../fringe-1.md#5-validity-and-exact-encoding).
 
-An implementation may establish a claim by an exact argument, report unsupported for a missing capability or report unresolved for an inconclusive attempt. Follow the [capability rules](../capabilities.md). A reader must retain the language declaration when preserving the document. The [positional JSON companion](../json.md) does not represent these additional operations. Even a proven reduction to polynomial predicates is a separate conversion when it changes the declared language.
+Use exact arguments for verification. For example, a rigorous upper bound below zero proves that a difference is negative. A bound that includes both zero and nonzero values leaves equality undecided. Report `unsupported` for a missing capability and `unresolved` for an inconclusive attempt under the [capability rules](../capabilities.md).
+
+A reader preserving the document must retain its language declaration. The [positional JSON companion](../json.md) represents PolynomialQQ. Replacing an analytic formula with a provably equivalent polynomial one and changing the language produces a separate document.

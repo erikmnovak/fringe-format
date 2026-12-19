@@ -54,4 +54,4 @@ The first two bits always agree, since the columns use the same region. The thir
 
 Order the feasible labels coordinatewise. Put the corresponding submatrix image at each label and use row projections on **every** ordered pair of labels. The same argument for inclusion of columns and deletion of rows works even if the pair has no comparable geometric representatives. The projections compose. Mapping each grade to its label recovers the original spaces and maps exactly.
 
-This gives a finite encoding with at most $2^{r+m}$ labels for $r$ columns and $m$ rows. There is no assertion of minimality. The file leaves a reader free to reduce the encoding, use another exact construction, or answer a query without enumerating it.
+With $r$ columns and $m$ rows we have $r+m$ bits, so this finite encoding has at most $2^{r+m}$ labels. In our example only four of the sixteen bit strings occur. To compute the map from $p$ to $q$ when $p\le q$, find the signatures at those two grades and project the source image onto the surviving rows. This avoids enumerating the other labels.

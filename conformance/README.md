@@ -1,15 +1,15 @@
 # Conformance corpus
 
-The [specification](../spec/fringe-1.md) defines behavior. These fixtures let independent implementations compare observable results without agreeing on data structures or a preferred finite encoding. The Python reader is one implementation. If a fixture or reader disagrees with the specification, report the discrepancy with a minimal example.
+Use these files to compare the spaces and maps computed by independent readers. The [specification](../spec/fringe-1.md) defines the expected behavior. If a result or fixture disagrees with it, report the discrepancy with a minimal example.
 
 ## Positive cases
 
-Every `.fringe` file under [examples](../examples/README.md) is valid in its declared language. Check only the operations an implementation claims. See the [capability rules](../spec/capabilities.md) for the behavior of readers with different coverage.
+Every `.fringe` file under [examples](../examples/README.md) is valid in its declared language. Use the [capability rules](../spec/capabilities.md) to select the checks for each operation your reader supports.
 
 | Expected data | Language | What the bundled tests establish |
 | --- | --- | --- |
 | [queries.json](expected/queries.json) | PolynomialQQ 1 | The reference reader verifies the geometry and computes the requested answers. |
-| [restricted-analytic.json](expected/restricted-analytic.json) | RestrictedAnalytic 1 | Syntax and native rewrites, the explicit limits on operations and consistency of the expected answers with the [worked proofs](../guide/subanalytic.md). No analytic solver is used. |
+| [restricted-analytic.json](expected/restricted-analytic.json) | RestrictedAnalytic 1 | The tests check parsing and rewriting, verify the reader's diagnostics and compare dimensions and ranks with the [worked proofs](../guide/subanalytic.md). |
 
 In either index append `.fringe` to each key and resolve it under `examples/`. A point is a string of comma separated rationals in parameter order.
 
@@ -38,7 +38,7 @@ For example, `["3/2","2",0]` in the interval's `maps` means the class at $3/2$ m
 
 The [analytic counterexample](analytic-invalid/not-up.fringe) fails because $-1/2$ is at least $-\sin(1)$, while `rsin(2)` is zero. The grade $(1,-1/2)$ belongs and the greater grade $(2,-1/2)$ does not. This exercises the restriction outside the closed interval.
 
-A computational limit is a separate unresolved result. It does not fulfill an expected positive or negative verification. When reporting test results distinguish a skipped or unresolved operation from a pass.
+Report an attempted check that reaches a resource limit as `unresolved`. Count skipped and unresolved checks separately from passes.
 
 ## Running the checks
 

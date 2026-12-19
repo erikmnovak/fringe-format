@@ -13,11 +13,11 @@ python3 -m reference claim examples/comparison/claim.json examples/semialgebraic
 python3 -m reference compare examples/semialgebraic/parabola.fringe examples/comparison/chords.fringe 1/25
 ```
 
-The first command reports `true`. The second reports `false` and exits with status 1. Each checks a sufficient condition. A failure by itself does not prove that the distance exceeds the requested shift. The lower bound below supplies the extra argument for this pair.
+At $1/24$ the first command returns `{"matched_regions": true}`. At $1/25$ the second returns `{"matched_regions": false}` and exits with status 1. The test checks a sufficient condition for an interleaving. To rule out *every* smaller shift, we will follow one class through the two maps of an interleaving.
 
 ## Why matching regions suffices
 
-The argument below only uses orders, inclusions and the common matrix. It also applies across region languages. The current [reference verifier](../reference/README.md#supported-languages) checks this criterion for pairs of PolynomialQQ documents. A comparison involving restricted analytic functions needs separate evidence for the inclusions.
+The proof uses the order, the region inclusions and the common matrix, so it works across region languages. The [reference verifier](../reference/README.md#supported-languages) checks the inclusions for pairs of PolynomialQQ documents.
 
 Let $M$ and $N$ have the same parameter order, field, shape and matrix. Match their columns and rows by position. Write $U_i,D_j$ for the column and row regions of $M$, and $V_i,E_j$ for those of $N$. For $\varepsilon\ge0$ put $e=\varepsilon\mathbf{1}$. Translating $S$ by $e$ gives the set of $p+e$ for $p\in S$.
 
@@ -51,7 +51,7 @@ The largest **vertical** interpolation error is $1/16$, the square of half the c
 
 ## Recording the comparison
 
-[claim.json](../examples/comparison/claim.json) is an optional companion. It is a statement to verify. It adds no syntax to Fringe. The checker takes both paths from the caller, never from the record.
+[claim.json](../examples/comparison/claim.json) records the two file digests, the proposed shift and the test to apply. Pass both file paths to the checker alongside this record.
 
 | Required field | Meaning in this comparison convention |
 | --- | --- |
@@ -61,13 +61,13 @@ The largest **vertical** interpolation error is $1/16$, the square of half the c
 | `epsilon` | Nonnegative rational in a string, using the Fringe rational scalar syntax |
 | `rule` | `"matched_regions"` for the four families of inclusions above |
 
-Use exactly these keys once each. Reformatting either file changes its digest. An identical digest binds the claim to the intended bytes. Mathematical verification still requires the inclusions and valid input presentations.
+Use each key exactly once and omit all other keys. The checker matches the digests against the supplied files, verifies both presentations and tests the inclusions. Recompute the digests after changing the file bytes.
 
 ## A general construction on a closed box
 
 Let $B$ be a product of closed intervals divided into steps of length $h>0$, with both endpoints included. Let $G$ be its product grid. Use rational endpoints and step for PL output in Fringe. Restrict the original module to $B$ and extend by zero elsewhere. This is a module since $B$ is order convex.
 
-Write upward and downward arrows for closure in the product order. Use four regions per matched pair of column or row positions as appropriate.
+Write upward and downward arrows for closure in the product order. For each column take the upward closures of its intersections with the box and with the grid. For each row take the corresponding downward closures.
 
 $$
 A_i=\uparrow(U_i\cap B),\quad V_i=\uparrow(U_i\cap G),
@@ -77,9 +77,9 @@ $$
 
 With the original matrix, $A_i,C_j$ give the clipped module. On the box their memberships agree with the original regions. Outside, a coordinate is either too small for any column or too large for any row. The regions $V_i,E_j$ form a PL approximation by finite unions of orthants.
 
-For $p\in A_i$, choose $z\le p$ in $U_i\cap B$. Round $z$ upward to a grid point. This point remains in $U_i$ and lies below $p+h\mathbf{1}$. Thus $A_i+h\mathbf{1}\subseteq V_i$. The reverse shifted inclusion follows from $V_i\subseteq A_i$ and upward closure. Rounding down proves the row inclusions. The bound is $h$ for the **clipped module**. It gives no guarantee for the original module outside $B$.
+For $p\in A_i$, choose $z\le p$ in $U_i\cap B$. Round $z$ upward to a grid point. This point remains in $U_i$ and lies at or below $p+h\mathbf{1}$. Thus $A_i+h\mathbf{1}\subseteq V_i$. The reverse shifted inclusion follows from $V_i\subseteq A_i$ and upward closure. Rounding down proves the row inclusions. The diagonal interleaving distance between the clipped module and its grid approximation is therefore at most $h$. Both modules vanish outside $B$.
 
-In this argument a matrix entry whose overlap becomes empty can be retained formally since it acts as zero everywhere on that side. Set it to zero before writing a valid file. If this produces different matrices, the simple `compare` command no longer applies directly. A verifier would need evidence for the common matrix used in the proof.
+If an overlap becomes empty, its entry acts as zero everywhere in that presentation. The proof keeps the common matrix for the projection argument. To write a valid file, set each entry with empty overlap to zero. If the two matrices then differ, `compare` rejects the pair because it requires identical matrices. Keep the common matrix and the proof of each empty overlap with the comparison.
 
 In [clipped.fringe](../examples/comparison/clipped.fringe) the box is $[-1,1]\times[0,2]$. At spacing $1/2$ its 25 sites give three minimal active points, $(-1,1)$, $(-1/2,1/2)$ and $(0,0)$. Their upward closures give [grid.fringe](../examples/comparison/grid.fringe). The row stays unchanged.
 

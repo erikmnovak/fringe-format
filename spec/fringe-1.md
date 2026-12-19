@@ -1,6 +1,6 @@
 # Fringe specification
 
-A `.fringe` file describes one geometric fringe presentation on a real parameter space. The **core** accepts any finitely many upsets and downsets in that space. It makes no assumption that their boundaries are linear, polynomial or analytic. A portable file must describe them in a specified region language.
+A `.fringe` file describes one geometric fringe presentation on a real parameter space. The **core** accepts arbitrary finite lists of upsets and downsets. Each region in the file must have a finite description in the selected **region language**.
 
 | Layer | Normative rules | What it determines |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ A `.fringe` file describes one geometric fringe presentation on a real parameter
 | Region language | [Registry](languages/README.md), selected grammar and its semantics | Which formulas are legal and the exact sets they denote |
 | Implementation capabilities | [Conformance rules](capabilities.md) | What a reader can parse, evaluate, verify, encode or exchange and how to report a limitation |
 
-The default language describes piecewise linear (PL) and semialgebraic regions over the rationals. An optional language also describes a family of globally subanalytic regions. Other geometric classes can use the same core by specifying a language under §6. This is a contract for **finite presentations**. It makes no claim that every mathematical module or every real constant has a finite description.
+The default language describes semialgebraic regions defined over the rationals, including piecewise linear (PL) regions. An optional language describes a family of globally subanalytic regions. Use the rules in §6 to specify a language for another class of regions.
 
 Sections 1 through 7 and the rules linked in the table are normative. Worked examples illustrate the rules.
 
@@ -31,9 +31,9 @@ matrix dense
 end
 ```
 
-The [complete file](../examples/semialgebraic/two-columns.fringe) is also available as plain text. The two occurrences of `U` give two columns. At $p=(-1/4,1/16)$, both columns and both rows are active. Their matrix over $\mathbb Q$ has rank two. At $q=(0,1/4)$ the strict inequality in `early` fails. The first row survives, and the structure map from $p$ to $q$ projects onto its coordinate.
+In [two-columns.fringe](../examples/semialgebraic/two-columns.fringe), the two occurrences of `U` give two columns. At $p=(-1/4,1/16)$, both columns and both rows are active. Their matrix over $\mathbb Q$ has rank two. At $q=(0,1/4)$ the strict inequality in `early` fails. The first row survives, and the structure map from $p$ to $q$ projects onto its coordinate.
 
-Changing `field Q` to `field Fp 2` makes the rank at $p$ equal to one because the columns now agree. The real inequalities still have their original meaning. Changing only `<` to `<=` in the original file would keep both rows at $q$. The distinction between these two boundary conventions is part of the module.
+Changing `field Q` to `field Fp 2` makes the rank at $p$ equal to one because the columns now agree. The real inequalities keep their meaning. Changing only `<` to `<=` in the original file keeps both rows at $q$, so the map from $p$ to $q$ has rank two instead of one.
 
 ## 1. Mathematical meaning
 
@@ -75,7 +75,7 @@ Use UTF-8 without a byte order mark or NUL. Outside comments only printable ASCI
 
 ## 3. Exact formulas
 
-A region definition associates its name with the set of all grades where its formula is true. A language must assign each well formed formula a **total, exact predicate** on the ordered parameters. Internal variables bound by a formula never become grade coordinates. Whether a particular program can compute a truth value is a separate question.
+A region consists of all grades where its formula is true. The language must assign every well formed formula a **total, exact predicate** on the ordered parameters. Variables bound inside the formula are local to it. Only the declared parameters give coordinates of a grade.
 
 The [region language registry](languages/README.md) determines the grammar of `formula` in the [core grammar](fringe-1.ebnf). Select one language for the entire document. No declaration means [PolynomialQQ 1](languages/polynomial-qq-1.md). For [RestrictedAnalytic 1](languages/restricted-analytic-1.md), insert `requires fringe.restricted-analytic 1` after the parameters. See §6 for unknown or conflicting requirements.
 
@@ -109,13 +109,13 @@ Over $\mathbb Q$, write signed integers or fractions with a positive denominator
 
 Both empty and universal sets satisfy both closure tests. An unused definition need not be monotone. Referencing the same name on both sides imposes both tests. A zero entry imposes no overlap test.
 
-A parser checks the grammar, arithmetic, version, field, names, references and matrix layout. It may read an expression without being able to prove that it is an upset. A reader reporting a **verified presentation** must also establish the following conditions.
+A parser checks the grammar, extension versions, arithmetic, field, names, references and matrix layout. To report a **verified presentation**, a reader must also establish the following conditions.
 
 1. For each column there is no $p\le q$ with $p\in U_i$ and $q\notin U_i$.
 2. For each row there is no $p\le q$ with $q\in D_j$ and $p\notin D_j$.
 3. For each nonzero entry some real $p$ belongs to both corresponding regions.
 
-Validity depends on these mathematical facts. A confirmed violation makes the document invalid. A missing operation is unsupported. An attempted check without a decision is unresolved. Neither establishes validity or invalidity. See the [outcome rules](capabilities.md). Finding no rational sample is insufficient. For example, the two regions below meet only at $\sqrt 2$.
+A violation makes the document invalid. Report **unsupported** for a missing operation and **unresolved** for an attempted check that reaches no decision. These [outcomes](capabilities.md) leave validity open. The overlap test ranges over the reals. In the following example the regions meet only at $\sqrt{2}$, so every rational sample misses the overlap.
 
 ```text
 fringe
@@ -138,9 +138,9 @@ $$
 \pi(p)=\big((1_{p\in U_i})_i,(1_{p\notin D_j})_j\big)
 $$
 
-in coordinatewise order. Write column bits first, then **complements** of row bits, in list order. Every bit is monotone. Use the same matrix with the induced masks on this finite poset. Pulling back the resulting images and row projections recovers the module in §1. The proof needs only order closure and finiteness of the lists. It supplies at most $2^{r+m}$ labels, even when no algorithm for deciding which labels occur is available to the reader. A reader may choose a different encoding as long as it preserves the represented module, including its maps.
+in coordinatewise order. Write column bits first, then **complements** of row bits, in list order. Every bit is monotone. Use the same matrix with the induced masks on this finite poset. Pulling back the resulting images and row projections recovers the module in §1. Order closure and finiteness of the lists give the bound of $2^{r+m}$ labels. Determining which labels occur requires deciding feasibility of the corresponding region conditions. A reader may choose any encoding that preserves the module, including its maps.
 
-In implementations, let $I_p$ be the ordered active column positions and $J_p$ the ordered active row positions. Two useful identities follow immediately.
+For $p\le q$, let $I_p$ be the ordered list of active column positions at $p$, and let $J_p$ and $J_q$ list the active row positions at the two grades. Taking the rank of the active matrix at $p$ and then of its projection to the rows at $q$ gives
 
 $$
 \dim M_p=\operatorname{rank}_k \Phi[J_p,I_p],
@@ -148,7 +148,7 @@ $$
 \operatorname{rank} M(p\le q)=\operatorname{rank}_k \Phi[J_q,I_p].
 $$
 
-The second identity uses the source columns and **target** rows. Matching these numbers alone does not establish that an importer preserved the maps.
+The second identity uses the source columns and **target** rows. Maps of the same rank can kill different classes, as in the [merge example](../guide/implementation.md#a-minimal-test-of-a-change-in-basis).
 
 ## 6. Versioning and extensions
 
@@ -171,8 +171,8 @@ An extension specification must define its grammar, mathematical domain, validit
 
 ## 7. Interchange and conformance
 
-A document specifies a single source presentation. A writer that claims to preserve it must retain the selected language and required versions, ordered parameter names, region names and sets, both ordered lists including repetitions, the field and every matrix value. It may change comments, whitespace, arithmetic expressions, fraction reduction and matrix storage. No particular byte serialization is canonical. A transformation that changes these data while preserving the module is a different presentation.
+A document specifies a single source presentation. To preserve it, a writer must retain the selected language and required versions, ordered parameter names, region names and sets, both ordered lists including repetitions, the field and every matrix value. It may change comments, whitespace, arithmetic expressions, fraction reduction and matrix storage. There is no canonical byte serialization. Changing the presentation data can give a different presentation of the same module.
 
 The optional [JSON representation](json.md) is positional, loses parameter names and supports PolynomialQQ 1 only. An exporter cannot drop a required language to fit that representation. A computed encoding, a request for samples, an observation window, a proposed approximation error and a proof of that error are separate objects. None changes the interpretation of the source file.
 
-Implementations should identify what they do. A syntax reader can return parsed data. A verifier must meet §5 before reporting success. An evaluator working with verified inputs must implement §1, including maps and exact boundary behavior. Limits must be explicit. Treating an incomplete list of signatures as complete is an error. The [conformance corpus](../conformance/README.md) includes inputs with distinct expected outcomes for these operations.
+Readers must state their supported languages, operations and limits under the [capability rules](capabilities.md). A parser can return structural data. A verifier must meet §5 before reporting success. An evaluator working with verified inputs must implement §1, including maps and exact boundary behavior. Report a partial list of signatures as incomplete. The [conformance corpus](../conformance/README.md) pairs test files with expected outcomes.

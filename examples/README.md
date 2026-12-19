@@ -37,7 +37,7 @@ The middle pattern `10` in the output records the single real point where both t
 
 ## Use restricted analytic functions
 
-These files use [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md). The [worked proof](../guide/subanalytic.md) explains the expected answers. The standalone reader checks their syntax and can rewrite them. Numerical and symbolic evaluation of these files are outside its capabilities.
+Use `parse` to check [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md) formulas and `format` to rewrite them. The [worked example](../guide/subanalytic.md) derives the dimensions and map ranks from the inequalities.
 
 | File | What to check |
 | --- | --- |
@@ -74,4 +74,4 @@ python3 -m reference map examples/algebra/three-births.fringe 1,1 3,2
 | [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | A single entry of 1 produces different modules under image and cokernel semantics. |
 | [two-columns.json](interop/two-columns.json) | Positional polynomial data for the rational example. The first row has index 0 in this companion. |
 
-See [SCC2020 and Fringe](../guide/scc2020.md) and the [JSON companion](../spec/json.md) for the conversion rules. For files that should fail, see the [conformance corpus](../conformance/README.md).
+See [SCC2020 and Fringe](../guide/scc2020.md) and the [JSON companion](../spec/json.md) for the conversion rules. The [conformance corpus](../conformance/README.md) pairs invalid files and unsupported requirements with their expected outcomes.

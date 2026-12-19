@@ -6,7 +6,7 @@ The core, [region languages](spec/languages/README.md) and [implementation capab
 
 - The optional `requires fringe.restricted-analytic 1` declaration permits restricted exponential, sine, cosine and existential quantification over real variables.
 - [Three presentations](examples/README.md#use-restricted-analytic-functions) exercise the new language. A worked example gives two exact descriptions of a compact exponential band.
-- The independent reader parses and rewrites these documents. It reports unsupported for analytic computation and for conversion to the polynomial JSON companion. The CLI distinguishes unsupported operations and unresolved attempts in diagnostics while retaining status 3 for both.
+- The reference reader parses and rewrites RestrictedAnalytic documents. The command line distinguishes unsupported operations from unresolved computations by the prefixes `unsupported:` and `unresolved:`. Both return status 3.
 
 ## Core version 1
 
@@ -17,5 +17,3 @@ The first specification defines a native text document for a geometric fringe pr
 - Geometry checks distinguish invalid inputs from unsupported semantics and unresolved decisions.
 - An optional JSON representation exchanges positional polynomial data. Separate comparison records bind bounds to pairs of files.
 - Worked examples, diagrams and conformance cases cover spaces, maps, finite encodings, SCC2020 correspondence and certified PL approximation.
-
-Core and region language versions are independent of downstream package versions.

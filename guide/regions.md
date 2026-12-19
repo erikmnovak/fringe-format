@@ -12,11 +12,11 @@ Start with a single column, a single row and entry 1. The column exists on an **
 | [diagonal.fringe](../examples/pl/diagonal.fringe) | `x + y >= 0` | `x + y < 2` |
 | [hyperbola.fringe](../examples/semialgebraic/hyperbola.fringe) | `x > 0 and y > 0 and x*y >= 1` | `x + y <= 4` |
 
-A solid edge belongs to the support. A dashed edge is excluded. A plot shows only a window. Neither the file nor the module ends at a plot border.
+Solid edges belong to the support and dashed edges are excluded. The diagonal strip continues in both directions beyond the picture.
 
 ## Start with linear inequalities
 
-An inequality $a x+b y\ge c$ with $a,b\ge0$ defines an upset. Reversing it gives a downset. Strict inequalities work too. Intersections and unions preserve upward closure, and likewise for downward closure. This gives a convenient way to build staircases. A column for a union supplies **one** column even where several clauses hold. Giving each clause its own column can change the module.
+An inequality $a x+b y\ge c$ with $a,b\ge0$ defines an upset. Reversing it gives a downset. Strict inequalities work too. Intersections and unions preserve upward closure, and likewise for downward closure. In the staircase example both clauses hold at $(1,1)$. Their union still gives a single column there. Writing a column for each clause gives two active columns at that grade.
 
 The diagonal strip has infinitely many minimal points along $x+y=0$. One affine inequality names that whole frontier. To keep only the frontier, change the row to `x + y <= 0`, as in [line.fringe](../examples/pl/line.fringe). The resulting support has no interior. Testing only points off the line would miss the entire module.
 
@@ -39,11 +39,11 @@ On $[-1,0]$ the lower boundary is $x^2$. To its right the boundary continues hor
 
 The parameters range over the reals even when the matrix uses `field Fp 2`. In [irrational.fringe](../examples/semialgebraic/irrational.fringe) the column starts at $\sqrt{2}$ and the row ends there, both inclusive. All rational queries return dimension zero. A verifier must still find the overlap.
 
-## Decide when a coefficient should be shared
+## One coefficient on a disconnected overlap
 
 In [split-overlap.fringe](../examples/pl/split-overlap.fringe) the column is the union of the two quadrants above $(0,2)$ and $(2,0)$. Intersecting it with $x+y\le3$ leaves two disjoint triangles. The single entry 7 acts on both. A fringe entry has one value on its entire overlap, even across disconnected pieces.
 
-For multiple columns and rows, the image may have smaller dimension than either active list. Continue with [spaces and maps](maps.md).
+With several columns and rows, the dimension is the rank of the active matrix. In [spaces and maps](maps.md) we follow two independent columns as they project onto the same line.
 
 ## Beyond polynomials
 

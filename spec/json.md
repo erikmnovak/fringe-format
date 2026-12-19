@@ -1,8 +1,8 @@
 # GeometricFringe JSON companion
 
-This optional representation exchanges normalized polynomial data. The [native grammar](fringe-1.ebnf) defines `.fringe` files. A program can support that grammar without implementing JSON. The JSON version described here is separate from any TamerOp serialization.
+The optional JSON companion exchanges normalized polynomial data. Coordinates are numbered by their position in the parameter list of the [native document](fringe-1.ebnf).
 
-Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with [two-columns.json](../examples/interop/two-columns.json). The [schema](geometric-fringe.schema.json) checks their companion's structure. A complete reader also enforces the constraints below and the [geometry rules](fringe-1.md#5-validity-and-exact-encoding).
+Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with [two-columns.json](../examples/interop/two-columns.json). The [schema](geometric-fringe.schema.json) checks the JSON structure. A complete reader also enforces the constraints below and the [geometry rules](fringe-1.md#5-validity-and-exact-encoding).
 
 ## Region language boundary
 
@@ -51,4 +51,4 @@ python3 -m reference to-json examples/semialgebraic/two-columns.fringe
 python3 -m reference from-json examples/interop/two-columns.json
 ```
 
-Neither conversion verifies closure or overlap. Validate any resulting file before relying on those properties. JSON Schema by itself cannot establish primality, exact rational reduction, exponent dimensions tied to `n`, row bounds tied to `downs`, monotonicity or feasibility of real predicates.
+After conversion, check closure and overlap over the reals. In addition to schema validation, check primality, reduction of fractions, the length of each exponent vector against `n` and the row indices against `downs`.

@@ -4,7 +4,7 @@ Version 1 of PolynomialQQ is the default region language for [Fringe](../fringe-
 
 ## Terms and formulas
 
-The language consists of Boolean combinations of polynomial comparisons with rational coefficients. It describes semialgebraic sets over the reals defined over $\mathbb Q$. No program text is executed.
+Boolean combinations of polynomial comparisons with rational coefficients describe semialgebraic sets defined over $\mathbb Q$. Evaluate each expression by the rules below.
 
 | Expression | Meaning |
 | --- | --- |
@@ -27,6 +27,6 @@ A comparison means the sign test of the difference between its two sides. Use or
 
 Geometry always uses the reals. A prime field affects the matrix only. For instance, `2*x >= 1` still means $x\ge 1/2$ in a file with `field Fp 2`.
 
-On exact rational points membership reduces to rational arithmetic. The global checks in [§5](../fringe-1.md#5-validity-and-exact-encoding) are feasibility questions over real polynomial constraints. A reader may implement membership without global verification. See the [capability rules](../capabilities.md).
+At a rational grade, evaluate membership by rational arithmetic. The [global checks](../fringe-1.md#5-validity-and-exact-encoding) ask whether real grades satisfy given polynomial conditions. The [capability rules](../capabilities.md) distinguish these two operations.
 
 [Examples](../../examples/README.md) include a diagonal strip, disconnected overlap, an isolated irrational grade and two columns with a curved birth. The [JSON companion](../json.md) covers this language only.
