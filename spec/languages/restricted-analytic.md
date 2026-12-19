@@ -67,4 +67,4 @@ To prove that the column region is upward closed, observe that increasing $x$ or
 
 Use exact arguments for verification. For example, a rigorous upper bound below zero proves that a difference is negative. A bound that includes both zero and nonzero values leaves equality undecided. Report `unsupported` for a missing capability and `unresolved` for an inconclusive attempt under the [capability rules](../capabilities.md).
 
-A reader preserving the document must retain its language declaration. The [positional JSON companion](../json.md) represents PolynomialQQ. Replacing an analytic formula with a provably equivalent polynomial one and changing the language produces a separate document.
+To [preserve the presentation](../fringe.md#7-interchange-and-conformance), keep the `requires fringe.restricted-analytic` declaration even when every formula in the file is polynomial.

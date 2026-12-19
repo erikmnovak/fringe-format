@@ -1,6 +1,6 @@
 # How to test a `.fringe` reader
 
-Use these files to check whether your program interprets `.fringe` files correctly. The valid files are in [examples/](../examples/). This directory contains [the expected answers](expected/) for those examples and files with deliberate errors that your program should catch.
+Run your reader on the valid `.fringe` files in [examples/](../examples/) and on the files here, which contain deliberate errors or require an unknown extension. Use the JSON files to check the [expected answers](expected/) and the [reasons to reject a file or report an unsupported extension](rejections.json). Your reader needs to interpret only the `.fringe` files.
 
 ## Try these four files
 

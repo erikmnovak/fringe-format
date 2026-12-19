@@ -51,20 +51,6 @@ For the lower bound, take the vector $1\in M_p$ at $p=(-1/4,1/16)$. At a shift o
 
 On an interval $[a,b]$ the chord lies $(x-a)(b-x)$ above $x^2$. Both intervals have width $1/2$, so the largest vertical gap is $1/16$ at each midpoint. A diagonal shift also moves right, where the chord is lower.
 
-## Recording the comparison
-
-[claim.json](../examples/comparison/claim.json) records the comparison of [parabola.fringe](../examples/semialgebraic/parabola.fringe) with [chords.fringe](../examples/comparison/chords.fringe) at $1/24$. The source and target appear in that order.
-
-| Required field | Meaning in this comparison convention |
-| --- | --- |
-| `kind`, `version` | `"FringeComparison"` and integer `1` |
-| `source_sha256`, `target_sha256` | Lowercase hexadecimal SHA-256 of the exact file bytes in that order |
-| `scope`, `shift` | `"global"` for the full real space, `"diagonal"` for equal translation in all coordinates |
-| `epsilon` | Nonnegative rational in a string, using the Fringe rational scalar syntax |
-| `rule` | `"matched_regions"` for the four families of inclusions above |
-
-Use each key exactly once and omit all other keys. To verify the comparison, match the digests to the two files, verify both presentations and check the four families of inclusions. Recompute the digests after changing the file bytes.
-
 ## A general construction on a closed box
 
 For a general presentation, choose a bounded box $B$ that is a product of closed intervals. Divide each interval into steps of length $h>0$ and let $G$ be the product grid including the endpoints. Use rational endpoints and step size to write the resulting piecewise linear (PL) regions in PolynomialQQ. We approximate the module restricted to $B$, with zero spaces outside $B$ and zero maps whenever an endpoint is outside. The composition law holds because every grade between two grades in $B$ also belongs to $B$.
@@ -81,6 +67,6 @@ With the original matrix, $A_i,C_j$ give the clipped module. On the box their me
 
 Let $\mathbf{1}$ denote the vector of ones. For $p\in A_i$, choose $z\le p$ in $U_i\cap B$. Round $z$ upward to a grid point. This point remains in $U_i$ and lies at or below $p+h\mathbf{1}$. Thus $A_i+h\mathbf{1}\subseteq V_i$. The reverse shifted inclusion follows from $V_i\subseteq A_i$ and upward closure. Rounding a point of $D_j\cap B$ down gives $C_j-h\mathbf{1}\subseteq E_j$, and $E_j\subseteq C_j$ gives $E_j-h\mathbf{1}\subseteq C_j$. The diagonal interleaving distance between the clipped module and its grid approximation is therefore at most $h$. Both modules vanish outside $B$.
 
-The proof uses the same matrix throughout. An entry whose regions no longer intersect occurs in no active submatrix, so setting it to zero has no effect on any space or map. The file format requires this zero when writing either presentation. If the two files consequently have different matrices, the argument above still proves the bound using the original matrix and the proofs of empty intersection. The `matched_regions` rule for files requires identical matrices.
+The proof uses the original matrix for both modules. When writing each file, [set an entry to zero](../spec/fringe.md#5-validity-and-exact-encoding) if its column and row regions no longer intersect. The entry never occurs in an active submatrix of that presentation, so the change preserves every space and map. The bound therefore holds even when this step gives the two files different matrices.
 
 In [clipped.fringe](../examples/comparison/clipped.fringe) the box is $[-1,1]\times[0,2]$. At spacing $1/2$ the grid has 25 points. The minimal elements of $U\cap G$ are $(-1,1)$, $(-1/2,1/2)$ and $(0,0)$. Their upward closures give [grid.fringe](../examples/comparison/grid.fringe). The row region in both files is `x <= 1 and y <= 2`.

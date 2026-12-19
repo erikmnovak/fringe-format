@@ -25,7 +25,7 @@ You choose the [names](../spec/fringe.md#names-and-keywords) after `parameters` 
 
 A **grade** $p$ gives one real value per parameter in the order listed in the file. Keep the matrix rows and columns whose regions contain $p$. The span of those columns in the retained row coordinates is the space $M_p$. If $p\le q$ coordinatewise, the map to $M_q$ keeps just the coordinates whose rows are active at $q$.
 
-See the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The [polynomial data](../conformance/expected/queries.json) and [analytic data](../conformance/expected/restricted-analytic.json) list the dimensions and map ranks at selected grades.
+See the [interval calculation](../README.md#how-a-matrix-specifies-the-spaces). The [conformance guide](../conformance/README.md#checking-a-valid-file) explains how to check dimensions and map ranks at selected grades.
 
 | File | What to check |
 | --- | --- |
@@ -75,10 +75,9 @@ The [worked example](../guide/subanalytic.md) derives the dimensions and map ran
 
 | Files | What to check |
 | --- | --- |
-| [chords.fringe](comparison/chords.fringe) and [claim.json](comparison/claim.json) | The [diagonal interleaving distance](../guide/approximation.md) from the parabola to its two chords is $1/24$. |
+| [parabola.fringe](semialgebraic/parabola.fringe) and [chords.fringe](comparison/chords.fringe) | Replacing the parabolic arc by two chords changes the module by exactly $1/24$ in [diagonal interleaving distance](../guide/approximation.md). |
 | [clipped.fringe](comparison/clipped.fringe) and [grid.fringe](comparison/grid.fringe) | The two modules agree at all 25 grid points and differ at $(-1/2,1/4)$, where the dimensions are 1 and 0. |
 | [merge.fringe](interop/merge.fringe) and [merge.scc](interop/merge.scc) | Along $y=1$, the generators become equal at $x=2$ and both map to zero at $x=3$. |
 | [identity.fringe](interop/identity.fringe) and [identity.scc](interop/identity.scc) | At $x=0$ the Fringe image has dimension one and the SCC2020 quotient has dimension zero. |
-| [two-columns.json](interop/two-columns.json) | Both formats number rows and columns from 1. In the second JSON column, `[2, "-1/1"]` gives the entry $-1$ in row 2. |
 
-See [SCC2020 and Fringe](../guide/scc2020.md) and the [JSON companion](../spec/json.md) for the conversion rules. The [conformance corpus](../conformance/README.md) pairs invalid files and unsupported requirements with their expected outcomes.
+The [SCC2020 guide](../guide/scc2020.md) explains why the two merge files describe the same module and why copying the identity matrix gives different modules.

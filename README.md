@@ -130,7 +130,7 @@ We chose `birth` as the name of the region and `t` as the variable local to `exi
 
 A grade $(x,y)$ belongs to `birth` exactly when some point $(t,e^{-t})$ on the arc with $0\le t\le1$ satisfies both $t\le x$ and $e^{-t}\le y$. See the [complete file](examples/subanalytic/projected-arc.fringe) and the [derivation of its support](guide/subanalytic.md).
 
-The [region language registry](spec/languages/README.md) lists the grammars and explains how to [define another language](spec/languages/README.md#defining-another-language). The optional [JSON representation](spec/json.md) supports PolynomialQQ only.
+The [region language registry](spec/languages/README.md) lists the grammars and explains how to [define another language](spec/languages/README.md#defining-another-language).
 
 ## Guides
 

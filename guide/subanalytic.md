@@ -52,7 +52,7 @@ The arrow from $p=(1/2,2/3)$ to $q=(1,1)$ in the diagram represents the identity
 
 For a [finite encoding](maps.md#encode-a-continuum-with-finitely-many-labels), use two bits. The first is 1 exactly when the column is active, and the second is 1 exactly when the row is inactive. The grades $(-1,0)$, $(-1,2)$, $(0,1)$ and $(2,1)$ realize all four signatures `00`, `01`, `10` and `11` respectively.
 
-The [conformance data](../conformance/expected/restricted-analytic.json) record the dimensions and ranks for both descriptions of the band.
+Use the [conformance guide](../conformance/README.md#checking-a-valid-file) to check that a reader gives the same dimensions and map ranks for both descriptions of the band.
 
 ## Why polynomial regions cannot describe the band
 

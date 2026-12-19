@@ -33,4 +33,4 @@ Geometry always uses the reals. A prime field affects the matrix only. For insta
 
 At a rational grade, evaluate membership by rational arithmetic. The [global checks](../fringe.md#5-validity-and-exact-encoding) quantify over all real grades. For example, the regions in [irrational.fringe](../../examples/semialgebraic/irrational.fringe) intersect only at $\sqrt{2}$. The [capability rules](../capabilities.md) distinguish these two operations.
 
-[Examples](../../examples/README.md) include a diagonal strip, disconnected overlap, an isolated irrational grade and two columns with a curved birth. The [JSON companion](../json.md) covers this language only.
+[Examples](../../examples/README.md#build-regions) include a diagonal strip, a disconnected overlap and an isolated irrational grade.
