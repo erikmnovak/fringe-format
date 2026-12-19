@@ -1,14 +1,16 @@
 # Fringe
 
-Fringe is a text format for persistence modules. A `.fringe` file contains one matrix and specifies where each row and column is active.
+Ezra Miller introduced **fringe presentations** in [*Data structures for real multiparameter persistence modules*](https://arxiv.org/pdf/1709.08155#page=43). To our knowledge, Fringe is the first standalone file format for exchanging these presentations between programs.
 
-We can describe the interval $[0,2)$ on the real line with the matrix $[1]$. Where do the endpoints go? The column is active for $t\ge0$ and the row for $t<2$. We keep the entry $1$ exactly where the two conditions overlap.
+In ordinary persistence, the endpoints of a finite bar record a birth and a death. With two real parameters, a module can require [a generator at every point of a curve](guide/subanalytic.md). A fringe presentation can describe all those births with a single column of a matrix.
+
+A `.fringe` file assigns each column and row a **region** of parameter values where it is active. The column regions describe births, the row regions describe deaths, and the matrix entries relate the two. From this finite description we can recover [all the vector spaces and linear maps](guide/maps.md) of the module without sampling the parameter space on a grid.
 
 ## The four parts of a Fringe file
 
-Each column and row has a **region**, the set of points where it is active. The matrix together with its assigned regions forms a **[fringe presentation](spec/fringe.md#1-mathematical-scope)**.
+The file [interval.fringe](examples/basic/interval.fringe) describes a single bar $[0,2)$. We want a copy of $\mathbb Q$ at each point of the interval and the zero space elsewhere. Within the interval, every map should send $1$ to $1$.
 
-In [interval.fringe](examples/basic/interval.fringe), we named the parameter `t`, the column region **`born`** and the row region **`alive`**. A `#` starts a comment. You can omit the numbered headings and blank lines as long as you keep the four parts in order.
+Our [fringe presentation](spec/fringe.md#1-mathematical-scope) uses one column, active from 0 onward, and one row, active strictly before 2. We named the real parameter `t`, the column region **`born`** and the row region **`alive`**.
 
 ```text
 # 1. Preamble
@@ -29,7 +31,7 @@ matrix dense           # dense is a keyword. List every entry by row.
   1
 ```
 
-We write $A$ for the matrix, which has no name in the file. The first three parts tell us how many columns and rows $A$ has and when each is active. The fourth gives the entries.
+A `#` starts a comment. You can omit the numbered headings and blank lines as long as you keep the four parts in order. We write $A$ for the matrix, which has no name in the file.
 
 | Part | What you write |
 | --- | --- |

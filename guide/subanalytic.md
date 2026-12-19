@@ -12,6 +12,20 @@ Inside `cap` a witness requires $0\le x\le1$. The smallest possible height $e^{-
 S=\{(x,y):0\le x\le1,\ e^{-x}\le y\le1\}.
 ```
 
+## Why does one column suffice for infinitely many births?
+
+To generate a persistence module, we choose vectors at individual grades. At each grade $p$, the vectors chosen at $p$ and the images of those chosen below $p$ must together span the space at $p$.
+
+Fix a point $p=(t,e^{-t})$ on the arc. If $(x,y)\in S$ lies at or below $p$, then $x\le t$ and
+
+```math
+e^{-t}\le e^{-x}\le y\le e^{-t}.
+```
+
+Equality throughout forces $x=t$ and $y=e^{-t}$. Every grade strictly below $p$ therefore lies outside $S$ and carries the zero space. To span $\mathbb Q$ at $p$, we must choose a generator at $p$ itself. This holds at every point of the arc.
+
+The region `birth` contains the entire arc, so the single column in the file supplies the vector $1$ at each of its points. Every $(x,y)\in S$ lies at or above $(x,e^{-x})$ on the arc. The map between these points sends $1$ to $1$ because the only row stays active. Thus the vectors on the arc generate the whole module. At the corner $(1,1)$ all their images coincide.
+
 ## Describe the birth in two ways
 
 On the [real grading domain](../spec/domains/real.md), the [RestrictedAnalytic language](../spec/languages/restricted-analytic.md#restricted-functions) supplies `exists` and `rexp`. We choose `t` as the name of the variable bound by `exists`. It refers to the witness only inside this formula. The parameters of the file are `x` and `y`. Throughout $0\le t\le1$, `rexp(-t)` equals $e^{-t}$.
