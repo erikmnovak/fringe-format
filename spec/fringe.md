@@ -148,7 +148,7 @@ Part 3 fixes the matrix dimensions. With $m$ row assignments and $r$ column assi
 - After `matrix dense`, write exactly $m$ rows of $r$ scalars each, including zeros. List the rows and the entries within each row in the order given in part 3.
 - After `matrix sparse`, write the number $K$ of nonzero entries on the same line. Use an unsigned decimal integer with $0\le K\le mr$. Follow it with exactly $K$ records, in any order. Each record gives the row number, column number and value of one nonzero entry.
 - `matrix identity` requires $m=r$. Put 1 at every position $(i,i)$ and 0 elsewhere. No data records follow.
-- After `matrix diagonal`, supply exactly $\min(m,r)$ scalars, including zeros, starting on the next line. Separate them by spaces, tabs or line breaks. The $i$th scalar goes in position $(i,i)$. All other entries are zero.
+- After `matrix diagonal`, supply exactly $\min(m,r)$ scalars, including zeros, starting on the next line. Separate them by spaces, tabs or line breaks. Write the scalars in order along the diagonal, starting at $(1,1)$. All other entries are zero.
 - `matrix constant` *a* takes one scalar on the same line. Set every entry to $a$. No data records follow.
 
 The file finishes after the required matrix records. Comments and blank lines do not count as records. Missing records, extra records and dense rows of the wrong length make the file invalid. Only whitespace and comments may follow the last record.
