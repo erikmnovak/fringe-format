@@ -1,4 +1,4 @@
-# Fringe 1 specification
+# Fringe specification
 
 A `.fringe` file describes one geometric fringe presentation on a real parameter space. The **core** accepts any finitely many upsets and downsets in that space. It makes no assumption that their boundaries are linear, polynomial or analytic. A portable file must describe them in a specified region language.
 
@@ -55,7 +55,7 @@ This interpretation determines what an importer must reconstruct. In particular,
 
 ## 2. Records
 
-Read the following records in order. The core and language versions are separate integers. Versions use positive decimal integers without leading zeros. Other unsigned integers use ASCII decimal digits and may have leading zeros. The first nonblank record after removing comments identifies the format and version. Return **unsupported** for an unknown version before interpreting any subsequent records. Apply the [grammar](fringe-1.ebnf) to logical records. This specification supplies the constraints on their values and interpretation.
+Read the following records in order. This specification covers core version 1. The core and language versions are separate integers. Versions use positive decimal integers without leading zeros. Other unsigned integers use ASCII decimal digits and may have leading zeros. The first nonblank record after removing comments identifies the format and version. Return **unsupported** for an unknown version before interpreting any subsequent records. Apply the [grammar](fringe-1.ebnf) to logical records. This specification supplies the constraints on their values and interpretation.
 
 | Record | Meaning |
 | --- | --- |
@@ -152,7 +152,7 @@ The second identity uses the source columns and **target** rows. Matching these 
 
 ## 6. Versioning and extensions
 
-The integer in `fringe 1` identifies the core semantics. Version 1 documents using only the default language need no `requires` record. The [registry](languages/README.md) lists the assigned language identifiers and versions. Each extension must use an identifier with at least two lowercase labels separated by dots, preferably under a domain controlled by its publisher, and a positive version number. A label begins with a letter and may continue with letters, digits and hyphens. Each identifier may appear at most once. A reader must understand all the listed identifier and version pairs for the requested operation before interpreting the body. A reader may inspect the header or retain the original bytes without claiming to interpret unknown content.
+The format is called Fringe. In the header `fringe 1`, the first token identifies the format and the second selects the core version. Version 1 documents using only the default language need no `requires` record. The [registry](languages/README.md) lists the assigned language identifiers and versions. Each extension must use an identifier with at least two lowercase labels separated by dots, preferably under a domain controlled by its publisher, and a positive version number. A label begins with a letter and may continue with letters, digits and hyphens. Each identifier may appear at most once. A reader must understand all the listed identifier and version pairs for the requested operation before interpreting the body. A reader may inspect the header or retain the original bytes without claiming to interpret unknown content.
 
 For example, this header requests an unassigned language.
 

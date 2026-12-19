@@ -1,1 +1,1 @@
-"""Independent reference tools for the Fringe 1 specification."""
+"""Independent reference tools for the Fringe specification."""

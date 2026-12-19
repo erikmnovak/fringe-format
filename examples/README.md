@@ -37,7 +37,7 @@ The middle pattern `10` in the output records the single real point where both t
 
 ## Use restricted analytic functions
 
-These files use [RestrictedAnalytic 1](../spec/languages/restricted-analytic-1.md). The [worked proof](../guide/subanalytic.md) explains the expected answers. The standalone reader checks their syntax and can rewrite them. Numerical and symbolic evaluation of these files are outside its capabilities.
+These files use [RestrictedAnalytic](../spec/languages/restricted-analytic-1.md). The [worked proof](../guide/subanalytic.md) explains the expected answers. The standalone reader checks their syntax and can rewrite them. Numerical and symbolic evaluation of these files are outside its capabilities.
 
 | File | What to check |
 | --- | --- |

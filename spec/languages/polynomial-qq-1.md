@@ -1,6 +1,6 @@
-# PolynomialQQ 1
+# PolynomialQQ
 
-This is the default region language for [Fringe 1](../fringe-1.md). It requires no declaration. Use the [formula grammar](polynomial-qq-1.ebnf) together with the [core grammar](../fringe-1.ebnf). Every name in a term must be a declared parameter. A complete formula has a truth value at every real grade.
+Version 1 of PolynomialQQ is the default region language for [Fringe](../fringe-1.md). It requires no declaration. Use the [formula grammar](polynomial-qq-1.ebnf) together with the [core grammar](../fringe-1.ebnf). Every name in a term must be a declared parameter. A complete formula has a truth value at every real grade.
 
 ## Terms and formulas
 

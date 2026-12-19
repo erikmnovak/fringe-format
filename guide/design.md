@@ -4,7 +4,7 @@
 
 A geometric fringe presentation gives a module as the image of a map from a sum of upset modules to a sum of downset modules. The specification follows the scalar convention in Ezra Miller’s [Data structures for real multiparameter persistence modules](https://arxiv.org/abs/1709.08155), especially Definitions 2.21, 5.1 and 5.4 of version 2. One entry acts by one scalar throughout an overlap, even when the overlap has several components. See also [Homological algebra of modules over posets](https://arxiv.org/abs/2008.00063) for the relation between tameness, encodings and presentations.
 
-The mathematical theory is broader than the file language. In Fringe 1 both the formulas and the scalars have finite exact descriptions. The [signature construction](maps.md) proves finite encodability directly for every valid file. It does not imply that every tame module can be written in this language.
+The mathematical theory is broader than the file language. In Fringe both the formulas and the scalars have finite exact descriptions. The [signature construction](maps.md) proves finite encodability directly for every valid file. It does not imply that every tame module can be written in this language.
 
 A single sparse matrix is easy to exchange. Its interpretation is easy to lose. The fixed image convention, parameter order, ordered lists with repetitions and full boundary formulas specify what to do with it. A reader can choose an encoding later. The [SCC2020 examples](scc2020.md) show what changes when the same numbers describe a presentation by relations.
 
@@ -22,7 +22,7 @@ These are design precedents. Each language has its own grammar. The [JSON compan
 
 ## Analytic regions and tameness
 
-[RestrictedAnalytic 1](../spec/languages/restricted-analytic-1.md) gives three restricted functions a precise meaning on and off the closed interval $[-1,1]$. It also includes real quantification. Each operation is definable in the real field expanded by restricted analytic functions. The definable sets of that structure are the globally subanalytic sets. See [Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for the restriction convention and the identification.
+[RestrictedAnalytic](../spec/languages/restricted-analytic-1.md) gives three restricted functions a precise meaning on and off the closed interval $[-1,1]$. It also includes real quantification. Each operation is definable in the real field expanded by restricted analytic functions. The definable sets of that structure are the globally subanalytic sets. See [Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for the restriction convention and the identification.
 
 The [exponential band](subanalytic.md) is a compact example. It has a particular finite fringe presentation. Once an author supplies a finite list of upsets, downsets and coefficients, the signature construction needs no compactness hypothesis. Existence of a suitable presentation starting from a differently specified module is a separate mathematical question.
 

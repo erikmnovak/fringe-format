@@ -1,4 +1,4 @@
-name: Check Fringe 1
+name: Check Fringe
 on: [push, pull_request]
 permissions:
   contents: read

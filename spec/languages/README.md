@@ -1,13 +1,13 @@
 # Region language registry
 
-Each language supplies the production `formula` in the [Fringe 1 grammar](../fringe-1.ebnf). Its meaning is a function from the ordered real parameters to a truth value. The [core](../fringe-1.md) uses the resulting sets in the same way for every language.
+Each language supplies the production `formula` in the [Fringe grammar](../fringe-1.ebnf). Its meaning is a function from the ordered real parameters to a truth value. The [core](../fringe-1.md) uses the resulting sets in the same way for every language.
 
 ## Selecting a language
 
-| Language | Record after `parameters` | Grammar | Expressive scope |
-| --- | --- | --- | --- |
-| [PolynomialQQ 1](polynomial-qq-1.md) | No language requirement | [Rules](polynomial-qq-1.ebnf) | Boolean combinations of rational polynomial comparisons, including PL geometry |
-| [RestrictedAnalytic 1](restricted-analytic-1.md) | `requires fringe.restricted-analytic 1` | [Additional rules](restricted-analytic-1.ebnf) | PolynomialQQ plus three restricted analytic functions and real existential quantification |
+| Language | Version | Record after `parameters` | Grammar | Expressive scope |
+| --- | --- | --- | --- | --- |
+| [PolynomialQQ](polynomial-qq-1.md) | 1 | No language requirement | [Rules](polynomial-qq-1.ebnf) | Boolean combinations of rational polynomial comparisons, including PL geometry |
+| [RestrictedAnalytic](restricted-analytic-1.md) | 1 | `requires fringe.restricted-analytic 1` | [Additional rules](restricted-analytic-1.ebnf) | PolynomialQQ plus three restricted analytic functions and real existential quantification |
 
 Use a single language for all region records, including unused definitions. RestrictedAnalytic includes the polynomial syntax, so affine and analytic regions can occur together. A reader must use the declared language even when all formulas happen to be polynomials. Guessing from the body could cause different readers to assign different meanings to the same bytes.
 

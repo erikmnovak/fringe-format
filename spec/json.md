@@ -1,4 +1,4 @@
-# GeometricFringe 1 JSON companion
+# GeometricFringe JSON companion
 
 This optional representation exchanges normalized polynomial data. The [native grammar](fringe-1.ebnf) defines `.fringe` files. A program can support that grammar without implementing JSON. The JSON version described here is separate from any TamerOp serialization.
 
@@ -6,7 +6,7 @@ Compare [two-columns.fringe](../examples/semialgebraic/two-columns.fringe) with 
 
 ## Region language boundary
 
-This schema and its coefficient arrays are specific to [PolynomialQQ 1](languages/polynomial-qq-1.md). The native `requires` mechanism has no corresponding slot in GeometricFringe 1. An exporter must report unsupported for [RestrictedAnalytic 1](languages/restricted-analytic-1.md) or an unknown language. It cannot drop functions or quantifiers, omit a requirement or insert sampled polynomials. A separately justified conversion may first produce a new PolynomialQQ presentation.
+This schema and its coefficient arrays are specific to [PolynomialQQ 1](languages/polynomial-qq-1.md). Version 1 of the JSON schema has no slot for the native `requires` mechanism. An exporter must report unsupported for [RestrictedAnalytic 1](languages/restricted-analytic-1.md) or an unknown language. It cannot drop functions or quantifiers, omit a requirement or insert sampled polynomials. A separately justified conversion may first produce a new PolynomialQQ presentation.
 
 ## Document shape
 

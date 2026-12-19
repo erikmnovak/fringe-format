@@ -8,7 +8,7 @@ The core, [region languages](spec/languages/README.md) and [implementation capab
 - [Three presentations](examples/README.md#use-restricted-analytic-functions) exercise the new language. A worked example gives two exact descriptions of a compact exponential band.
 - The independent reader parses and rewrites these documents. It reports unsupported for analytic computation and for conversion to the polynomial JSON companion. The CLI distinguishes unsupported operations and unresolved attempts in diagnostics while retaining status 3 for both.
 
-## Fringe 1
+## Core version 1
 
 The first specification defines a native text document for a geometric fringe presentation over the product order on real space.
 

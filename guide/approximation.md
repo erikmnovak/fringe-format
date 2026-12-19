@@ -51,7 +51,7 @@ The largest **vertical** interpolation error is $1/16$, the square of half the c
 
 ## Recording the comparison
 
-[claim.json](../examples/comparison/claim.json) is an optional companion. It is a statement to verify. It adds no syntax to Fringe 1. The checker takes both paths from the caller, never from the record.
+[claim.json](../examples/comparison/claim.json) is an optional companion. It is a statement to verify. It adds no syntax to Fringe. The checker takes both paths from the caller, never from the record.
 
 | Required field | Meaning in this comparison convention |
 | --- | --- |
@@ -65,7 +65,7 @@ Use exactly these keys once each. Reformatting either file changes its digest. A
 
 ## A general construction on a closed box
 
-Let $B$ be a product of closed intervals divided into steps of length $h>0$, with both endpoints included. Let $G$ be its product grid. Use rational endpoints and step for PL output in Fringe 1. Restrict the original module to $B$ and extend by zero elsewhere. This is a module since $B$ is order convex.
+Let $B$ be a product of closed intervals divided into steps of length $h>0$, with both endpoints included. Let $G$ be its product grid. Use rational endpoints and step for PL output in Fringe. Restrict the original module to $B$ and extend by zero elsewhere. This is a module since $B$ is order convex.
 
 Write upward and downward arrows for closure in the product order. Use four regions per matched pair of column or row positions as appropriate.
 

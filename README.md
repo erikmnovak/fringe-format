@@ -1,4 +1,4 @@
-# Fringe 1
+# Fringe
 
 A `.fringe` file describes a multiparameter persistence module by saying where its columns appear, where its rows remain available and how a matrix connects them. At any grade, keep the active rows and columns and take the **image** of the remaining matrix.
 
@@ -91,18 +91,20 @@ Here `t` is local to the formula. The grade still has two coordinates. The [work
 | Build a reader in another language | [Importer contract](guide/implementation.md) and [test corpus](conformance/README.md) |
 | Exchange polynomial data as JSON | [Positional JSON companion](spec/json.md) |
 | Check what a particular reader can do | [Implementation capabilities](spec/capabilities.md) |
-| Specify a globally subanalytic example | [RestrictedAnalytic 1](spec/languages/restricted-analytic-1.md) |
+| Specify a globally subanalytic example | [RestrictedAnalytic](spec/languages/restricted-analytic-1.md) |
 | Propose support for another class of regions | [Design and extensions](guide/design.md) and [contributing](CONTRIBUTING.md) |
 
 ## Scope and software
 
-Fringe 1 uses the product order on real coordinates and matrices over the rationals or a prime field. Any finite collection of upsets and downsets works in the core. The [language registry](spec/languages/README.md) specifies which ones a file can describe.
+Fringe uses the product order on real coordinates and matrices over the rationals or a prime field. Any finite collection of upsets and downsets works in the core. The [language registry](spec/languages/README.md) specifies which ones a file can describe.
 
 | Language | Geometry | Standalone reference reader |
 | --- | --- | --- |
-| PolynomialQQ 1, the default | Rational piecewise linear (PL) and semialgebraic regions over the rationals | Parses, rewrites, evaluates and checks geometry with Z3 |
-| RestrictedAnalytic 1, optional | A family of globally subanalytic regions, including projections | Parses and rewrites native text. Analytic computation is unsupported. |
+| PolynomialQQ, the default | Rational piecewise linear (PL) and semialgebraic regions over the rationals | Parses, rewrites, evaluates and checks geometry with Z3 |
+| RestrictedAnalytic, optional | A family of globally subanalytic regions, including projections | Parses and rewrites native text. Analytic computation is unsupported. |
 
 This repository defines the format and supplies a small [reference reader](reference/README.md) for checking examples. [TamerOp.jl](https://github.com/erikmnovak/TamerOp.jl) is an intended consumer. It does **not** currently read `.fringe` documents. The specification and test cases set expectations for a future importer.
+
+The header `fringe 1` identifies [core version 1](spec/fringe-1.md#6-versioning-and-extensions). Region languages have their own versions.
 
 The [MIT license](LICENSE) covers the specification, examples, figures, tests and code.

@@ -1,4 +1,4 @@
-/* Fringe 1. Apply the record rules of section 2 before tokenizing.
+/* Fringe core grammar, version 1. Apply the record rules of section 2 before tokenizing.
    EOL is a logical record terminator, including the last record at EOF.
    H is required horizontal space. Inside a formula optional horizontal
    space is implicit between tokens. Take longest tokens. In a scalar,

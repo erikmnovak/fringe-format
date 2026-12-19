@@ -1,6 +1,6 @@
-# RestrictedAnalytic 1
+# RestrictedAnalytic
 
-This optional Fringe 1 language describes a family of **globally subanalytic** regions. It includes the entire [PolynomialQQ 1 language](polynomial-qq-1.md), restricted exponential, sine and cosine, and projection by quantification over a real variable. It permits compositions, strict boundaries, equality and arbitrary finite Boolean combinations.
+RestrictedAnalytic is an optional [Fringe](../fringe-1.md) region language. Version 1 describes a family of **globally subanalytic** regions. It includes the entire [PolynomialQQ 1 language](polynomial-qq-1.md), restricted exponential, sine and cosine, and projection by quantification over a real variable. It permits compositions, strict boundaries, equality and arbitrary finite Boolean combinations.
 
 Select it for the whole file by placing `requires fringe.restricted-analytic 1` immediately after `parameters`. Combine the [core grammar](../fringe-1.ebnf) with the [polynomial productions](polynomial-qq-1.ebnf) and the [additional productions](restricted-analytic-1.ebnf). Operators, exact rational literals and precedence retain their existing meaning. Terms may now contain analytic calls wherever the base grammar allows a primary expression. Division remains limited to positive integer literals.
 

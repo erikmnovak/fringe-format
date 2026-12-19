@@ -1,4 +1,4 @@
-"""Read and write Fringe 1. Stalks and maps use exact field operations."""
+"""Read and write Fringe documents. Stalks and maps use exact field operations."""
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
