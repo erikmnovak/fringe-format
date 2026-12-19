@@ -97,9 +97,11 @@ For an upset or downset $S$, its **indicator module** $k[S]$ has space $k$ at gr
 \qquad M=\mathrm{im}(\Phi).
 ```
 
-The component from summand $i$ to summand $j$ multiplies by $A_{ji}$ on the whole intersection $U_i\cap D_j$, including every component of a disconnected intersection. It is zero elsewhere. A nonzero entry requires a nonempty intersection.
+The component from summand $i$ to summand $j$ multiplies by $A_{ji}$ on the whole intersection $U_i\cap D_j$, including every component of a [disconnected intersection](../guide/regions.md#one-coefficient-on-a-disconnected-overlap). It is zero elsewhere. A nonzero entry requires a nonempty intersection.
 
 At $p$ the map $\Phi$ is represented by $A_p$. For $p\le q$, the source extends input tuples by zero on new columns, and the target projects onto the rows in $J_q$. Multiplying after extension gives the same result as projecting after multiplication, since both use exactly $A[J_q,I_p]$. Thus $\Phi$ commutes with the structure maps. Its image as a map of modules has exactly the spaces and maps above.
+
+In Ezra Miller’s [Data structures for real multiparameter persistence modules](https://arxiv.org/abs/1709.08155) (version 2), [Definition 5.1](https://arxiv.org/pdf/1709.08155#page=43) gives the fringe presentation, [Definition 2.21](https://arxiv.org/pdf/1709.08155#page=26) specifies the action on each overlap and [Definition 5.4](https://arxiv.org/pdf/1709.08155#page=44) describes the matrix. See [§4](#matrix-orientation) for the order of its entries in a file.
 
 ## 2. Records
 
@@ -179,6 +181,28 @@ In sparse form each listed position must be in range, occur only once and have a
 Write just `columns` or `rows` for an empty list. With zero rows, dense form has no data lines. If there are rows but no columns, use `matrix sparse 0` because blank lines cannot represent rows. For any matrix dimensions, `matrix sparse 0` specifies the zero matrix with no data lines.
 
 Over $\mathbb Q$, write signed integers or fractions with a positive denominator, without internal whitespace. Over a prime field, use signed integers interpreted modulo $p$. For example, `-1` is 1 over $\mathbb F_2$. Over $\mathbb F_3$, `6` represents zero, so it is valid in a [dense row](../examples/algebra/zero-matrix.fringe) and invalid in a [sparse triple](../conformance/invalid/sparse-zero.fringe).
+
+### Matrix orientation
+
+In a `.fringe` file, upsets label columns and downsets label rows, as in the text of Ezra Miller’s [Definition 5.4](https://arxiv.org/pdf/1709.08155#page=44). The displayed array on page 44 puts the upsets down the left and the downsets across the top. To write that array in a file, **transpose it**. Its entry $\varphi_{ij}$ from $U_i$ to $D_j$ goes in row $j$, column $i$ of $A$.
+
+In [three-births.fringe](../examples/algebra/three-births.fringe), we chose `A`, `B` and `C` as names for the column regions and `L` and `R` for the row regions. The array on the left follows the display in the paper. On the right, `columns A B C` and `rows L R` determine the order of the columns and rows.
+
+```math
+\begin{array}{c|cc}
+ & \mathrm{L} & \mathrm{R} \\ \hline
+\mathrm{A} & 1 & 0 \\
+\mathrm{B} & 2 & 4 \\
+\mathrm{C} & 3 & 4
+\end{array}
+\qquad\longrightarrow\qquad
+\begin{pmatrix}
+1 & 2 & 3 \\
+0 & 4 & 4
+\end{pmatrix}.
+```
+
+Read across the row labeled `C` on the left. The pair $(3,4)$ becomes column 3 on the right. The [dense file](../examples/algebra/three-births-dense.fringe) lists the two rows of this matrix over $\mathbb F_5$. The sparse file gives the same third column with the triples `1 3 3` and `2 3 4`.
 
 ## 5. Validity
 

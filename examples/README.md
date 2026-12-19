@@ -67,7 +67,7 @@ The [worked example](../guide/subanalytic.md) derives the dimensions and map ran
 | [two-columns.fringe](semialgebraic/two-columns.fringe) | Both columns use the region named `U`. Their span has dimension two at $(0,0)$ and one at $(0,1/4)$. |
 | [sparse.fringe](algebra/sparse.fringe) | The same matrix in sparse form. The line `2 2 -2/2` puts $-1$ in row 2, column 2. |
 | [two-columns-f2.fringe](algebra/two-columns-f2.fringe) | Over $\mathbb F_2$ the columns agree even at $(0,0)$ because $-1=1$. |
-| [three-births.fringe](algebra/three-births.fringe) and [three-births-dense.fringe](algebra/three-births-dense.fringe) | Both give the same [two rows and three columns](../guide/design.md#which-way-does-the-matrix-go) over $\mathbb F_5$. The map from $(1,1)$ to $(3,2)$ sends the first two columns to $0$ and $4$. At $(-1,5)$ and $(5,-1)$ only the third column is active. |
+| [three-births.fringe](algebra/three-births.fringe) and [three-births-dense.fringe](algebra/three-births-dense.fringe) | Both give the same [two rows and three columns](../spec/fringe.md#matrix-orientation) over $\mathbb F_5$. The map from $(1,1)$ to $(3,2)$ sends the first two columns to $0$ and $4$. At $(-1,5)$ and $(5,-1)$ only the third column is active. |
 | [no-columns.fringe](algebra/no-columns.fringe) | One row and no columns give a $1\times0$ matrix. Write `matrix sparse 0` because the reader ignores blank lines. |
 | [no-rows.fringe](algebra/no-rows.fringe) | One column and no rows give a $0\times1$ matrix. The file finishes at `matrix dense`. |
 | [zero-matrix.fringe](algebra/zero-matrix.fringe) | Both entries of this $2\times1$ matrix are zero over $\mathbb F_3$ because $6$ reduces to $0$. The unused region named `origin` needs no order condition. |

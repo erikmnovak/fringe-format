@@ -61,6 +61,6 @@ The regions satisfy all [three conditions for validity](../fringe.md#5-validity)
 
 ## Mathematical scope
 
-All these expressions are definable in the real field with restricted analytic functions, commonly written $\mathbb R_{\mathrm{an}}$. Each of the three functions extends analytically from the closed interval to a neighborhood before restriction. Composition, Boolean combinations and real quantification preserve definability. Consequently the resulting regions are globally subanalytic. See [the mathematical references](../../guide/design.md#analytic-regions).
+All these expressions are definable in the real field with restricted analytic functions, commonly written $\mathbb R_{\mathrm{an}}$. Each of the three functions extends analytically from the closed interval to a neighborhood before restriction. Composition, Boolean combinations and real quantification preserve definability. The sets definable in $\mathbb R_{\mathrm{an}}$ are exactly the globally subanalytic sets. See [Andre Opris, slide 3](https://www.math.uni-konstanz.de/~krapp/RAGMT/RAGMT_Opris.pdf#page=3) for this characterization and the restriction convention.
 
 The full structure $\mathbb R_{\mathrm{an}}$ allows all restricted analytic functions. This language uses three of them and rational literals. For example, its finite formulas describe at most countably many singleton sets, whereas every real singleton is globally subanalytic.
