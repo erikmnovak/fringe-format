@@ -1,50 +1,65 @@
-# Conformance data
+# How to test a `.fringe` reader
 
-These files give expected results for readers of `.fringe` documents. At a **grade** $p$ (a tuple of real parameter values), a matrix row or column is active if its region contains $p$. The [specification](../spec/fringe-1.md#1-mathematical-meaning) defines $M_p$ as the span of the active columns restricted to the active rows. For $p\le q$ coordinatewise, the structure map keeps the row coordinates active at $q$.
+Use these files to check whether your program interprets `.fringe` files correctly. The valid files are in [examples/](../examples/). This directory contains [the expected answers](expected/) for those examples and files with deliberate errors that your program should catch.
 
-## Positive cases
+## Try these three files
 
-Each [example](../examples/README.md) is a valid presentation. Compare your results with the expected values for [PolynomialQQ](expected/queries.json) and [RestrictedAnalytic](expected/restricted-analytic.json). The [worked proof](../guide/subanalytic.md) derives the analytic answers. Use the [capability rules](../spec/capabilities.md) to distinguish parsing a formula from evaluating or verifying it.
+The first file describes the interval $[0,2)$. Each of the other files differs from it by one line.
 
-Append `.fringe` to each key in either index and resolve the path under `examples/`. A grade is a string of rational coordinates in parameter order, separated by commas. For instance, `"-1/4,1/16"` denotes $(-1/4,1/16)$ for `parameters x y`.
+| File | What your program should do |
+| --- | --- |
+| [interval.fringe](../examples/basic/interval.fringe) | Accept the file. The vector space has dimension 1 at $t=0$ and dimension 0 at $t=2$. |
+| [missing-end.fringe](invalid/missing-end.fringe) | Reject the file. The required final `end` is missing. |
+| [required-extension.fringe](unsupported/required-extension.fringe) | The added line asks for a feature called `org.example.restricted`. If your program does not recognize it, report `unsupported` and stop. |
 
-| Array | Item | Interpretation |
+The missing `end` proves the second file is invalid. For the third file, your reader cannot tell whether the extra feature changes the interval. The files in [unsupported/](unsupported/) check that the reader reports what it cannot interpret instead of guessing an answer.
+
+## Checking a valid file
+
+Open [queries.json](expected/queries.json) and find `basic/interval`. That name points to `examples/basic/interval.fringe`. Compare your program’s answers with these entries.
+
+| Question | Expected answer | Where to find it |
 | --- | --- | --- |
-| `at` | `[p, d]` | The dimension of $M_p$ is $d$. |
-| `maps` | `[p, q, r]` | The image of $M_p\to M_q$ has dimension $r$. |
-| `patterns`, if present | A bit string | The array lists all [signatures](../guide/maps.md#encode-a-continuum-with-finitely-many-labels) realized by real grades, in any order. Use one bit per column (1 if active), then one per row (1 if inactive). Repeated region names have separate bits. |
+| What is the dimension at $t=3/2$? | 1, since $0\le 3/2<2$. | `at` contains `["3/2",1]` |
+| What is the dimension at $t=2$? | 0, since `t < 2` fails. | `at` contains `["2",0]` |
+| What is the rank of the map from $3/2$ to $2$? | 0, since every vector maps to zero. | `maps` contains `["3/2","2",0]` |
 
-For example, `["3/2","2",0]` in the interval's `maps` means the map from $3/2$ to $2$ has rank zero because the only row is inactive at $2$. In [zero.fringe](../examples/basic/zero.fringe) both index lists are empty, so the only signature is the empty string.
+Each quoted string gives a **grade**, one value per parameter in the order listed in the file. For `parameters x y`, `"-1/4,1/16"` means $x=-1/4$ and $y=1/16$. In `at`, the number after the grade is the dimension of the vector space there. In `maps`, the number after the two grades is the rank of the map from the first to the second, meaning the dimension of its image.
+
+For examples that declare `requires fringe.restricted-analytic 1`, use [restricted-analytic.json](expected/restricted-analytic.json). Both JSON files identify each example by its path under `examples/` without the `.fringe` suffix.
+
+## Checking error reports
+
+[rejections.json](rejections.json) gives the reason for each file in [invalid/](invalid/), [analytic-invalid/](analytic-invalid/) and [unsupported/](unsupported/). Paths start in this directory. Your error messages can use different wording.
+
+- `parse_invalid` covers mistakes your program can catch while reading the file, such as a missing `end` or a matrix with too few columns.
+- `geometry_invalid` and `analytic_geometry_invalid` contain files that follow the syntax but violate the [rules for regions](../spec/fringe-1.md#5-validity-and-exact-encoding). The second group uses [restricted functions](analytic-invalid/not-up.fringe). A program that checks the geometry must reject these files.
+- `unsupported` lists the two cases where the reader cannot interpret a required extension or [version](unsupported/future-language.fringe).
+
+For example, [not-up.fringe](invalid/not-up.fringe) uses `t^2 >= 1` for a column. The formula is legal. It holds at $t=-1$ and fails at $t=0$. Once a column is active, it must stay active as $t$ increases. That is why the geometry check fails.
+
+Test the [operations your program supports](../spec/capabilities.md). If a check runs out of time, report `unresolved`. Count skipped and unresolved checks separately from passes.
+
+## Checking which rows and columns are active
+
+Some examples have a third list, `patterns`, alongside `at` and `maps`. Each [pattern](../guide/maps.md#encode-a-continuum-with-finitely-many-labels) records which columns and rows are active at a grade, meaning their regions contain it. Write one bit per column (1 if active), then one per row (1 if inactive). Use 0 otherwise. Repeated names get separate bits.
+
+In the interval example the column requires `t >= 0` and the row requires `t < 2`. This gives `00` for $t<0$, `10` for $0\le t<2$ and `11` for $t\ge2$. Compare the complete set in any order. In [zero.fringe](../examples/basic/zero.fringe) there are no columns or rows, so the only pattern is the empty string.
 
 ## Checking a structure map
 
-[projections.json](expected/projections.json) records how the structure map acts on the columns that span the source space. Index positions start at 1.
+Two maps can have the same rank and send different vectors to zero. [projections.json](expected/projections.json) lets you check where each column goes.
 
-| Field | Interpretation |
+In [merge.fringe](../examples/interop/merge.fringe) the columns at $(1,1)$ are $(1,1)$ and $(0,1)$ over the field with two elements. At $(2,1)$ only the second row is active. The [structure map](../guide/maps.md#compute-with-the-active-submatrix) keeps the second coordinate, so both columns map to $(1)$ and their sum maps to zero.
+
+| Field | Meaning |
 | --- | --- |
-| `file`, `from`, `to` | Example key, source grade $p$ and target grade $q$ |
-| `columns` | Indices of the columns active at $p$, in the original matrix |
-| `source_rows`, `target_rows` | Indices of the rows active at $p$ and $q$, respectively, in the original matrix |
-| `projection` | Positions in `source_rows` that give `target_rows`, in target order |
-| `projected_columns` | One vector per entry of `columns`, in that order. Each vector lists coordinates in `target_rows` order. With no target rows, each vector is `[]`. |
+| `file`, `from`, `to` | Example name, starting grade and ending grade |
+| `columns` | Original column numbers active at the start |
+| `source_rows`, `target_rows` | Original row numbers active at the start and end, respectively |
+| `projection` | Positions in `source_rows` that give `target_rows` in order |
+| `projected_columns` | One vector per entry of `columns`, written in `target_rows` order. With no target rows, each vector is `[]`. |
 
-For example, in the map from $(2,1)$ to $(5/2,1)$ in [merge.fringe](../examples/interop/merge.fringe), both row lists are `[2]`. The projection is `[1]` because row 2 occupies the first position in the source list.
+Number rows, columns and list positions from 1. For the next map, from $(2,1)$ to $(5/2,1)$, both row lists are `[2]`. The projection is `[1]` because row 2 is first in the source list.
 
-At the earlier grade $(1,1)$ the columns $(1,1)$ and $(0,1)$ are independent over $\mathbb F_2$. At $(2,1)$ only the second row is active. Both columns therefore map to $(1)$ and their sum maps to zero. A map that sends the first column to zero and the second to $(1)$ also has rank one. Comparing both column images distinguishes these maps. If a reader uses other bases, express the results in the specified row coordinates. Use the same change of basis at a grade for every incoming and outgoing map.
-
-The [SCC2020 presentation](../guide/scc2020.md) describes this merge by a relation. The [comparison example](../guide/approximation.md) checks inclusions at $1/24$ and their failure at $1/25$. The [JSON example](../spec/json.md) shows how row indices and parameter names change on conversion.
-
-## Negative cases
-
-[rejections.json](rejections.json) names every input relative to this directory. Values explain the reason. Diagnostic strings and the precise stage at which an implementation detects a failure may differ.
-
-| Group | Required outcome |
-| --- | --- |
-| `parse_invalid` | Reject for lexical, grammar, arithmetic, name or layout errors. |
-| `geometry_invalid` | The text and data are well formed. A verifier must reject the geometry. |
-| `analytic_geometry_invalid` | The syntax is valid. A verifier of RestrictedAnalytic must reject the geometry. |
-| `unsupported` | The reader reports an unknown extension or an unsupported extension version and provides no interpreted module. |
-
-In the [analytic counterexample](analytic-invalid/not-up.fringe) the column requires `y >= -rsin(x)`. The grade $(1,-1/2)$ satisfies it because $-\sin(1)<-1/2$. At the greater grade $(2,-1/2)$, `rsin(2)` is zero by the [restriction rule](../spec/languages/restricted-analytic-1.md#restricted-functions). The inequality fails there, violating upward closure.
-
-Report an attempted check that reaches a resource limit as `unresolved`. Count skipped and unresolved checks separately from passes.
+If your program uses other bases, convert its results to the specified row coordinates. Use the same change of basis at a grade for every incoming and outgoing map.
